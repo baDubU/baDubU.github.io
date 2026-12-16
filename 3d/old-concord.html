@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-H46K1dQtRp4xQOBRBLzRltYeVmX0YdDRfpbruA+WXxw='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>Old Concord Church (3D model) · RM History</title>
+<meta name="description" content="A 3D model of Old Concord, Barton W. Stone’s other church in Kentucky: the log house of 1793, the frame church of 1860 and the ruins, reconstructed from two photographs.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/old-concord/old-concord-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/old-concord/old-concord-model.js">
+<link rel="modulepreload" href="/assets/models/camp-ground.js">
+<link rel="modulepreload" href="/assets/models/frame-church.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/old-concord.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Old Concord Church (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/old-concord.html">
+<meta property="og:description" content="A 3D model of Old Concord, Barton W. Stone’s other church in Kentucky: the log house of 1793, the frame church of 1860 and the ruins, reconstructed from two photographs.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/kentucky/oldconcord.htm">Old Concord Church</a> <span aria-hidden="true">›</span> <span aria-current="page">3D model</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">62</span><span class="mh-rh-title">Old Concord Church (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>Old Concord Church</h1>
+<p class="lede cs-lede">Barton W. Stone became pastor of Concord and Cane Ridge together in 1798. Concord’s log meetinghouse, put up in 1793,
+gave way in 1860 to a large frame church, which a storm later destroyed. No measurements of either were found. The frame
+church here is worked out from two photographs of its front; the log house is a guess based on Cane Ridge.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of Old Concord Church. Use the buttons below it to move round and inside."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the church" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">Outside</button>
+          <button type="button" data-go="inside" aria-pressed="false">Step inside</button>
+          <button type="button" data-go="front">The front</button>
+          <button type="button" data-go="side">Right side</button>
+          <button type="button" data-go="pulpit">Pulpit</button>
+          <button type="button" data-go="preacher">Preacher’s view</button>
+          <button type="button" data-go="stand">Preaching stand</button>
+          <button type="button" data-go="graves">Graveyard</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="cut" aria-pressed="false">Roof off</button>
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-finish" aria-labelledby="cs-h-finish"><h2 class="cs-pane-head" id="cs-h-finish">Period &amp; finishes</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group cs-period"><h3>Period</h3>
+        <div class="cs-btns">
+          <button type="button" data-preset="1793" data-set="building=log; camp=on">1793 log house (a guess)</button>
+          <button type="button" data-preset="1860" data-set="building=frame; shutters=open">1860 frame church</button>
+          <button type="button" data-preset="ruins" data-set="building=ruins">The ruins</button>
+        </div>
+        <p class="cs-note">1793: no picture or description of the log house is known beyond the site’s remark that it was “similar to what was
+        built at Cane Ridge,” so it copies Cane Ridge’s plan and roof in a simpler form. Beside it is a preaching stand for the great communion of June 1801. 1860: the front as in two photographs.
+        The ruins: the foundation, steps and gravestones of the site’s colour photographs.</p></div>
+      <div class="cs-group cs-finishes cs-fx">
+        <fieldset class="cs-seg" data-finish="building"><legend>Building</legend>
+          <button type="button" data-value="frame" aria-pressed="true">Frame church (1860)</button>
+          <button type="button" data-value="log" aria-pressed="false">Log house (1793)</button>
+          <button type="button" data-value="ruins" aria-pressed="false">Ruins</button></fieldset>
+        <fieldset class="cs-seg" data-finish="shutters"><legend>Shutters (frame church)</legend>
+          <button type="button" data-value="open" aria-pressed="true">Open (old photograph)</button>
+          <button type="button" data-value="closed" aria-pressed="false">Closed</button></fieldset>
+        <fieldset class="cs-seg" data-finish="camp"><legend>Preaching stand (log house, 1801)</legend>
+          <button type="button" data-value="on" aria-pressed="true">Shown (a guess)</button>
+          <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
+      </div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="pediment" data-when="building=frame" data-pos="0,23,22.4" data-view="out:10,8,62:0,16,20">
+        <button type="button" class="cs-poi-go">The gable</button>
+        <div class="cs-poi-text"><p>The eaves cornice runs straight across the front and joins the slopes of the roof in one large triangle, the outline of a Greek temple. Country builders liked it in the years before the Civil War.</p><p class="cs-src">The site’s two photographs of the front.</p></div></li>
+      <li data-id="plaque" data-when="building=frame" data-pos="0,19.6,20.9" data-view="out:0,14,44:0,19,20">
+        <button type="button" class="cs-poi-go">Concord Christian</button>
+        <div class="cs-poi-text"><p>The board in the gable reads CONCORD CHRISTIAN in the later photograph. The Presbyterians gave up the house to the Christian Church in 1851, nine years before this one was built.</p><p class="cs-src">The site’s photograph; the state historical marker at Carlisle.</p></div></li>
+      <li data-id="doors" data-when="building=frame" data-pos="8.3,5,21.2" data-view="out:13,3,44:7,6,20">
+        <button type="button" class="cs-poi-go">Two pairs of doors</button>
+        <div class="cs-poi-text"><p>Each doorway has a pair of doors with a tall panel over a short one, a window of three lights above, and a wide plain surround under a flat cap.</p><p class="cs-src">The site’s two photographs of the front. Sizes worked out from the photographs.</p></div></li>
+      <li data-id="shutters" data-when="building=frame" data-pos="19.2,7,13.6" data-view="out:50,5,36:17,7,10">
+        <button type="button" class="cs-poi-go">One shutter</button>
+        <div class="cs-poi-text"><p>At the right edge of the old group photograph an open louvered shutter stands out from the side wall. It shows that the side had tall windows, with their heads about eleven feet above the floor. How many there were is a guess.</p><p class="cs-src">The site’s group photograph, looked at closely.</p></div></li>
+      <li data-id="frameroom" data-when="building=frame" data-pos="0,5,-14.5" data-view="in:0,4,0,0">
+        <button type="button" class="cs-poi-go">The room</button>
+        <div class="cs-poi-text"><p>A county history calls this “a large, commodious frame,” built at a cost of $12,000. Nothing else about the inside is recorded: the pews, pulpit, floor and ceiling are guesses.</p><p class="cs-src">History of Bourbon, Scott, Harrison and Nicholas Counties, quoted on the site’s page. The furnishings are a guess.</p></div></li>
+      <li data-id="log" data-when="building=log" data-pos="-10,6,15.2" data-view="out:16,7,60:-4,6,8">
+        <button type="button" class="cs-poi-go">The log house</button>
+        <div class="cs-poi-text"><p>“The meetinghouse was erected in 1793 on the lands of John Fowler.” The site’s page says that it was “similar to what was built at Cane Ridge.” Here it has Cane Ridge’s plan, about 49 by 30 feet, without the offsets or the gallery. It stood for sixty-seven years.</p><p class="cs-src">C. C. Ware, Barton Warren Stone, p. 69, and the site’s page. The form is a guess.</p></div></li>
+      <li data-id="stone" data-when="building=log" data-pos="0,6,-11" data-view="in:0,4,0,2">
+        <button type="button" class="cs-poi-go">Barton W. Stone</button>
+        <div class="cs-poi-text"><p>Stone was ordained pastor of Concord and Cane Ridge on October 4, 1798. Asked whether he accepted the Presbyterian confession of faith, he answered, “I do as far as I can see it consistent with the Word of God.” The high stand under a window follows frontier custom; this one is a guess.</p><p class="cs-src">The site’s Barton W. Stone page. The stand is a guess.</p></div></li>
+      <li data-id="revival" data-when="building=log;camp=on" data-pos="-50.2,10.1,36.65" data-view="stand">
+        <button type="button" class="cs-poi-go">June 1801</button>
+        <div class="cs-poi-text"><p>Some weeks before the great meeting at Cane Ridge, a communion at Concord in June 1801 drew about 4,000 people. No house could hold them, and the Supper was held “in a tent erected in a neighboring grove.” What the tent and the ground looked like is not recorded. The stand follows one that John Rogers described at a meeting in the woods of Warren County, Ohio: three or four feet high, about ten feet by five or six, with a board in front for the book, “covered with a thick layer of green brush,” and fires on raised platforms round the seats. <a href="/3d/cane-ridge.html?camp=on&amp;view=camp">Cane Ridge in 3D</a> has the same stand.</p><p class="cs-src">Catharine C. Cleveland, The Great Revival in the West (1916), p. 96; W. C. Rogers, Recollections of Men of Faith (1889), pp. 170–171. The place, the seats and the tent are guesses.</p></div></li>
+      <li data-id="foundation" data-when="building=ruins" data-pos="18,-1.6,20.8" data-view="out:34,3,42:16,-1,18">
+        <button type="button" class="cs-poi-go">Foundation corner</button>
+        <div class="cs-poi-text"><p>A corner of squared stones, three or four courses high, was still standing when the site’s photographs were taken. The line of the rest is the plan of the frame church.</p><p class="cs-src">The site’s photograph. The broken tops and fallen stones are scenery.</p></div></li>
+      <li data-id="steps" data-when="building=ruins" data-pos="-8.3,-0.4,22.6" data-view="out:-15,2.4,35:-8,-1,21">
+        <button type="button" class="cs-poi-go">Steps into the building</button>
+        <div class="cs-poi-text"><p>Long stone steps still lay at the door, half covered by weeds, when the site’s photographs were taken. Accounts of the storm differ: the site’s pages put it in the 1970s and in the 1960s.</p><p class="cs-src">The site’s photograph and pages. The number of steps is a guess.</p></div></li>
+      <li data-id="graves" data-when="building=frame|ruins" data-pos="22.5,-0.8,-32.4" data-view="graves">
+        <button type="button" class="cs-poi-go">The graveyard</button>
+        <div class="cs-poi-text"><p>A wall of dry-laid stone encloses the graves. The scrolled stone is after the one for Lutie F. A., a child. Which side of the church the graveyard lies on, and the rows of stones, are guesses.</p><p class="cs-src">The site’s two photographs of the graveyard.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/old-concord/old-concord-church.html" download="old-concord-church.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer (Cura, PrusaSlicer, Bambu Studio and the
+        like) at 1:100 scale, about 4¾ by 5¾ inches and 3⅔ inches high for the frame church. The building shown is the one
+        saved; the graveyard and trees are left out, and the ruins stand on a piece of their ground. Press Roof off first to print it open. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, with the land close around it, for 3D
+      viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>Concord was the other half of Barton W. Stone’s first charge. He was ordained over the two
+  congregations in 1798, and from them he went into the revival of 1801 and, in 1804, out of the Presbyterian church to be a
+  Christian only. A communion at Concord in June 1801 drew about 4,000 people, weeks before the far larger meeting at Cane Ridge.
+  The historical marker in Carlisle names the Presbyterian pastors who served here, John Rankin and Robert Finley
+  among them.</p>
+  <p>The Christian Church took over the house in 1851, and in 1860 replaced the logs with a frame church that cost $12,000. It served
+  for about a century. After a storm destroyed it, its members joined churches in Carlisle, and the wood closed
+  over the foundation and the graves.</p>
+
+  <p>One early writer does not fit. In 1910 James R. Rogers wrote that the site and graveyard of Concord were “still to be seen. Its
+  building is gone,” the congregation having moved to Carlisle “at an early day.” He may have meant the log house. The frame church is
+  in a photograph that looks later than 1910, and people were still telling of its loss in a storm within living memory.</p>
+
+  <h2>How Accurate Is This Model?</h2>
+  <p>No drawing, survey or written size of either building was found.</p>
+  <ul>
+    <li><strong>The frame church’s front, within about 10 per cent:</strong> worked out from two photographs taken from different
+    places, perhaps fifty years apart. The size rests on the weatherboards, about 46 to each half of the front, and on doors
+    of ordinary height. That gives a front about 35 feet wide, with the ridge about 27 feet above the doorsills.</li>
+    <li><strong>Its length, within about 7 feet:</strong> 41 feet is the best fit, but only one photograph shows any of the side, and
+    that in deep shadow.</li>
+    <li><strong>Its side windows, a reading:</strong> their height and the place of the first come from the edge of one open shutter. Their
+    width, panes and number are guesses.</li>
+    <li><strong>Guessed:</strong> the back of the church and everything inside it; which side the ground falls to at the back; the shutters’
+    colour; the plan of the graveyard; the trees.</li>
+    <li><strong>The log house:</strong> all a guess, after Cane Ridge. It could be wrong by 15 feet or more in either direction, and it may
+    not have stood on the same spot.</li>
+    <li><strong>The preaching stand of 1801:</strong> a guess for Concord. Its size and form come from a description of one in Ohio; only
+    the tent for the Lord’s Supper, in a grove near by, is recorded here.</li>
+  </ul>
+  <p>If you have a photograph of the side, back or inside of the church, or have measured the foundation, please <a
+  href="/contact.html">send it</a>. The foundation’s length and width alone would settle most of this.</p>
+  <p>For more, see <a href="/_states/kentucky/oldconcord.htm">Old Concord Church</a>, <a href="/_states/kentucky/stone.htm">Barton W.
+  Stone</a>, <a href="/3d/cane-ridge.html">Cane Ridge in 3D</a> and <a href="/_states/kentucky/rogers,john.htm">John Rogers</a>.</p>
+
+  <h2>Photographs</h2>
+  <p>From the site’s <a href="/_states/kentucky/oldconcord.htm">Old Concord</a> page. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord06.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord06.jpg" width="2288" height="1712" loading="lazy" alt="A large group in Edwardian dress in front of the white weatherboarded church."><span>A gathering at the church, early 1900s</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord07.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord07.jpg" width="712" height="425" loading="lazy" alt="The front of the church with the board CONCORD CHRISTIAN in its gable."><span>The front, later</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord01.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord01.jpg" width="455" height="699" loading="lazy" alt="A corner of squared foundation stones among young trees."><span>Foundation stone</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord03.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord03.jpg" width="704" height="464" loading="lazy" alt="Long steps half hidden by weeds."><span>Steps into the building</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord02.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord02.jpg" width="692" height="464" loading="lazy" alt="Two tablet gravestones in front of a dry-stone wall."><span>The graveyard</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord04.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord04.jpg" width="461" height="696" loading="lazy" alt="A carved gravestone lettered Lutie F. A., overgrown with vines."><span>The stone of Lutie F. A.</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images10/oldconcord05.jpg"><img src="https://www.therestorationmovement.com/images10/oldconcord05.jpg" width="644" height="483" loading="lazy" alt="The state historical marker for Concord."><span>The marker in Carlisle</span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>The site’s <a href="/_states/kentucky/oldconcord.htm">Old Concord Church</a> page and its photographs, with extracts from Robert
+    Peter’s chapters in the <cite>History of Bourbon, Scott, Harrison and Nicholas Counties, Kentucky</cite> and C. C. Ware’s
+    <cite>Barton Warren Stone</cite>, p. 69.</li>
+    <li>Catharine C. Cleveland, <cite>The Great Revival in the West, 1797–1805</cite> (1916), for the communion of June 1801.</li>
+    <li>W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171, for John Rogers’s description of a preaching stand.</li>
+    <li>James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), for the account of 1910.</li>
+    <li>The model of <a href="/3d/cane-ridge.html">Cane Ridge</a>, from the drawings of the Historic American Buildings Survey, as the
+    pattern for the log house.</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>

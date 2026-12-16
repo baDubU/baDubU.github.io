@@ -1,0 +1,349 @@
+// Demo: theme switcher, mobile menu, one-open-at-a-time dropdowns.
+(function () {
+  var root = document.documentElement;
+  var sel = document.getElementById('theme-select');
+  if (sel) {
+    sel.value = root.dataset.theme || 'oracles';
+    if (!sel.value) {          // a ?theme= that isn't one of the styles (B-91): the default (Living Oracles), and it isn't kept
+      root.dataset.theme = sel.value = 'oracles'; if (window.trmFonts) window.trmFonts('oracles');
+      try { localStorage.removeItem('trm-theme'); } catch (e) {}
+    }
+    sel.addEventListener('change', function () {
+      root.dataset.theme = sel.value;
+      try { localStorage.setItem('trm-theme', sel.value); } catch (e) {}
+      if (window.trmFonts) window.trmFonts(sel.value);
+    });
+  }
+  var toggle = document.querySelector('.nav-toggle');
+  var nav = document.getElementById('nav-list');
+  if (toggle && nav) {
+    toggle.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'Close' : 'Menu';
+    });
+  }
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.nav-group details'));
+  groups.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) groups.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (window.matchMedia('(max-width: 860px)').matches) return;
+    if (!e.target.closest('.nav-group')) groups.forEach(function (o) { o.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') groups.forEach(function (o) { o.open = false; });
+  });
+})();
+
+// "Visit the grave" button on bios (details.visit-corner): closes on a click elsewhere or Esc, and opens for printing
+// so the burial details are on paper.
+(function () {
+  var d = document.querySelector('.visit-corner');
+  if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); }
+  });
+  var was = false;
+  window.addEventListener('beforeprint', function () { was = d.open; d.open = true; });
+  window.addEventListener('afterprint', function () { d.open = was; });
+})();
+
+// Curated Content row: Back/Next, loops, auto-advances every 15 s.
+// Auto-advance pauses while the pointer or keyboard focus is in the row, when the Pause button is pressed,
+// when the tab is hidden, and never starts for visitors who ask their device to reduce motion.
+(function () {
+  var box = document.querySelector('.curated');
+  if (!box) return;
+  var DELAY = 22500;
+  var slides = Array.prototype.slice.call(box.querySelectorAll('.slide'));
+  var count = box.querySelector('.curated-count');
+  var pauseBtn = box.querySelector('.curated-pause');
+  var kicker = box.querySelector('.curated-kicker'), title = box.querySelector('#curated-title');
+  var more = box.querySelector('.curated-more');
+  var ICON_PAUSE = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="0.8" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="0.8" fill="currentColor"/></svg>';
+  var ICON_PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6c0 .6.6.9 1.1.6l9-5.8c.5-.3.5-.9 0-1.2l-9-5.8C4.6 1.3 4 1.6 4 2.2z" fill="currentColor"/></svg>';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, timer = null, hovering = false, focused = false, paused = reduce;
+
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function (s, k) {
+      var on = k === i;
+      if (on) { s.setAttribute('data-active', ''); s.removeAttribute('inert'); s.removeAttribute('aria-hidden'); }
+      else { s.removeAttribute('data-active'); s.setAttribute('inert', ''); s.setAttribute('aria-hidden', 'true'); }
+    });
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    setHead(i);
+    restart();
+  }
+  // the heading above the slides shows slide k's kicker, title and Explore link
+  function setHead(k) {
+    kicker.textContent = slides[k].getAttribute('data-kicker') || '';
+    if (more) { var link = slides[k].querySelector('.slide-more-row a'); more.innerHTML = link ? link.outerHTML : ''; }
+    title.textContent = slides[k].getAttribute('data-title') || '';
+  }
+  // The box keeps one size on every slide (owner, 2026-12-14): the slides are stacked in one grid cell (site.css), and
+  // the heading is held at the height of its tallest title (some titles wrap to two lines), measured again on resize.
+  var titles = box.querySelector('.curated-titles');
+  function fitHead() {
+    titles.style.minHeight = '';
+    var tallest = 0;
+    for (var k = 0; k < slides.length; k++) { setHead(k); tallest = Math.max(tallest, titles.getBoundingClientRect().height); }
+    setHead(i);
+    titles.style.minHeight = tallest + 'px';
+  }
+  var fitTimer = null;
+  window.addEventListener('resize', function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitHead, 150); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHead);
+  function restart() {
+    clearTimeout(timer);
+    if (!paused && !hovering && !focused && !document.hidden) timer = setTimeout(function () { show(i + 1); }, DELAY);
+  }
+  function setPaused(p) {
+    paused = p;
+    // symbol only: ▶ when paused (press to play), ❚❚ while playing (press to pause); the label says it in words
+    pauseBtn.innerHTML = p ? ICON_PLAY : ICON_PAUSE;
+    pauseBtn.setAttribute('aria-label', p ? 'Play' : 'Pause');
+    pauseBtn.title = p ? 'Play' : 'Pause';
+    restart();
+  }
+  box.querySelector('.curated-prev').addEventListener('click', function () { show(i - 1); });
+  box.querySelector('.curated-next').addEventListener('click', function () { show(i + 1); });
+  pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+  box.addEventListener('mouseenter', function () { hovering = true; restart(); });
+  box.addEventListener('mouseleave', function () { hovering = false; restart(); });
+  box.addEventListener('focusin', function () { focused = true; restart(); });
+  box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { focused = false; restart(); } });
+  document.addEventListener('visibilitychange', restart);
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    x0 = null;
+  });
+  fitHead();   // also fills in the first slide's heading and Explore link on load
+  setPaused(reduce);
+})();
+
+// Today's Quote ("Words Fitly Spoken"): a quote at random on each page load, like the column pairs, never the same one
+// twice running in a tab. Its "Refresh" button reloads the whole page, so the columns and the rest change with it.
+// The list is data/quotes.json (written by the build from planning/quotes/bank/). The quote written into the page (for
+// visitors without JavaScript) is held back by .tq-wait until the random one is in, so it doesn't flash up first.
+(function () {
+  var box = document.querySelector('.tq');
+  if (!box) return;
+  var body = box.querySelector('.tq-body');
+  var KEY = 'trm-tq';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function show(d) {
+    var permalink = '<a href="/quotes.html#' + esc(d.i) + '" title="Open this quote on the Quotes page">Quotes</a>';
+    var links = [];
+    if (d.u) links.push('<a href="' + esc(d.u) + '">Article</a>');
+    if (d.w) links.push('<a href="' + esc(d.w) + '" rel="noopener">Wikipedia</a>');
+    if (d.b) links.push('<a href="' + esc(d.b) + '">Book</a>');
+    links.push(permalink);
+    links.push('<button type="button" class="tq-new" title="Reload the page for another quote">Refresh</button>');   // Article · Book · Quotes · Refresh
+    var src = d.src ? ', <cite>' + esc(d.src) + '</cite>' : '';
+    body.innerHTML = '<blockquote class="tq-text"><p>' + esc(d.q) + '</p></blockquote>' +
+      '<p class="tq-attrib">— ' + esc(d.s) + (d.y ? ' (' + esc(d.y) + ')' : '') +
+      (d.a ? '<span class="tq-recorded">recorded by ' + esc(d.a) + src + '</span>' : src) + '</p>' +
+      '<p class="q-links">' + links.join(' <span aria-hidden="true">·</span> ') + '</p>';
+    try { sessionStorage.setItem(KEY, d.i); } catch (e) {}
+    var old = box.querySelector('.tq-faces');
+    if (old) old.remove();
+    if (d.sp !== undefined || d.t) box.insertAdjacentHTML('beforeend', '<div class="tq-faces">' +
+      (d.h ? face('tq-author tq-secondary', d.h, d.hp, d.hu) : '') + (d.a ? face('tq-author', d.a, d.ap, d.au) : '') + (d.sp !== undefined ? face('tq-speaker', d.s, d.sp, d.su) : '') +
+      (d.t ? face('tq-speaker tq-subject', d.t, d.tp, d.tu) : '') +
+      (d.x || []).map(function (x) { return face('tq-author tq-subject2', x[0], x[1], x[2]); }).join('') + '</div>');
+  }
+  // Portraits on the panel's top edge: the same markup as quote_faces_html() in tools/site_quotes.py
+  function initials(n) {
+    var w = n.replace(/\([^)]*\)|\b(?:Jr|Sr)\b\.?/g, ' ').split(/\s+/).filter(function (x) { return /^[A-Za-z]/.test(x); });
+    return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() : '?';
+  }
+  function face(cls, name, img, url) {
+    var inner = img ? '<img src="' + esc(img) + '" alt="" width="64" height="64" loading="lazy">'
+                    : '<span class="tq-init">' + esc(initials(name)) + '</span>';
+    var tag = url ? 'a' : 'span';
+    return '<' + tag + (url ? ' href="' + esc(url) + '"' : '') + ' class="tq-face ' + cls + '" title="' + esc(name) +
+      '" aria-label="' + esc(name) + '">' + inner + '</' + tag + '>';
+  }
+  box.addEventListener('click', function (e) {
+    if (e.target.closest('.tq-new')) location.reload();
+  });
+  fetch('/data/quotes.json').then(function (r) { return r.json(); }).then(function (list) {
+    if (!list.length) return;
+    var last = null, d;
+    try { last = sessionStorage.getItem(KEY); } catch (e) {}
+    do { d = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && d.i === last);
+    show(d);
+  }).catch(function () { /* keep the quote written into the page */ })
+    .then(function () { box.classList.remove('tq-wait'); });
+})();
+
+// Copy-link icon on the quotes page: copies the quote's full link and says "Link copied".
+// On the homepage (Today's Quote) a "Quotes" text link opens the quote on the quotes page instead.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.q-permalink');
+  if (!a || a.closest('.tq') || !navigator.clipboard) return;
+  e.preventDefault();
+  var href = a.getAttribute('href');
+  var url = new URL(href, location.href).href;
+  if (href.charAt(0) === '#') history.replaceState(null, '', href);
+  navigator.clipboard.writeText(url).then(function () {
+    a.classList.add('copied'); a.setAttribute('data-msg', 'Link copied');
+    setTimeout(function () { a.classList.remove('copied'); }, 2000);
+  }).catch(function () { location.href = href; });
+});
+
+// Title-plate engraving: a random scene on each page load, in the drawing made for the current design style
+(function () {
+  var box = document.querySelector('.tp-engraving[data-scenes]');
+  if (!box) return;
+  var img = box.querySelector('img'), scenes;
+  try { scenes = JSON.parse(box.getAttribute('data-scenes')); } catch (e) { return; }
+  if (!img || !scenes.length) return;
+  var pick = scenes[Math.floor(Math.random() * scenes.length)];
+  var root = document.documentElement;
+  function draw() { img.src = '/assets/engravings/' + pick[{ reading: 0, field: 1, lamplight: 2, sage: 0, pewter: 0, linen: 0, study: 2, creath: 0, moonlight: 2, colonnade: 0 }[root.dataset.theme] || 0]; }
+  draw();
+  new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+// Column styles: a column in each page margin, a pair chosen at random on each page load (never the same pair twice
+// running in a tab). Lamplight Study (7) uses the gold columns (/assets/columns/columns.json); Moonlight Study (8)
+// and Pewter Colonnade (6) the silver ones (columns-silver.json). A list is fetched only while its style is on.
+// Moonlight Study is a dark page, so it skips the silver pairs drawn in dark charcoal ink ("ink", the art's mean
+// lightness from tools/make_columns.py, below 100); the light Pewter Colonnade uses them all.
+// The columns are a fixed size and start just under the menu. As the page scrolls they rise with the menu until they
+// are 20px from the top of the window, then hold there, so the capital always shows (2026-11-20, owner's request);
+// in a window shorter than a column the base runs off the bottom.
+(function () {
+  var SETS = {
+    study: { list: 'columns.json', key: 'trm-study-col' },
+    moonlight: { list: 'columns-silver.json', key: 'trm-moonlight-col', minInk: 100 },
+    colonnade: { list: 'columns-silver.json', key: 'trm-colonnade-col' }
+  };
+  var root = document.documentElement, header = document.querySelector('.site-header'), cols = null, shown = null, loading = null;
+  var lists = {};
+  function place() {
+    if (!cols) return;
+    var drop = 20, start = (header ? header.offsetHeight : 52) + drop;   // viewport position at the top of the page
+    root.style.setProperty('--study-top', Math.max(start - window.pageYOffset, drop) + 'px');   // highest: 20px from the top
+  }
+  function clear() {
+    if (cols) cols.forEach(function (img) { img.remove(); });
+    cols = null; shown = null;
+  }
+  function show(theme, list) {
+    var set = SETS[theme];
+    if (set.minInk) list = list.filter(function (p) { return typeof p.ink !== 'number' || p.ink >= set.minInk; });
+    if (!list.length) return;
+    var last = -1, i;
+    try { var v = sessionStorage.getItem(set.key); if (v !== null) last = +v; } catch (e) {}
+    do { i = Math.floor(Math.random() * list.length); } while (list.length > 1 && i === last);
+    try { sessionStorage.setItem(set.key, i); } catch (e) {}
+    shown = theme;
+    // clear space on the art's inner side (measured by tools/make_columns.py): the CSS stands every pair's art the
+    // same distance from the page, so ornate capitals don't run under it and plain shafts don't drift away
+    if (typeof list[i].inset === 'number') root.style.setProperty('--study-inset', list[i].inset);
+    cols = ['left', 'right'].map(function (side) {
+      var img = document.createElement('img');
+      img.className = 'study-col study-col-' + side;
+      img.alt = ''; img.setAttribute('aria-hidden', 'true'); img.decoding = 'async';
+      img.onload = function () { img.classList.add('ready'); place(); };
+      img.src = '/assets/columns/' + list[i][side];
+      img.dataset.column = list[i].name;
+      document.body.appendChild(img);
+      return img;
+    });
+    place();
+  }
+  function check() {
+    var theme = root.dataset.theme, set = SETS[theme];
+    if (theme === shown) return;
+    clear();
+    if (!set) return;
+    if (lists[set.list]) { show(theme, lists[set.list]); return; }
+    if (loading === set.list) return;
+    loading = set.list;
+    fetch('/assets/columns/' + set.list).then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        lists[set.list] = list || [];
+        loading = null;
+        check();   // shows whichever column style is on now (it may have changed while the list loaded)
+      }).catch(function () { loading = null; });
+  }
+  window.addEventListener('resize', place);
+  window.addEventListener('scroll', place, { passive: true });
+  check();
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+// Harbinger style (3): SERIES / VOLUME / NUMBER = year / month / day in roman numerals from the reader's clock,
+// the print year, and "Publication rendered in N seconds" (time from navigation start to the page's load event)
+(function () {
+  function roman(n) {
+    var r = '', m = [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'],
+      [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+    m.forEach(function (p) { while (n >= p[0]) { r += p[1]; n -= p[0]; } });
+    return r;
+  }
+  var d = new Date();
+  var v = { series: roman(d.getFullYear()), volume: roman(d.getMonth() + 1), number: roman(d.getDate()), year: String(d.getFullYear()) };
+  document.querySelectorAll('[data-mh]').forEach(function (el) { var k = el.getAttribute('data-mh'); if (v[k]) el.textContent = v[k]; });
+  function stamp() {
+    var s = (performance.now() / 1000).toFixed(2);
+    document.querySelectorAll('[data-mh-render]').forEach(function (el) { el.textContent = s; });
+  }
+  if (document.readyState === 'complete') stamp(); else window.addEventListener('load', stamp);
+})();
+
+// Search: a page opened from the search results (?highlight=word) marks the words (assets/search-highlight.js, a
+// module, so browsers too old for modules simply skip it).
+(function () {
+  if (!/[?&]highlight=/.test(location.search) || !('noModule' in HTMLScriptElement.prototype)) return;
+  var s = document.createElement('script');
+  s.type = 'module'; s.src = '/assets/search-highlight.js';
+  document.head.appendChild(s);
+})();
+
+// Church Ledger (5): the printed border and the red leather tips are drawn by /assets/ledger/frame.js, fetched the
+// first time the style is on (it then follows style changes itself).
+(function () {
+  var root = document.documentElement, loaded = false;
+  function check() {
+    if (loaded || !/^ledger/.test(root.dataset.theme || '')) return;
+    loaded = true;
+    var s = document.createElement('script');
+    s.src = '/assets/ledger/frame.js';
+    document.body.appendChild(s);
+  }
+  check();
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+// Tour videos' chapters under the site's own player (tools/video_chapters.py, I-49): a chapter plays the player from
+// that point instead of opening the file; elsewhere the link opens the video at the chapter (#t=seconds)
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('.vc-player a[data-seek]');
+    if (!a) return;
+    var d = a.closest('.vc-player'), v = d && d.previousElementSibling;
+    if (!v || v.tagName !== 'VIDEO') return;
+    e.preventDefault();
+    v.currentTime = +a.getAttribute('data-seek');
+    v.play();
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+})();

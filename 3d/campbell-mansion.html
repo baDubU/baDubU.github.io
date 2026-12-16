@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-Pp2lwjDEk9uRZy2Jl0EVcTOu7VU12VysjxI6vSZhg7g='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>Alexander Campbell Mansion (3D model) · RM History</title>
+<meta name="description" content="A 3D model of Alexander Campbell’s house at Bethany, West Virginia, built in stages from before 1795 to 1840, with Strangers’ Hall, the guest parlor with its scenic wallpaper, from the 1980 Historic American Buildings Survey drawings.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/campbell-mansion/campbell-mansion-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/campbell-mansion/campbell-mansion-model.js">
+<link rel="modulepreload" href="/assets/models/campbell-mansion/campbell-mansion-strangers-hall.js">
+<link rel="modulepreload" href="/assets/models/campbell-mansion/campbell-mansion-interior.js">
+<link rel="modulepreload" href="/assets/models/campbell-mansion/campbell-mansion-grounds.js">
+<link rel="modulepreload" href="/assets/study/study-model.js">
+<link rel="modulepreload" href="/assets/study/study-textures.js">
+<link rel="modulepreload" href="/assets/models/furniture.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/campbell-mansion.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alexander Campbell Mansion (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/campbell-mansion.html">
+<meta property="og:description" content="A 3D model of Alexander Campbell’s house at Bethany, West Virginia, built in stages from before 1795 to 1840, with Strangers’ Hall, the guest parlor with its scenic wallpaper, from the 1980 Historic American Buildings Survey drawings.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/wv/campbellmansion.htm">Campbell Mansion</a> <span aria-hidden="true">›</span> <span aria-current="page">3D model</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">419</span><span class="mh-rh-title">Alexander Campbell Mansion (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>Alexander Campbell Mansion</h1>
+<p class="lede cs-lede">Alexander Campbell lived in this house at Bethany from his marriage in 1811 until his death in 1866.
+It grew in stages, from a house built before 1795 by his father-in-law, John Brown, to Strangers’ Hall, the guest wing
+he added in 1840 for the visitors who came to see him. The model is built from the measured drawings the Historic
+American Buildings Survey made in 1980, with what has changed since then from recent photographs. The rooms can be shown as they were in 1866, in 1979 or today.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of the Alexander Campbell Mansion. Use the buttons below it to move round and inside."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the house" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">Outside</button>
+          <button type="button" data-go="inside" aria-pressed="false">Front hall</button>
+          <button type="button" data-go="parlor">Parlor</button>
+          <button type="button" data-go="dining">Dining hall</button>
+          <button type="button" data-go="clock">Campbell’s room</button>
+          <button type="button" data-go="thomas">Thomas Campbell’s room</button>
+          <button type="button" data-go="upstairs">Upstairs</button>
+          <button type="button" data-go="cellar">Cellar</button>
+          <button type="button" data-go="kitchen">Kitchen wing</button>
+          <button type="button" data-go="east">East end</button>
+          <button type="button" data-go="north">From the north</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Strangers’ Hall</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="shOutside">Outside the wing</button>
+          <button type="button" data-go="strangers">Guest parlor</button>
+          <button type="button" data-go="shMantel" data-poi="shMantel">Fireplace</button>
+          <button type="button" data-go="shBay" data-poi="shBay">Bay window (1980)</button>
+          <button type="button" data-go="shBedroom" data-poi="shBedroom">Bedroom</button>
+          <button type="button" data-go="shPorch">Porch</button>
+        </div>
+        <p class="cs-note">Bay window (1980) switches the house to 1980, since the bay was taken off in 1989-90.</p></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="cut" aria-pressed="false">Roof off</button>
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div>
+        <fieldset class="cs-seg" data-finish="cutaway"><legend>Roof off shows</legend>
+          <button type="button" data-value="first" aria-pressed="true">First floor</button>
+          <button type="button" data-value="second" aria-pressed="false">Second floor</button></fieldset>
+        <fieldset class="cs-seg" data-finish="doors"><legend>Inside doors</legend>
+          <button type="button" data-value="open" aria-pressed="true">Open</button>
+          <button type="button" data-value="closed" aria-pressed="false">Closed</button></fieldset></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-finish" aria-labelledby="cs-h-finish"><h2 class="cs-pane-head" id="cs-h-finish">Period &amp; finishes</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group cs-period"><h3>Period</h3>
+        <div class="cs-btns">
+          <button type="button" data-preset="1980" data-set="period=1980; porch=1980; shutters=louvred; chimney=off; fence=none; rooms=1979">1980 (HABS drawings)</button>
+          <button type="button" data-preset="today" data-set="period=today; porch=today; shutters=panelled; chimney=on; fence=today; rooms=today">Today (photographs)</button>
+        </div>
+        <p class="cs-note">1980: as the Historic American Buildings Survey drew it, with Victorian porches of sawn brackets,
+        bracketed cornices, two-over-two sashes and louvred shutters; Strangers’ Hall has a gable roof with a bracketed
+        cornice, its porch of sawn brackets under a low roof of its own, a bay window on its west end and no chimney above
+        the roof. Today: the porches have round columns, the cornices are plain, the windows have six-over-six sashes and
+        panelled shutters; Strangers’ Hall’s gable is plain, with a chimney on the ridge, and the bay window added to it
+        about 1900 is gone (taken off in 1989-90), and a white board fence with a picket gate runs along the road. What the outside looked like when Strangers’ Hall was built in 1840 is
+        not recorded in either.</p></div>
+      <div class="cs-group cs-finishes cs-fx">
+        <fieldset class="cs-seg" data-finish="period"><legend>Roofs &amp; cornice</legend>
+          <button type="button" data-value="1980" aria-pressed="false">Brackets, bay (1980)</button>
+          <button type="button" data-value="today" aria-pressed="true">Plain (today)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="porch"><legend>Porches</legend>
+          <button type="button" data-value="1980" aria-pressed="false">Sawn work (1980)</button>
+          <button type="button" data-value="today" aria-pressed="true">Columns (today)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="shutters"><legend>Windows</legend>
+          <button type="button" data-value="louvred" aria-pressed="false">2/2, louvred (1980)</button>
+          <button type="button" data-value="panelled" aria-pressed="true">6/6, panelled (today)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="chimney"><legend>Strangers’ Hall chimney</legend>
+          <button type="button" data-value="off" aria-pressed="false">None (1980)</button>
+          <button type="button" data-value="on" aria-pressed="true">On the ridge (today)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="fence"><legend>Road fence</legend>
+          <button type="button" data-value="none" aria-pressed="false">None (1980)</button>
+          <button type="button" data-value="today" aria-pressed="true">Boards and gate (today)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="rooms"><legend>Furniture &amp; walls</legend>
+          <button type="button" data-value="1866" aria-pressed="false">1866</button>
+          <button type="button" data-value="1979" aria-pressed="false">1979</button>
+          <button type="button" data-value="today" aria-pressed="true">Today</button>
+          <button type="button" data-value="off" aria-pressed="false">Empty</button></fieldset>
+      </div>
+      <p class="cs-note"><strong>Furniture &amp; walls:</strong> the rooms’ wall finishes and furniture at three dates; the view stays where it is. <strong>1866</strong>, the year
+      Alexander Campbell died, from his widow Selina’s description of the house (1882): the old parlor’s wainscot,
+      cornice and mantel “painted a sky-blue”, the tall moon-dial clock and his bed facing the west window; and Bethany
+      College’s note of the dining room’s 32 chairs. <strong>1979</strong>, from the Historic American Buildings Survey’s photographs of the old parlor
+      and Strangers’ Hall. <strong>Today</strong>, from recent photographs. Only rooms and pieces the sources show are
+      furnished, and where they stand is read off photographs; the pieces are of the kinds shown, not copies.</p>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="house" data-pos="12,16,34" data-view="outside">
+        <button type="button" class="cs-poi-go">A house built in stages</button>
+        <div class="cs-poi-text"><p>The survey of 1980 sums up the history of the house: “The east end of the house was built before 1795
+        by John Brown, father-in-law of Alexander Campbell. Buffalo Seminary, forerunner of Bethany College, was constructed
+        in Pittsburgh and reassembled on this site in 1819. After Buffalo Seminary closed in 1823, a section was renovated
+        as a dining room and bedrooms. In 1836, the brick ‘L’ was added to the house and an out-kitchen was built north of
+        the house. The hexagonal Gothic study and west parlor were constructed in 1840 by Campbell, the year Bethany College
+        was founded.” The site’s page calls it the
+        24-room house.</p><p class="cs-src">HABS WV-212, sheet 1 (1980); the site’s Campbell Mansion page.</p></div></li>
+      <li data-id="east" data-pos="43.8,12,20" data-view="east">
+        <button type="button" class="cs-poi-go">The east end</button>
+        <div class="cs-poi-text"><p>The oldest part of the house is at the east end. The ground falls away so steeply that the first floor
+        stands 8½ feet above it here, on a stone basement with its own door. The east part of the main block has a lower
+        roof than the west part, carried down at the back over the rooms behind the parlor.</p>
+        <p class="cs-src">HABS sheets 1, 5 and 6.</p></div></li>
+      <li data-id="porch" data-pos="15.7,7.05,41.8" data-view="out:-8,8,74:14,2,36">
+        <button type="button" class="cs-poi-go">The front porch</button>
+        <div class="cs-poi-text"><p>The steps climb from the garden to a porch across the middle of the front. In 1980 it had sawn
+        brackets, a scalloped edge, finials and a rail of sawn balusters over lattice; today it has round columns, a plain
+        rail and a flat roof. Use the switches to compare them.</p>
+        <p class="cs-src">HABS sheets 1 (detail of the southeast porch) and 4; recent photographs.</p></div></li>
+      <li data-id="hall" data-pos="17.5,5,24" data-view="inside">
+        <button type="button" class="cs-poi-go">The hall and stair</button>
+        <div class="cs-poi-text"><p>A double door opens into a hall that runs through the house, with the stair rising along one side to
+        the bedrooms above. Doors lead off it to the parlor, the west bedroom, the dining hall, the back rooms and, down a few
+        steps at the far end, the kitchen wing.</p><p class="cs-src">HABS sheet 2.</p></div></li>
+      <li data-id="parlor" data-pos="32,5,22" data-view="parlor">
+        <button type="button" class="cs-poi-go">The parlor</button>
+        <div class="cs-poi-text"><p>The “old parlor” of John Brown’s house, 19 feet 5 inches by 21 feet 7 inches, where Alexander
+        Campbell married Margaret Brown in 1811 and the household met for worship twice a day. Selina Campbell wrote that
+        it was “wainscoated and painted white; the cornice round the room, also the panel-work, below the sur-base, with the
+        mantel-piece, were painted a sky-blue”; today’s turquoise follows her. Beside the chimney is a glazed china
+        cupboard. Use the Furniture &amp; walls switch to see it in 1866, 1979 and today.</p>
+        <p class="cs-src">HABS sheet 2 and photograph 7 (1979); Selina Campbell, <cite>Home Life and Reminiscences of
+        Alexander Campbell</cite> (1882), p. 48; the National Historic Landmark nomination (1993); recent photographs.</p></div></li>
+      <li data-id="clockroom" data-pos="2,5,29" data-view="clock">
+        <button type="button" class="cs-poi-go">Campbell’s room: the Clock Room</button>
+        <div class="cs-poi-text"><p>When the Buffalo Seminary closed in 1823, Campbell divided its large schoolroom into his bedroom
+        and the dining room. The tall family clock with its moon dial gave the bedroom its name. Here he died on the night of
+        March 4, 1866; that afternoon, his widow wrote, “the bright sun streamed through the window upon him”, and the
+        last rays came “through the window directly in front of his bed”. That is the west window, so the bed stands with its
+        head on the east wall, where it stands today.</p>
+        <p class="cs-src">Selina Campbell (1882), pp. 49, 502; the National Historic Landmark nomination (1993); recent photographs.</p></div></li>
+      <li data-id="thomas" data-pos="38,5,8" data-view="thomas">
+        <button type="button" class="cs-poi-go">Thomas Campbell’s room</button>
+        <div class="cs-poi-text"><p>A room of beaded boards behind the old parlor. Alexander Campbell’s father, Thomas, lived in the
+        house for almost twenty years and died in 1854; the spool bed here is shown as the one he died in.</p>
+        <p class="cs-src">The National Historic Landmark photographs (1993); the site’s Campbell Mansion page.</p></div></li>
+      <li data-id="upstairs" data-pos="33,13,27" data-view="upstairs">
+        <button type="button" class="cs-poi-go">Upstairs: the seminary’s room</button>
+        <div class="cs-poi-text"><p>The stair climbs the side of the hall, turns at a landing and comes up beside a small room
+        that may have been the children’s nurse’s. Over the parlor is a room of bare pine boards with a stone chimney, shown
+        today as a room used by the students of the Buffalo Seminary. The other upstairs rooms follow the 1980 plan and are
+        shown empty. Choose Second floor under Roof off to see the whole floor.</p>
+        <p class="cs-src">HABS sheet 3; the site’s photograph “Upstairs bedroom used by students of Buffalo Seminary, 1820”;
+        the National Historic Landmark photographs (1993).</p></div></li>
+      <li data-id="dining" data-pos="0,5,10" data-view="dining">
+        <button type="button" class="cs-poi-go">The dining hall</button>
+        <div class="cs-poi-text"><p>A long room, 37 feet 9 inches by 11 feet 5 inches, joins the main house to Strangers’ Hall, which is
+        up a few steps at its west end. The long table set for many guests is after the site’s photograph of the room.</p>
+        <p class="cs-src">HABS sheet 2; the site’s photograph “Dining area toward Stranger’s Hall.”</p></div></li>
+      <li data-id="strangers" data-pos="-37.7,13,26.5" data-view="shOutside">
+        <button type="button" class="cs-poi-go">Strangers’ Hall</button>
+        <div class="cs-poi-text"><p>In 1840, the year he founded Bethany College, Campbell added a guest wing to the west end of the
+        house, joined to the dining hall: a parlor, 16 feet 7 inches by 23 feet 4 inches, with a bedroom behind it. Selina
+        Campbell called the parlor the “summer or upper parlor”: “It was specially used for the entertainment of our guests,
+        and was styled, accidentally, the ‘Stranger’s Hall.’” A neighbour passing by asked her for “seeds of those beautiful
+        flowers” growing by the “Stranger’s Hall”, dahlias on each side of the porch, and the name stayed. The site’s page
+        names some of the visitors who stayed here: Henry Clay, James A. Garfield, John C. Calhoun, Daniel Webster and
+        Jefferson Davis.</p><p class="cs-src">HABS sheets 1, 2, 4 and 6 (1980); Selina Campbell (1882), p. 51; the site’s
+        Campbell Mansion page.</p></div></li>
+      <li data-id="paper" data-pos="-42.6,7.2,9.5" data-view="in:-31.23,23.88,38,6">
+        <button type="button" class="cs-poi-go">The scenic wallpaper</button>
+        <div class="cs-poi-text"><p>The parlor is hung with a scenic paper: landscapes of trees, palms, domes and temples running round the
+        room above a dark green ground. “Mr. Campbell had it papered with paper representing the island of Calypso,” Selina
+        Campbell wrote. The landmark photographs of 1993 name it the French “Telemachus” paper by Dufour, with a panel of
+        Zuber’s “Views of North America” on the north wall, hung where a fire destroyed the first. The paper in the model is
+        an impression drawn after the photographs, not a copy of the real one.</p><p class="cs-src">Selina Campbell (1882),
+        p. 51; the National Historic Landmark photographs (1993); the site’s photographs of the room.</p></div></li>
+      <li data-id="shMantel" data-pos="-37.6,5.8,9.7" data-view="shMantel">
+        <button type="button" class="cs-poi-go">Strangers’ Hall’s fireplace</button>
+        <div class="cs-poi-text"><p>A wooden mantel with pilasters frames an arched cast-iron opening. The chimney stands in the wall
+        between the parlor and the bedroom, and the bedroom has a fireplace of its own on the other side. In 1979 a portrait
+        of the elderly Campbell hung over the mantel between two candelabra; choose 1979 under Furniture &amp; walls to see
+        it.</p><p class="cs-src">HABS sheet 6 (section A-A) and sheet 2 (plan); HABS photograph 5 (1979); the site’s
+        photographs.</p></div></li>
+      <li data-id="shBay" data-when="period=1980" data-pos="-54.5,7,17.8" data-view="out:-83.73,9,25.28:-51.73,6,17.78">
+        <button type="button" class="cs-poi-go">The bay window</button>
+        <div class="cs-poi-text"><p>In 1980 the west end of the parlor opened into a three-sided bay, 4 feet 6 inches deep, with a tall
+        window in each face and a dentilled cornice. The survey noted that it is sided with “German” clapboards, a different
+        board from the rest of the house. The bay was added about 1900, cutting away some of the scenic paper, and was taken
+        off in the restoration of 1989-90; today the west wall has a window there. Choose 1980 to see it.</p><p
+        class="cs-src">HABS sheets 2, 4 and 6, and the material notes on sheet 4; the National Historic Landmark photographs
+        (1993).</p></div></li>
+      <li data-id="shPorch" data-pos="-47.2,10.4,33.4" data-view="out:-71.73,8,51.28:-41.73,6,29.28">
+        <button type="button" class="cs-poi-go">Strangers’ Hall’s porch and door</button>
+        <div class="cs-poi-text"><p>In 1980 the porch had square posts with sawn scroll brackets and a scalloped edge under a low roof of
+        its own. Today it has round columns, a railing and two cast-iron urns at the steps, still under a low roof of its own.
+        Use the switches to compare them. Behind it the front door has six panels, with a fan of radiating bars in the glass
+        above it, between two tall windows of twelve panes over twelve. In 1881 Selina Campbell wrote that “the foundation
+        of the porch and pillars are giving away, and must be removed.”</p><p class="cs-src">HABS sheets 4 and 1 (detail of
+        the southeast porch, whose brackets and scalloped edge are the same); Selina Campbell (1882), p. 51; recent
+        photographs.</p></div></li>
+      <li data-id="shRoof" data-pos="-41.7,19,17.3" data-view="out:-77.73,30,51.28:-37.73,14,15.28">
+        <button type="button" class="cs-poi-go">Strangers’ Hall’s roof</button>
+        <div class="cs-poi-text"><p>A metal roof with standing seams, gabled at the west end, its ridge 22 feet 4 inches above the
+        ground. In 1980 it had scroll brackets under the eaves. Today the cornice is plain, the roof is red, and a brick
+        chimney with three clay pots stands on the ridge, which the 1980 drawings do not show.</p><p class="cs-src">HABS
+        sheets 4 and 6; the landmark photographs (1993) and recent ones.</p></div></li>
+      <li data-id="shBedroom" data-pos="-41.7,6,-3.3" data-view="shBedroom">
+        <button type="button" class="cs-poi-go">Strangers’ Hall’s bedroom</button>
+        <div class="cs-poi-text"><p>Behind the parlor is a bedroom, 12 feet 2 inches by 23 feet 3 inches, reached by two doors on either
+        side of the chimney. Selina Campbell wrote of “two bed-rooms back of” the parlor; the 1980 plan draws one room here.
+        Today it is furnished after the landmark photograph of 1993, “one of two bedrooms in the 1840s guest wing”: a tall
+        four-post bed, a washstand and oval portraits. Where they stand, and the bedroom’s mantel, are guessed.</p>
+        <p class="cs-src">HABS sheet 2; Selina Campbell (1882), p. 51; the National Historic Landmark photographs
+        (1993).</p></div></li>
+      <li data-id="kitchen" data-pos="4,8,-30" data-view="north">
+        <button type="button" class="cs-poi-go">The kitchen wing</button>
+        <div class="cs-poi-text"><p>Behind the house, a brick wing, painted white, holds the kitchen and a bedroom, with a great chimney
+        between them. Its north gable ends in stepped brick “crow steps”. The ground falls away behind the house, so the wing
+        stands on a storey of whitewashed basement, and the gallery along its east side is reached by open wooden stairs. In 1980 the rooms between it and the main house were the caretaker’s apartment. The
+        survey records an out-kitchen built north of the house in 1836; whether this wing began as that kitchen is not
+        stated.</p><p class="cs-src">HABS sheets 1, 2 and 5; the 1991 HABS site plan (contours); the site’s photographs of the kitchen
+        area.</p></div></li>
+      <li data-id="cellar" data-pos="33,-6,22" data-view="cellar">
+        <button type="button" class="cs-poi-go">The cellar</button>
+        <div class="cs-poi-text"><p>Under the oldest part of the house, at ground level at the east end, are the rooms of John Brown’s
+        house below stairs: “a large, old-fashioned kitchen, with a room and cellar adjoining,” Selina Campbell wrote. The
+        kitchen’s great stone hearth, with its crane and pots, stands under the parlor’s chimney. The site’s page says
+        the Campbells lived down here while the Buffalo Seminary was kept upstairs, from 1818 to 1823. Go in by the door
+        in the east end.</p>
+        <p>The landmark nomination counts “three rooms on the ground level, which were used as kitchen, pantry, and bedroom.”
+        The site’s photographs show their order: the kitchen, with its brick floor, round the hearth; through a plank door
+        just south of the hearth, a bedroom with a board floor, a dark wainscot and the window in the east end; and, by the
+        outside door, the pantry or cellar.</p>
+        <p class="cs-src">HABS sheets 5 and 6; the National Historic Landmark nomination (1993); Selina Campbell (1882), p. 48;
+        the site’s basement photographs. Where the pantry’s partition stands, and where the furniture stands, are guessed.</p></div></li>
+      <li data-id="office" data-pos="-17,6,-13.1" data-view="north">
+        <button type="button" class="cs-poi-go">The office</button>
+        <div class="cs-poi-text"><p>A small brick room, 15 feet 3 inches by 9 feet, opens off the dining hall, with a room above it. The
+        survey calls it the office. Its roof is not drawn; the model’s is a guess.</p><p class="cs-src">HABS sheets 2 and 3.</p></div></li>
+      <li data-id="study" data-pos="-178,17,30" data-view="out:-192,10,68:-178,7,30">
+        <button type="button" class="cs-poi-go">The study</button>
+        <div class="cs-poi-text"><p>Campbell’s six-sided study stands in the garden west of the house, its door to the south and the
+        1836 addition behind. It is shown here from its own model, built from its own survey drawing: white as in the 1979
+        photographs with the 1980 period, bare brick as today. To go inside, see the <a href="/campbell-study.html">model of
+        the study</a>.</p><p class="cs-src">HABS sheet 1 (site plan); HABS WV-119 (the study, 1976).</p></div></li>
+      <li data-id="school" data-pos="56,-1.8,-2.5" data-view="out:68,-6,24:51,-8,-6">
+        <button type="button" class="cs-poi-go">The schoolhouse</button>
+        <div class="cs-poi-text"><p>The small frame building behind the east end is the schoolhouse, “a one-room frame building
+        originally built in the 1820s near the northeast corner of the house,” rebuilt on the same spot in 1950-60 “using the
+        original floorboards.” Its door is on the south side, where the brick walk round the east end of the house ends, with a
+        window beside it, another at the back and a chimney at the east end. No photograph found shows its two ends, so they
+        are left plain.</p><p class="cs-src">National Historic Landmark nomination (1993); HABS site plan (1991); HABS
+        photograph 1 (1979); the site’s photograph of the back of the house; Nyttend’s photograph of the front (2011).</p></div></li>
+      <li data-id="spring" data-pos="99.3,-7,43.3" data-view="out:80,-7,68:105,-12,37">
+        <button type="button" class="cs-poi-go">The spring house</button>
+        <div class="cs-poi-text"><p>Down in the hollow east of the house is the spring house, which the landmark nomination calls
+        the smokehouse and springhouse: rebuilt in 1951-63, “although it rests over the old stone trough.” It is shown as the
+        site’s photograph shows it, white clapboard on a fieldstone base, with its door in the west side up a short wooden
+        stair.</p><p class="cs-src">National Historic Landmark nomination (1993); HABS site plan (1991); the site’s photograph
+        “The Spring House Rebuilt In The 1950’s.”</p></div></li>
+      <li data-id="well" data-pos="39.2,-5,-11.5" data-view="out:30,4,-28:39.2,-8,-11.5">
+        <button type="button" class="cs-poi-go">The well</button>
+        <div class="cs-poi-text"><p>“There is also a contributing well located between the main house and school house,” the
+        landmark nomination says. The survey of 1991 draws it as a small square, about 4½ feet across, in the court behind
+        the house, a few feet west of the schoolhouse. No photograph of it has been found, so its stone curb and board lid
+        are guessed.</p>
+        <p class="cs-src">National Historic Landmark nomination (1993); HABS WV-212 addendum, site plan (1991).</p></div></li>
+      <li data-id="fence" data-when="fence=today" data-pos="8.6,-5.4,104" data-view="out:-14,2,140:8.6,-8,88">
+        <button type="button" class="cs-poi-go">The road fence and gate</button>
+        <div class="cs-poi-text"><p>Today a white fence of four boards runs along the road, with a picket gate between two posts
+        topped with wooden balls at the foot of the front walk. The landscape survey of 1991 drew the same kind of gate and
+        fence from a photograph of about 1860 and proposed putting them back; neither its plan of the grounds as they were
+        nor the photographs of 1979 show a fence, so the 1980 period has none. The posts’ spacing and the fence’s two ends
+        are guessed.</p>
+        <p class="cs-src">HABS WV-212 addendum, sheets 4 and 10 (1991); Nyttend’s photograph of the front from the road (2011);
+        a photograph of the state marker by the fence.</p></div></li>
+      <li data-id="greenhouse" data-pos="67.6,-10,80.5" data-view="out:44,6,104:67,-13,79">
+        <button type="button" class="cs-poi-go">The greenhouse foundation</button>
+        <div class="cs-poi-text"><p>In the front yard, south-east of the house, a low dry-stone wall outlines “the stone
+        foundation of a former greenhouse/summer house” (landmark nomination). An engraving of the house published in 1879
+        shows a low glazed building in the front yard to the right of the house. The model shows only the foundation, about
+        12 by 11 feet, as the survey of 1991 drew it.</p>
+        <p class="cs-src">National Historic Landmark nomination (1993); HABS WV-212 addendum, site plan (1991); J. H. Newton,
+        <cite>History of the Pan-Handle</cite> (1879), plate “Bethany Mansion, Homestead of Alexander Campbell”.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" data-stl="sh">Strangers’ Hall, 1:50 (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/campbell-mansion/alexander-campbell-mansion.html" download="alexander-campbell-mansion.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer (Cura, PrusaSlicer, Bambu Studio and the
+        like) at 1:150 scale, about 8 by 7 inches. <strong>Strangers’ Hall, 1:50</strong> is the guest wing on its own, at three
+        times the size, about 7 by 10 inches and 5½ inches high (6½ with today’s chimney), on a level base. Press Roof off first to print either one open, so you can see the rooms.
+        The furniture is left out. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, with the land close around it, for 3D
+      viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>For fifty-five years this house was Alexander Campbell’s home, and much of his work was done from it. The
+  house is what kept him at Bethany: in 1814, when the Brush Run church planned to move to Zanesville, Ohio, his
+  father-in-law, John Brown, offered him the farm if he would stay, and the move was called off. Campbell ran the
+  Buffalo Seminary in the house from 1818 to 1823; from Bethany he published the <cite>Christian Baptist</cite> from 1823 and the
+  <cite>Millennial Harbinger</cite> from 1830, and in 1840, the year he added Strangers’ Hall, founded Bethany College.
+  Thomas Campbell died here in 1854, and Alexander Campbell in 1866. The house is a National Historic Landmark
+  (1994).</p>
+  <p>By 1840 so many people came to Bethany to see Alexander Campbell that he built Strangers’ Hall for them. Public men
+  came as well as brethren; the site’s page names Henry Clay, James A. Garfield, John C. Calhoun, Daniel Webster and
+  Jefferson Davis among the visitors who stayed there. Within thirty years of his ordination in a small frame church on
+  Brush Run, his plea to return to the New Testament had made Bethany a place the nation’s leaders visited.</p>
+
+  <h2>Reference Content</h2>
+  <p>In the summer of 1980 the Historic American Buildings Survey measured the house and drew its two floor plans, the
+  south and east elevations and a section through it (survey WV-212). No north or west elevations were drawn, and the
+  second floor is shown only as a plan, so those parts follow the plans and are otherwise guessed. What has changed since
+  1980 is from recent photographs. The rooms’ finishes and furniture are from the survey’s photographs of 1979, the
+  landmark nomination’s of 1993 and recent ones, and for 1866 from Selina Campbell’s account.</p>
+  <ul>
+    <li><strong>From the 1980 drawings:</strong> the plan of every room on the first floor, with its doors, windows and
+    fireplaces; the second floor’s outline; the south and east fronts, their windows, porches and cornices; the heights of
+    the floors and ridges; the fall of the ground; the stone foundations, clapboards, brick and standing-seam metal roofs.
+    Strangers’ Hall is on four of the six drawings: its size, 24 feet 6½ inches by 30 feet 6½ inches; the parlor, 16 feet
+    7 inches by 23 feet 4 inches, and the bedroom behind it; the walls, doors, windows, bay window and chimney breast; the
+    ceiling, 10 feet 6 inches high; the ridge and the bay’s roof; the mantel; the 1980 porch and roof.</li>
+    <li><strong>From recent photographs:</strong> today’s porches, plain cornices, six-over-six sashes, panelled shutters
+    and colours; Strangers’ Hall’s chimney, its columned porch under a low roof, railing and urns, and its west wall without
+    the bay; the scenic paper and the furniture of its parlor; the dining hall’s table; the kitchen wing’s gallery and
+    stepped gable; the schoolhouse’s door and windows and the spring house.</li>
+    <li><strong>From the 1991 landscape survey:</strong> the places and sizes of the schoolhouse, the spring house, the
+    greenhouse foundation, the well and the walks, the trees it recorded and the fall of the ground behind the house;
+    the gate and fence boards, from its drawing of the garden features.</li>
+    <li><strong>From written descriptions:</strong> the rooms in 1866, from Selina Campbell’s <cite>Home Life and
+    Reminiscences of Alexander Campbell</cite> (1882), written in the house, and her account of Strangers’ Hall, its name
+    and its paper; the room names and dates from the National Historic Landmark nomination (1993), and the dates of the
+    bay window and the wallpapers from its photographs’ captions.</li>
+    <li><strong>Guessed:</strong> the north and west sides (window places from the plans); the office’s roof; the kitchen
+    floor’s level; most mantels, Strangers’ Hall’s bedroom mantel among them; the place of today’s west window in
+    Strangers’ Hall and of its chimney on the ridge; where the furniture stands in 1866, and in Strangers’ Hall today; the
+    two ends of the schoolhouse; the well’s curb and lid; the road fence’s two ends and post spacing; where the
+    cellar’s pantry partition stands; the attic stair, drawn only as a dotted outline (the second-floor plan draws its turn
+    over the main stair, with too little headroom under it, so the outline shows it climbing above the main flight
+    instead); the trees other than those surveyed in 1991. Not shown: the picket fences behind
+    the house (in the site’s photographs; where they run is not recorded).</li>
+  </ul>
+  <p>For more, see <a href="/_states/wv/campbellmansion.htm">the Campbell Mansion</a>, <a href="/campbell-study.html">Alexander Campbell’s study</a>, <a href="/3d/gods-acre.html">God’s Acre</a> (the family
+  cemetery on the hill across the road, in 3D), <a href="/_states/wv/acampbell.htm">Alexander Campbell</a>,
+  or <a href="https://en.wikipedia.org/wiki/Alexander_Campbell_Mansion">Alexander Campbell Mansion on Wikipedia</a>.</p>
+
+  <h2>The drawings</h2>
+  <p>Historic American Buildings Survey, 1980 (public domain). Select a drawing to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="/assets/models/campbell-mansion/sheets/title.jpg"><img src="/assets/models/campbell-mansion/sheets/title-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 1: title sheet with the history of the house, a site plan and a detail of the southeast porch."><span>Sheet 1: history and site plan</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/sheets/first-floor.jpg"><img src="/assets/models/campbell-mansion/sheets/first-floor-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 2: first floor plan of the whole house."><span>Sheet 2: first floor plan</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/sheets/second-floor.jpg"><img src="/assets/models/campbell-mansion/sheets/second-floor-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 3: second floor plan, with the roofs of the one-storey parts."><span>Sheet 3: second floor plan</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/sheets/south.jpg"><img src="/assets/models/campbell-mansion/sheets/south-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 4: south elevation, the front of the house."><span>Sheet 4: south elevation</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/sheets/east.jpg"><img src="/assets/models/campbell-mansion/sheets/east-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 5: east elevation, with the stone basement and the kitchen wing's porch."><span>Sheet 5: east elevation</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/sheets/section.jpg"><img src="/assets/models/campbell-mansion/sheets/section-sm.jpg" width="720" height="480" loading="lazy" alt="Sheet 6: section A-A through Strangers' Hall and the main house."><span>Sheet 6: section A-A</span></a></li>
+  </ul>
+
+  <h2>Photographs</h2>
+  <p>From the site’s <a href="/_states/wv/campbellmansion.htm">Campbell Mansion</a> page, the Historic American Buildings Survey (1979, public domain), old postcards and Wikimedia Commons, each credited under the photograph. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images5/mansion02.jpg"><img src="https://www.therestorationmovement.com/images5/mansion02.jpg" width="1066" height="800" loading="lazy" alt="The two-storey white house with its porch and red roof, seen up the gravel lane."><span>The front, from the lane</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion03.jpg"><img src="https://www.therestorationmovement.com/images5/mansion03.jpg" width="1066" height="800" loading="lazy" alt="Strangers’ Hall, the one-storey wing with its porch, in front of the two-storey main house."><span>Strangers’ Hall and the main house</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion17.jpg"><img src="https://www.therestorationmovement.com/images5/mansion17.jpg" width="612" height="408" loading="lazy" alt="The back of the house from the yard, the kitchen wing and porches, a white fence."><span>The back of the house</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion18.jpg"><img src="https://www.therestorationmovement.com/images5/mansion18.jpg" width="612" height="408" loading="lazy" alt="Steps up to the long back porch of the kitchen wing, under a large tree."><span>The back porch and kitchen wing</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion20.jpg"><img src="https://www.therestorationmovement.com/images5/mansion20.jpg" width="979" height="653" loading="lazy" alt="The living room: a square piano, a sofa and chairs, portraits on the walls."><span>The main living room</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion23.jpg"><img src="https://www.therestorationmovement.com/images5/mansion23.jpg" width="979" height="653" loading="lazy" alt="The dining room’s long table set with a white cloth, a doorway beyond."><span>The dining room, toward Strangers’ Hall</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion24.jpg"><img src="https://www.therestorationmovement.com/images5/mansion24.jpg" width="653" height="979" loading="lazy" alt="A sitting room with red curtains and a green carpet, a lamp hanging from the ceiling."><span>The sitting room in Strangers’ Hall</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/mansion25.jpg"><img src="https://www.therestorationmovement.com/images5/mansion25.jpg" width="612" height="408" loading="lazy" alt="The stone fireplace in the basement, with iron pots and a table before it."><span>The basement kitchen</span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/habs-1979-south.jpg"><img src="/assets/models/campbell-mansion/photos/habs-1979-south-thumb.jpg" width="720" height="515" loading="lazy" alt="The long white house from the south, behind bare trees."><span>1979: the house from the south<br><small>Historic American Buildings Survey, Jack E. Boucher, 1979 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/habs-1979-southeast-room.jpg"><img src="/assets/models/campbell-mansion/photos/habs-1979-southeast-room-thumb.jpg" width="720" height="516" loading="lazy" alt="The south-east room: a fireplace with a plain mantel, a square piano, pictures on board walls."><span>1979: the south-east room (the old parlour)<br><small>Historic American Buildings Survey, Jack E. Boucher, 1979 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/habs-1979-southwest-room.jpg"><img src="/assets/models/campbell-mansion/photos/habs-1979-southwest-room-thumb.jpg" width="720" height="513" loading="lazy" alt="The room with the scenic wallpaper: a fireplace, a portrait above it, a table and chairs."><span>1979: the south-west room, with its scenic wallpaper<br><small>Historic American Buildings Survey, Jack E. Boucher, 1979 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/habs-1979-transom.jpg"><img src="/assets/models/campbell-mansion/photos/habs-1979-transom-thumb.jpg" width="720" height="514" loading="lazy" alt="A half-round fanlight of radiating wooden bars over a door."><span>1979: the fanlight over the west parlour door<br><small>Historic American Buildings Survey, Jack E. Boucher, 1979 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/habs-1979-gingerbread.jpg"><img src="/assets/models/campbell-mansion/photos/habs-1979-gingerbread-thumb.jpg" width="720" height="999" loading="lazy" alt="The porch along the house, its posts with sawn brackets."><span>1979: the porch and its sawn trim<br><small>Historic American Buildings Survey, Jack E. Boucher, 1979 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/postcard-mansion.jpg"><img src="/assets/models/campbell-mansion/photos/postcard-mansion-thumb.jpg" width="720" height="448" loading="lazy" alt="A coloured postcard of the white house among trees, with its porches."><span>Postcard: the mansion<br><small>Postcard, Tichnor Quality Views, about 1930-45 (public domain), via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/postcard-parlor.jpg"><img src="/assets/models/campbell-mansion/photos/postcard-parlor-thumb.jpg" width="720" height="457" loading="lazy" alt="A coloured postcard of the parlour: a settee and chairs by the fireplace, the scenic wallpaper, a portrait."><span>Postcard: the parlour, with Campbell’s settee and chairs<br><small>Postcard, Tichnor Quality Views, about 1930-45 (public domain), via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/postcard-guest-room.jpg"><img src="/assets/models/campbell-mansion/photos/postcard-guest-room-thumb.jpg" width="720" height="455" loading="lazy" alt="A coloured postcard of a bedroom with a carved bed, portraits and a secretary desk."><span>Postcard: the guest room<br><small>Postcard, Tichnor Quality Views, about 1930-45 (public domain), via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/campbell-mansion/photos/light-strangers-hall.jpg"><img src="/assets/models/campbell-mansion/photos/light-strangers-hall-thumb.jpg" width="720" height="540" loading="lazy" alt="Strangers’ Hall: a white wing with a red roof and a porch, a flowering tree beside it."><span>Strangers’ Hall<br><small>Photo: Chris Light, CC BY-SA 3.0, via Wikimedia Commons</small></span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>The site’s <a href="/_states/wv/brushrun.htm">Brush Run</a> page (John Brown’s offer of the farm, 1814) and <a href="/_states/wv/bethanycc.htm">Bethany Church of Christ</a> page.</li>
+    <li>Historic American Buildings Survey, <cite>Alexander Campbell Mansion, Route 67, Bethany, Brooke County, WV</cite>
+    (HABS WV-212), measured drawings by Patrick Burkart, Bill Neudorfer and Les Shepherd, drawn by David T. Marsh Jr. and
+    Willie Graham, 1980. Library of Congress.</li>
+    <li>Historic American Buildings Survey, addendum to HABS WV-212: landscape survey of the Campbell Mansion grounds by the
+    Institute for the History of Technology and Industrial Archaeology, drawn by Paul Boxley, June 1991 (site plan, sheet 4
+    of 11). Library of Congress.</li>
+    <li>The site’s <a href="/_states/wv/campbellmansion.htm">Campbell Mansion</a> page and its photographs, among them
+    those of Strangers’ Hall (its parlor, the sitting room and the dining area toward it).</li>
+    <li>Photographs of the house on Wikimedia Commons by Nyttend (public domain) and Shonebrooks (CC BY-SA 4.0), used as
+    references for today’s porches, windows and colours.</li>
+    <li>Selina Huntington Campbell, <cite>Home Life and Reminiscences of Alexander Campbell</cite> (St. Louis, 1882), pp. 47-58
+    (Strangers’ Hall, p. 51).</li>
+    <li>James H. Charleton, National Historic Landmark nomination, <cite>Campbell Mansion</cite> (National Park Service, 1993),
+    with photographs by Bethany College.</li>
+    <li>Historic American Buildings Survey photographs by Jack E. Boucher, 1979 (HABS WV-212, photographs 1-7), Library of Congress.</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Alexander_Campbell_Mansion">Alexander Campbell Mansion</a>.</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>

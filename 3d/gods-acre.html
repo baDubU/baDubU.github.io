@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-BKdgO2hPm77m9gkm3HEgXguo1aicmM19Jf34od4my9k='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>God’s Acre, the Campbell Cemetery at Bethany (3D model) · RM History</title>
+<meta name="description" content="A 3D model of God’s Acre, the Campbell family cemetery on the hill above the Campbell Mansion at Bethany, West Virginia: the stone wall and its steps, Alexander Campbell’s monument, the Pendleton obelisk, the Barclays, Robert Richardson, and every numbered grave, searchable by name.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/gods-acre/gods-acre-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/gods-acre/gods-acre-model.js">
+<link rel="modulepreload" href="/assets/models/gods-acre/gods-acre-graves.js">
+<link rel="modulepreload" href="/assets/models/gods-acre/gods-acre-levels.js">
+<link rel="modulepreload" href="/assets/models/gods-acre/gods-acre-stones.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/gods-acre.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="God’s Acre, the Campbell Cemetery at Bethany (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/gods-acre.html">
+<meta property="og:description" content="A 3D model of God’s Acre, the Campbell family cemetery on the hill above the Campbell Mansion at Bethany, West Virginia: the stone wall and its steps, Alexander Campbell’s monument, the Pendleton obelisk, the Barclays, Robert Richardson, and every numbered grave, searchable by name.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/wv/godsacre.htm">God’s Acre</a> <span aria-hidden="true">›</span> <span aria-current="page">3D model</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">422</span><span class="mh-rh-title">God’s Acre, the Campbell Cemetery at Bethany (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>God’s Acre</h1>
+<p class="lede cs-lede">When Amanda, the fifth child of Alexander and Margaret Campbell, died in 1820, Campbell chose this
+hillside above his house at Bethany for a family burying ground and called it “God’s Acre.” Campbell himself lies here,
+with his parents, both his wives, thirteen of his fourteen children, many of his family, and presidents and teachers of
+Bethany College. A wall of great hewn stones, built after his death in 1866, closes it in; there is no gate, only steps
+over the wall.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of God’s Acre, the Campbell family cemetery at Bethany. Use the buttons below it to move round and inside."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the cemetery" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">Outside</button>
+          <button type="button" data-go="inside" aria-pressed="false">Over the steps</button>
+          <button type="button" data-go="fromsteps">From the top of the steps</button>
+          <button type="button" data-go="campbell">Alexander Campbell</button>
+          <button type="button" data-go="pendleton">The Pendletons</button>
+          <button type="button" data-go="barclays">The Barclays</button>
+          <button type="button" data-go="decima">Decima Barclay</button>
+          <button type="button" data-go="richardson">Robert Richardson</button>
+          <button type="button" data-go="mausoleum">The mausoleum</button>
+          <button type="button" data-go="steps">The steps</button>
+          <button type="button" data-go="lane">The lane up</button>
+          <button type="button" data-go="above">From above</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-find" aria-labelledby="cs-h-find"><h2 class="cs-pane-head" id="cs-h-find">Find a grave</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group">
+        <label for="ga-find" class="cs-find-label">Name</label>
+        <select id="ga-find" class="cs-find"><option value="">Choose a name…</option></select>
+        <p class="cs-note">The names and numbers are the cemetery’s own list, as given on the site’s
+        <a href="/_states/wv/godsacre.htm">God’s Acre</a> page. Each grave is placed where the cemetery’s guide shows it; the
+        guide is a sketch, not drawn to scale, fitted here to the 1991 survey at its monuments, so a grave may lie some feet
+        from where it is shown. A few names in the list have no number on the guide and cannot be shown.</p></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-finish" aria-labelledby="cs-h-finish"><h2 class="cs-pane-head" id="cs-h-finish">Switches</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group cs-finishes cs-fx">
+        <fieldset class="cs-seg" data-finish="plants"><legend>Trees and shrubs inside</legend>
+          <button type="button" data-value="on" aria-pressed="true">Shown</button>
+          <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
+        <fieldset class="cs-seg" data-finish="woods"><legend>Woods outside the wall</legend>
+          <button type="button" data-value="off" aria-pressed="true">Hidden</button>
+          <button type="button" data-value="on" aria-pressed="false">Shown</button></fieldset>
+        <fieldset class="cs-seg" data-finish="names"><legend>Ordinary stones</legend>
+          <button type="button" data-value="on" aria-pressed="true">Names from the list</button>
+          <button type="button" data-value="off" aria-pressed="false">Plain</button></fieldset>
+        <fieldset class="cs-seg" data-finish="groups"><legend>Family groups</legend>
+          <button type="button" data-value="off" aria-pressed="true">Hidden</button>
+          <button type="button" data-value="on" aria-pressed="false">Coloured</button></fieldset>
+        <fieldset class="cs-seg" data-finish="thomas"><legend>Thomas Campbell’s headstone</legend>
+          <button type="button" data-value="now" aria-pressed="true">Today’s</button>
+          <button type="button" data-value="old" aria-pressed="false">The original</button></fieldset>
+      </div>
+      <p class="cs-note"><strong>Woods outside the wall:</strong> hidden at first, because their many trees make the model slow
+      on some computers and phones; show them to see the cemetery in its woods on the hillside (where they stand is a guess).</p>
+      <p class="cs-note"><strong>Family groups:</strong> the cemetery’s list sorts the graves into eight “books” (the files of
+      the Historic Bethany museum). Coloured, each grave has a disc of its group’s colour:
+      <span class="ga-key" style="--c:#b3261e">Thomas Campbell’s family</span>,
+      <span class="ga-key" style="--c:#1f5fbf">Alexander Campbell’s family</span>,
+      <span class="ga-key" style="--c:#1d9a8a">Alexander Campbell Jr.’s family</span>,
+      <span class="ga-key" style="--c:#8a3fb8">Decima Campbell’s family</span>,
+      <span class="ga-key" style="--c:#e0a21a">presidents of Bethany College</span>,
+      <span class="ga-key" style="--c:#e46a12">trustees</span>,
+      <span class="ga-key" style="--c:#3f9a2c">faculty</span>,
+      <span class="ga-key" style="--c:#8c8c8c">others</span>.</p>
+      <p class="cs-note"><strong>Thomas Campbell’s headstone:</strong> the stone at his grave today is a replacement. The
+      original went missing, was found by a boy in a field in Wheeling and is now in the Campbell Mansion; switch to see it
+      back at the grave, with the words of the photographs taken of it there (its size is judged from its shape).</p>
+      <p class="cs-note"><strong>Trees and shrubs:</strong> the trees and shrubs inside the wall are those drawn on the 1991
+      survey, sized from it, except where the 2012 photographs differ (a few shrubs gone, one hemlock now a broad-leaved
+      tree); hide them to see the stones. <strong>Ordinary stones:</strong> the monuments named in the points
+      of interest, and the stones of six of Alexander Campbell’s children, are modelled from the site’s photographs, with
+      their real inscriptions where the photographs can be read. Every other grave has a headstone
+      of a kind seen in the photographs, marble for the older graves and granite for the later ones; its shape is not that
+      grave’s own, and the name cut on it is the name in the cemetery’s list, not the real inscription.
+      <strong>The lie of the ground</strong> is from the US Geological Survey’s lidar (the bare ground, about one point a
+      yard), fitted to the wall: the hillside falls some 20 feet from the north-west corner to the north-east and rises
+      nearly 30 feet to the south-west.</p>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="acre" data-pos="0,31.66,0" data-view="above">
+        <button type="button" class="cs-poi-go">God’s Acre</button>
+        <div class="cs-poi-text"><p>“Young Amanda was the first loss for Margaret and Alexander Campbell. It was at the time of
+        her death that Campbell selected this hillside above the Mansion as the site for the family cemetery and gave it the
+        name, ‘God’s Acre.’ Campbell, himself, is buried at this site, as are 13 of his 14 children, wives Margaret and
+        Selina, parents, many of his siblings, as well as many of his descendants. Here, too, are former presidents and
+        professors of Bethany College as well as leaders and missionaries of the Disciples of Christ.” The ground within the
+        wall is about 160 by 200 feet, three-quarters of an acre.</p>
+        <p class="cs-src">The site’s God’s Acre page; HABS WV-212 (1991), sheet 5.</p></div></li>
+      <li data-id="wall" data-pos="-81,8.56,-60" data-view="wall">
+        <button type="button" class="cs-poi-go">The wall</button>
+        <div class="cs-poi-text"><p>“The wall of hand-hewn stone is seven feet high — three feet beneath the ground and four
+        above. Stone for the wall was purchased from a grist mill operator located on Buffalo Creek. Construction was
+        supervised by Col. Alexander Campbell in fulfillment of a request contained in his celebrated father’s will.” Under a
+        photograph the page adds: “In 1866, after the death of Alexander Campbell, the present wall was built encircling the
+        cemetery made of stones taken from two old flour mills on Buffalo Creek.” The survey of 1991 draws it one great stone
+        thick, stone by stone.</p>
+        <p class="cs-src">The site’s God’s Acre page; HABS WV-212 (1991), sheet 5; photographs godsacre01, 04.</p></div></li>
+      <li data-id="steps" data-pos="-81,21.14,-6.2" data-view="steps">
+        <button type="button" class="cs-poi-go">The steps over the wall</button>
+        <div class="cs-poi-text"><p>“The visitor gains entrance to the Campbell Cemetery by stone steps placed on either side of
+        a wall that encircles the grounds … The wall and steps, in contrast to a gate that could be left open or unlatched,
+        kept grazing animals from straying onto the grounds.” A pipe handrail helps the climb. Click the steps to go in.</p>
+        <p class="cs-src">The site’s God’s Acre page; HABS WV-212 (1991), sheet 5; photograph godsacre03; the painted map.</p></div></li>
+      <li data-id="campbell" data-pos="-48.45,21.43,-57.75" data-view="campbell">
+        <button type="button" class="cs-poi-go">Alexander Campbell’s monument</button>
+        <div class="cs-poi-text"><p>“To the left of the steps” stands “the monument to Alexander Campbell. It is made from
+        Italian marble and rests atop a 4,000-pound granite foundation. Its arched sides are reminiscent of those found along
+        Bethany College’s Old Main.” The inscription: “In Memoriam / Alexander Campbell / Defender of the faith once delivered
+        to the saints / Founder of Bethany College / who being dead yet speaketh by his numerous writings and holy example /
+        Born in the County of Antrim, Ireland, Sept. 12, 1788 / Died at Bethany, Va. March 4th, 1866.”</p>
+        <p class="cs-src">The site’s God’s Acre and Alexander Campbell pages; photographs campbell09, 10, 13; its place and
+        foundation from HABS WV-212 (1991), sheet 5.</p></div></li>
+      <li data-id="thomas" data-pos="-45.6,13.88,-53.8" data-view="in:-37.5,-53.6,90,-6,7.14">
+        <button type="button" class="cs-poi-go">Thomas and Jane Campbell</button>
+        <div class="cs-poi-text"><p>Thomas Campbell, Alexander’s father and author of the <cite>Declaration and Address</cite>, lies
+        “just south of A. Campbell’s grave,” near Jane, his wife. His stone reads in part: “Thomas Campbell / Father of
+        Alexander &amp; Archibald W. Campbell / Born in County Down, Ireland, Feb. 1, 1763, and died at the residence of his
+        son Alexander, January 4, 1854. Aged 91 years, 11 months, 5 days.” The stone here is a replacement: “A number of years
+        ago, the headstone of Thomas Campbell went missing … A boy playing in a field found the old stone in Wheeling, WV,
+        several miles away. It … is now on display in the Genealogy Room upstairs in the Campbell Mansion.” A switch puts
+        the original back at the grave.</p>
+        <p class="cs-src">The site’s Thomas Campbell page; photographs campbell13, godsacre16 (images4).</p></div></li>
+      <li data-id="wives" data-pos="-46.6,13.13,-66" data-view="in:-38,-66,90,-8,6.07">
+        <button type="button" class="cs-poi-go">Margaret and Selina</button>
+        <div class="cs-poi-text"><p>Campbell’s two wives share grave 53 in the cemetery’s list: Margaret Brown Campbell, who
+        died in 1827 at 36, the mother of his first eight children, all of whom died before him; and Selina Huntington
+        Bakewell Campbell, born in Litchfield, England, in 1802, who died at Bethany in 1897. The stone in the model carries
+        the words the site transcribes for them.</p>
+        <p class="cs-src">The site’s pages on Campbell’s children and on Margaret Brown Campbell.</p></div></li>
+      <li data-id="amanda" data-pos="-47.6,8.32,-78.8" data-view="in:-40,-78.8,90,-12,3.78">
+        <button type="button" class="cs-poi-go">Amanda, the first grave</button>
+        <div class="cs-poi-text"><p>“The cemetery was established in 1820 at the first death in the family, Amanda (#56), the
+        fifth child of Alexander and Margaret Campbell.” She lived from February to August 1820. Her small stone has weathered
+        almost smooth.</p>
+        <p class="cs-src">The cemetery’s guide; the site’s page on Campbell’s children; photograph godsacre10.</p></div></li>
+      <li data-id="children" data-pos="-46.93,9.6,-70.31" data-view="in:-38.5,-70.3,90,-10,5.57">
+        <button type="button" class="cs-poi-go">Campbell’s children</button>
+        <div class="cs-poi-text"><p>Thirteen of Alexander Campbell’s fourteen children lie here; ten of them died before him.
+        Their stones, as the site photographs them, are in the model with the words that can still be read: Margaretta’s
+        small brown stone of 1826, “aged 17 Months. Their angels always behold the face of my Father which is in heaven”;
+        Eliza Ann’s, “wife of Dr. John C. Campbell of Wellsburg”; Maria Louisa Henley’s, under its carved willow and urn;
+        Jane Campbell Ewing’s, its lettering worn away; and, from the later family, Virginia C. Thompson’s low granite marker
+        (1834–1908) and the stone of Alexander Campbell Jr. (1831–1906), “born &amp; died at Bethany, W. Va.”</p>
+        <p class="cs-src">The site’s page on Campbell’s children; photographs godsacre15-18, 20, 21.</p></div></li>
+      <li data-id="pendleton" data-pos="-22.25,33.57,-6.5" data-view="pendleton">
+        <button type="button" class="cs-poi-go">The Pendleton obelisk</button>
+        <div class="cs-poi-text"><p>“The tallest memorial on the grounds is that of W. K. Pendleton, Campbell’s twice son-in-law
+        and second president of Bethany College. Both his wife, Clarinda and Lavinia are buried by his side.” Before the
+        obelisk stand their square granite stones: Clarinda (with her baby Lavinia), Lavinia, and W. K. Pendleton, “Second
+        President of Bethany College. Born at Yanceyville, Va. Sept. 7, 1817. Died at Bethany, W. Va. Sept. 1, 1899.” On the
+        obelisk: “He that overcometh shall inherit all things, and I will be his God and he shall be my son.”</p>
+        <p class="cs-src">The site’s God’s Acre and W. K. Pendleton pages; photographs pendleton13, 15, 17, 18, 21; godsacre12,
+        13; its place from HABS WV-212 (1991), sheet 5.</p></div></li>
+      <li data-id="richardson" data-pos="5.95,16.5,-11.6" data-view="richardson">
+        <button type="button" class="cs-poi-go">Robert Richardson</button>
+        <div class="cs-poi-text"><p>“Behind the Pendleton monuments between some trees is the grave of Alexander Campbell’s
+        biographer, Robert Richardson,” the author of the <cite>Memoirs of Alexander Campbell</cite>. His granite shaft reads:
+        “Robert Richardson / Born at Pittsburgh, Pa. / Sept. 26, 1806 / Died at Bethphage / Oct. 22, 1876.” His wife Rebecca’s
+        name is on another face. “Bethphage is the name of the hills surrounding Bethany.”</p>
+        <p class="cs-src">The site’s God’s Acre and Robert Richardson pages; photographs richardson04, 05, 07.</p></div></li>
+      <li data-id="barclays" data-pos="-46.2,19.01,-3.25" data-view="barclays">
+        <button type="button" class="cs-poi-go">“Our First Missionaries”</button>
+        <div class="cs-poi-text"><p>“A marker near the entrance reads, ‘Our First Missionaries.’ This refers to James T. and
+        Julia Barclay, who established a Disciples mission in Jerusalem.” Their two stones with rolled tops stand side by side:
+        “James Turner Barclay / Born May 7, 1807 / Died Oct. 20, 1874” and “Julia Ann Barclay / Born June 30, 1813 / Died April
+        19, 1908,” with the verses “Precious in the sight of the Lord is the death of his saints” and “Go into all the world
+        and preach the gospel to every creature.” <span class="cs-guess">Where on the stones the motto and the verses are cut
+        is not seen in the photographs; the model puts them on the base and the backs.</span></p>
+        <p class="cs-src">The site’s God’s Acre and J. T. Barclay pages; photographs barclay02, 09.</p></div></li>
+      <li data-id="decima" data-pos="-55.95,14.63,-33.6" data-view="decima">
+        <button type="button" class="cs-poi-go">Decima Campbell Barclay</button>
+        <div class="cs-poi-text"><p>Decima, the youngest of Campbell’s fourteen children and the last of them to die, “Born Oct.
+        12, 1840, Died May 4, 1920,” lies under a white marble tomb with a carved frieze and a book on its lid, beside an oval
+        flower bed. She was “one of the last Campbells to be buried at God’s Acre.”</p>
+        <p class="cs-src">The site’s God’s Acre page and the page on Campbell’s children; photographs godsacre02, 03, 11; the
+        tomb’s outline (“BARCLAY”) from HABS WV-212 (1991), sheet 5.</p></div></li>
+      <li data-id="ewing" data-pos="-57,15.04,-46" data-view="in:-49,-46,90,-8,7.97">
+        <button type="button" class="cs-poi-go">Margaret Campbell Ewing</button>
+        <div class="cs-poi-text"><p>A marble pedestal with an urn marks Margaret B. Campbell, the daughter of Alexander and Selina,
+        “wife of John O. Ewing … Born April 23, 1829, and died of consumption October 22, 1848,” at nineteen.</p>
+        <p class="cs-src">The site’s page on Campbell’s children; photograph godsacre14.</p></div></li>
+      <li data-id="mckeever" data-pos="-42.4,13.88,-33.7" data-view="in:-35,-33.7,90,-10,8.87">
+        <button type="button" class="cs-poi-go">Jane and Matthew McKeever</button>
+        <div class="cs-poi-text"><p>“God’s Acre is the final resting place also for Campbell’s sister, Jane McKeever, and her
+        husband Matthew. Jane Campbell McKeever established Pleasant Hill Seminary for Women in nearby West Middletown, Pa. The
+        McKeevers’ home was a stop on the Underground Railroad, helping slaves escape to the free state of Pennsylvania.”</p>
+        <p class="cs-src">The site’s God’s Acre and McKeever pages.</p></div></li>
+      <li data-id="mausoleum" data-pos="-24.6,30.96,53" data-view="mausoleum">
+        <button type="button" class="cs-poi-go">The Campbell mausoleum</button>
+        <div class="cs-poi-text"><p>The 1991 survey names a “Campbell Mausoleum” in the south part of the ground; the cemetery’s
+        list gives grave “300 M” to Argyle, Catherine, Jeanne, Martha and Patrick Campbell. <span class="cs-guess">Only its
+        outline is surveyed; its front, door and height are taken from the cemetery’s sketches and a distant photograph, and the
+        lettering over its door is a guess.</span></p>
+        <p class="cs-src">HABS WV-212 (1991), sheet 5; the cemetery’s guide and painted map; photograph godsacre03.</p></div></li>
+      <li data-id="presidents" data-pos="11.65,17.65,28" data-view="in:20,28,90,4,11.13">
+        <button type="button" class="cs-poi-go">Presidents of Bethany College</button>
+        <div class="cs-poi-text"><p>“Other Bethany presidents buried in the cemetery are William K. Woolery, the first alumnus to
+        be elected president; Archibald McLean, a Canadian well know[n] as the head of the Disciples foreign missionary effort
+        for 44 years; B. C. Hagerman; Cloyd Goodnight; and two Cramblets — Thomas Ellsworth, the father, and Wilbur Haverfield,
+        the son; and Perry Gresham, who was Bethany’s president for 19 years.” Find each by name in “Find a grave.” <span
+        class="cs-guess">The tall dark spire here is taken to be the Woolerys’: the cemetery’s guide draws a spire beside their
+        graves, and one stands in this direction in the 2012 photographs; its shape is a guess.</span></p>
+        <p class="cs-src">The site’s God’s Acre page; the cemetery’s guide; photograph godsacre03.</p></div></li>
+      <li data-id="lane" data-pos="-125,22.72,-110" data-view="lane">
+        <button type="button" class="cs-poi-go">The lane from the Mansion</button>
+        <div class="cs-poi-text"><p>“When you see the historical marker on the right, you should turn right, go through the gate
+        pillars, as you go up the hill toward God’s Acre Cemetery.” The lane climbs from Route 67, across the road from the
+        Campbell Mansion, and turns to the wall a little north of the steps. <span class="cs-guess">Its course is taken from the
+        1991 survey, which is less exact here.</span></p>
+        <p class="cs-src">The site’s God’s Acre page; HABS WV-212 (1991), sheet 6.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/gods-acre/gods-acre.html" download="gods-acre.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer (Cura, PrusaSlicer, Bambu Studio and the
+        like) at 1:300 scale, about 6½ by 8 inches: the walled ground, the wall, the steps and the stones. The trees, the lane
+        and the land round about are left out. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, with the land close around it, for 3D
+      viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>God’s Acre holds the family of the Restoration Movement’s best-known leader and the people of the college he founded.
+  Thomas Campbell, whose <cite>Declaration and Address</cite> of 1809 is called here “arguably the most significant religious
+  document written in 19th century America,” lies beside his son. Around them are the Pendletons, the Barclays who went to
+  Jerusalem as the Disciples’ first missionaries, Robert Richardson, who wrote Campbell’s <cite>Memoirs</cite>, the McKeevers,
+  and the presidents of Bethany College from W. K. Pendleton to Perry Gresham. The site’s page gives the cemetery’s list of
+  some 270 burials, with numbers that match the cemetery’s own guide; every one of them can be found in the model.</p>
+
+  <h2>Reference Content</h2>
+  <p>The plan is measured: in June 1991 the Institute for the History of Technology and Industrial Archaeology recorded the
+  Campbell landscape for the Historic American Buildings Survey, and its sheet 5, the Campbell Cemetery site plan, draws the
+  wall stone by stone at a scale of one inch to ten feet, with the steps, the monuments it names and every tree and shrub.
+  The graves are placed from the cemetery’s own guide; the monuments are modelled from the site’s photographs.</p>
+  <ul>
+    <li><strong>From the survey (1991):</strong> the wall, about 163 by 201 feet and not quite square; the steps; the places and
+    plan sizes of the Campbell monument, the Pendleton and Richardson monuments, the Myers, Barclay, Hagerman and Nave stones
+    and the Campbell mausoleum; the oval bed; the trees and shrubs, with their spread; the lane (sheet 6).</li>
+    <li><strong>From the cemetery’s guide and list:</strong> where each of some 260 numbered graves lies, and whose it is.</li>
+    <li><strong>From the photographs (2008, 2012):</strong> the wall’s stones and height; the monuments’ shapes and inscriptions;
+    that the stones face east, toward the feet of their graves, except the Pendletons’, which face west toward the steps.</li>
+    <li><strong>From the lidar:</strong> the lie of the ground inside the wall and round about, from the US Geological
+    Survey’s elevation model of the bare ground (about one point a yard), fitted to the wall, which shows in it as a low
+    ridge on all four sides.</li>
+    <li><strong>Guessed:</strong> the shapes of the ordinary headstones; the mausoleum’s front; the
+    Woolery spire; the woods round about.</li>
+  </ul>
+  <p>For more, see <a href="/_states/wv/godsacre.htm">God’s Acre</a>, <a href="/_states/wv/acampbell.htm">Alexander Campbell</a>,
+  <a href="/_states/wv/tcampbell.htm">Thomas Campbell</a>, <a href="/_states/wv/campbellchildren.htm">Campbell’s children</a>,
+  the <a href="/3d/campbell-mansion.html">Campbell Mansion in 3D</a>, or
+  <a href="https://en.wikipedia.org/wiki/Alexander_Campbell_Mansion">Alexander Campbell Mansion on Wikipedia</a>.</p>
+
+  <h2>The photographs</h2>
+  <p>Taken by Scott Harp in May 2012 and by Tom L. Childers in June 2008, and three by Chris Light (June 2011) from Wikimedia Commons, credited under each. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre03.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre03.jpg" width="2496" height="589" loading="lazy" alt="A panorama from the steps: the west wall to either side, Campbell’s monument on the left, the Pendleton obelisk in the middle, the woods beyond."><span>03: from the steps</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre04.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre04.jpg" width="1066" height="800" loading="lazy" alt="The wall of great hewn stones from the lawn outside, the monuments showing over it."><span>04: the wall from outside</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre02.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre02.jpg" width="1066" height="800" loading="lazy" alt="Campbell’s white Gothic monument, Decima Barclay’s tomb and the oval bed of white flowers."><span>02: the Campbell graves</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/campbell13.jpg"><img src="https://www.therestorationmovement.com/images5/campbell13.jpg" width="800" height="1066" loading="lazy" alt="Alexander Campbell’s monument with Thomas Campbell’s headstone before it, at evening."><span>Campbell’s monument</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/pendleton21.jpg"><img src="https://www.therestorationmovement.com/images5/pendleton21.jpg" width="1066" height="800" loading="lazy" alt="The Pendleton obelisk with the row of square granite stones before it."><span>The Pendleton obelisk</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/barclay02.jpg"><img src="https://www.therestorationmovement.com/images5/barclay02.jpg" width="1066" height="800" loading="lazy" alt="The two Barclay stones with rolled tops, the wall behind them."><span>The Barclays</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre09.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre09.jpg" width="992" height="1278" loading="lazy" alt="The cemetery’s Guide to the Campbell Family Cemetery: numbered boxes for the graves and sketches of the monuments."><span>The cemetery’s guide</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre08.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre08.jpg" width="1518" height="1116" loading="lazy" alt="A painted map of God’s Acre: the graves as small stones, the monuments drawn, the wall and steps along the bottom."><span>The painted map</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre01.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre01.jpg" width="1066" height="800" loading="lazy" alt="The long stone wall on the hillside, with monuments showing over it."><span>The wall from below</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/godsacre07.jpg"><img src="https://www.therestorationmovement.com/images5/godsacre07.jpg" width="1066" height="800" loading="lazy" alt="The graves inside the wall at evening, the Pendleton obelisk at the edge."><span>Inside the wall, at evening</span></a></li>
+    <li><a href="/assets/models/gods-acre/photos/light-wall.jpg"><img src="/assets/models/gods-acre/photos/light-wall-thumb.jpg" width="720" height="296" loading="lazy" alt="The hewn-stone wall with white monuments behind it."><span>The wall and the monuments<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/gods-acre/photos/light-monument.jpg"><img src="/assets/models/gods-acre/photos/light-monument-thumb.jpg" width="640" height="854" loading="lazy" alt="A tall stone monument with a finial, gravestones around it."><span>A monument by the wall<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/gods-acre/photos/light-marker.jpg"><img src="/assets/models/gods-acre/photos/light-marker-thumb.jpg" width="720" height="540" loading="lazy" alt="The Campbell Cemetery historical marker by the road."><span>The roadside marker<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>Historic American Buildings Survey, HABS WV-212, addendum to Alexander Campbell Mansion: Campbell Landscape
+    Documentation, Institute for the History of Technology and Industrial Archaeology, Landscape Recording Project, June
+    1991: sheet 5 of 11, “Campbell Cemetery Site Plan, Existing Plant Material” (drawn by Christina Spyrakos; partly from W. W.
+    Pilchard’s 1955 map of the cemetery), and sheet 6, “Road to Campbell Cemetery” (John Anderes). Library of Congress.</li>
+    <li>“Guide to the Campbell Family Cemetery,” and the painted map of God’s Acre, photographed for the site’s God’s Acre page,
+    with the cemetery’s list of graves (the files of the Historic Bethany museum).</li>
+    <li>The site’s pages: <a href="/_states/wv/godsacre.htm">God’s Acre</a>, <a href="/_states/wv/acampbell.htm">Alexander
+    Campbell</a>, <a href="/_states/wv/tcampbell.htm">Thomas Campbell</a>, <a href="/_states/wv/campbellchildren.htm">Campbell’s
+    children</a>, <a href="/_states/wv/pendleton,wk.htm">W. K. Pendleton</a>, <a href="/_states/wv/richardson,robert.htm">Robert
+    Richardson</a>, <a href="/_states/wv/barclay,jt.htm">J. T. Barclay</a>, <a href="/_states/wv/mckeever.htm">the McKeevers</a>,
+    and their photographs (May 2012; June 2008).</li>
+    <li>U.S. Geological Survey, 3D Elevation Program (3DEP): the bare-earth elevation model of Brooke County, West Virginia,
+    from lidar, at one metre (public domain).</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Alexander_Campbell_Mansion">Alexander Campbell Mansion</a>.</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>

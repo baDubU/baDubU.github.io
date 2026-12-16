@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-TrmNJnmEnsEgl/+xHIsxk0HzVFO9YimgDM/Cta8Hfw4='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>Cane Ridge Meeting House (3D model) · RM History</title>
+<meta name="description" content="A 3D model of the 1791 Cane Ridge Meeting House, built from the 1934 Historic American Buildings Survey drawings, as it stood in 1798, 1801, 1829, 1882 and 1934 and as it stands today inside the stone shrine of 1957.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/cane-ridge/cane-ridge-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/cane-ridge/cane-ridge-model.js">
+<link rel="modulepreload" href="/assets/models/cane-ridge/cane-ridge-shrine.js">
+<link rel="modulepreload" href="/assets/models/cane-ridge/cane-ridge-furnishings.js">
+<link rel="modulepreload" href="/assets/models/camp-ground.js">
+<link rel="modulepreload" href="/assets/models/furniture.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/cane-ridge.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cane Ridge Meeting House (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/cane-ridge.html">
+<meta property="og:description" content="A 3D model of the 1791 Cane Ridge Meeting House, built from the 1934 Historic American Buildings Survey drawings, as it stood in 1798, 1801, 1829, 1882 and 1934 and as it stands today inside the stone shrine of 1957.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/kentucky/caneridge.htm">Cane Ridge Meetinghouse</a> <span aria-hidden="true">›</span> <span aria-current="page">3D model</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">105</span><span class="mh-rh-title">Cane Ridge Meeting House (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>Cane Ridge Meeting House</h1>
+<p class="lede cs-lede">Robert Finley’s congregation built this blue ash log meeting house at Cane Ridge, Kentucky, in 1791.
+Barton W. Stone preached here from 1796, and the great revival of August 1801 gathered round it. This model is built from
+the measured drawings the Historic American Buildings Survey made in 1934, and furnished from James R. Rogers’s book of 1910.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of the Cane Ridge Meeting House. Use the buttons below it to move round and inside."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the meeting house" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">Outside</button>
+          <button type="button" data-go="inside" aria-pressed="false">Step inside</button>
+          <button type="button" data-go="pulpit">Pulpit</button>
+          <button type="button" data-go="gallery">Gallery</button>
+          <button type="button" data-go="roof">Roof framing</button>
+          <button type="button" data-go="camp">Preaching stand</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="cut" aria-pressed="false">Roof off</button>
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-finish" aria-labelledby="cs-h-finish"><h2 class="cs-pane-head" id="cs-h-finish">Period &amp; finishes</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group cs-period"><h3>Period</h3>
+        <div class="cs-btns">
+          <button type="button" data-preset="1798" data-set="exterior=logs; interior=logs; chinking=none; gallery=on; pulpit=raised; eastdoor=open; ladder=on; floor=puncheon; seats=puncheon; stairs=off; camp=off; shrine=off">1798</button>
+          <button type="button" data-preset="1801" data-set="exterior=logs; interior=logs; chinking=mud; gallery=on; pulpit=raised; eastdoor=open; ladder=on; floor=puncheon; seats=puncheon; stairs=off; camp=on; shrine=off">1801</button>
+          <button type="button" data-preset="1829" data-set="exterior=weather; interior=plaster; chinking=mud; gallery=off; pulpit=raised; eastdoor=open; ladder=off; floor=boards; seats=benches; stairs=off; camp=off; shrine=off">1829</button>
+          <button type="button" data-preset="1882" data-set="exterior=weather; interior=plaster; chinking=mud; gallery=off; pulpit=east; eastdoor=closed; ladder=off; floor=boards; seats=pews; stairs=off; camp=off; shrine=off">1882</button>
+          <button type="button" data-preset="1934" data-set="exterior=logs; interior=logs; chinking=cement; gallery=on; pulpit=north; eastdoor=open; ladder=off; floor=boards; seats=pews; stairs=on; camp=off; shrine=off">1934</button>
+          <button type="button" data-preset="1957" data-set="exterior=logs; interior=logs; chinking=cement; gallery=on; pulpit=box; eastdoor=open; ladder=off; floor=boards; seats=pews; stairs=on; camp=off; shrine=on">1957–today</button>
+        </div>
+        <p class="cs-note">1798: as William Rogers remembered it, with no chinking between the logs. 1801: the year of the great revival,
+        with a preaching stand in the woods. 1829: weatherboarded and plastered, the gallery taken down, the open square before the pulpit. 1882: the
+        pulpit moved to the east end, the east door closed, new pews, as a photograph printed in 1910 shows it. 1934: as the survey drew it, after the 1932 restoration.
+        1957–today: inside the stone shrine (cornerstone 1954, dedicated 1957), furnished as the tour videos show it.</p></div>
+      <div class="cs-group cs-finishes cs-fx">
+        <fieldset class="cs-seg" data-finish="exterior"><legend>Outside walls</legend>
+          <button type="button" data-value="logs" aria-pressed="true">Bare logs</button>
+          <button type="button" data-value="weather" aria-pressed="false">Weatherboards (1829–1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="interior"><legend>Inside walls</legend>
+          <button type="button" data-value="logs" aria-pressed="true">Bare logs</button>
+          <button type="button" data-value="plaster" aria-pressed="false">Lath and plaster (1829–1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="chinking"><legend>Chinking</legend>
+          <button type="button" data-value="mud" aria-pressed="true">Mud and limestone</button>
+          <button type="button" data-value="cement" aria-pressed="false">Cement (1932)</button>
+          <button type="button" data-value="none" aria-pressed="false">None (1798)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="gallery"><legend>Gallery</legend>
+          <button type="button" data-value="on" aria-pressed="true">Standing (1791–1829; from 1932)</button>
+          <button type="button" data-value="off" aria-pressed="false">Taken down (1829–1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="pulpit"><legend>Pulpit</legend>
+          <button type="button" data-value="raised" aria-pressed="true">High and boxed, north (1791–1882)</button>
+          <button type="button" data-value="box" aria-pressed="false">Boxed, north (today)</button>
+          <button type="button" data-value="north" aria-pressed="false">Low platform, north (1934 survey)</button>
+          <button type="button" data-value="east" aria-pressed="false">East end (1882–1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="seats"><legend>Seats</legend>
+          <button type="button" data-value="puncheon" aria-pressed="true">Split logs, no backs (to 1829)</button>
+          <button type="button" data-value="benches" aria-pressed="false">Backed benches (1829–1882)</button>
+          <button type="button" data-value="pews" aria-pressed="false">Pews (1882; kept in 1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="stairs"><legend>Stairs to the gallery</legend>
+          <button type="button" data-value="off" aria-pressed="true">None</button>
+          <button type="button" data-value="on" aria-pressed="false">Built 1932</button></fieldset>
+        <fieldset class="cs-seg" data-finish="eastdoor"><legend>East door</legend>
+          <button type="button" data-value="open" aria-pressed="true">In use</button>
+          <button type="button" data-value="closed" aria-pressed="false">Closed (1882–1932)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="ladder"><legend>Ladder to the gallery</legend>
+          <button type="button" data-value="on" aria-pressed="true">Shown (a guess)</button>
+          <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
+        <fieldset class="cs-seg" data-finish="floor"><legend>Floor</legend>
+          <button type="button" data-value="earth" aria-pressed="false">Earth (at completion, by one account)</button>
+          <button type="button" data-value="puncheon" aria-pressed="true">Split logs (1798, as remembered)</button>
+          <button type="button" data-value="boards" aria-pressed="false">Dressed boards (from 1829)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="camp"><legend>Preaching stand and camp (August 1801)</legend>
+          <button type="button" data-value="on" aria-pressed="true">Shown</button>
+          <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
+        <fieldset class="cs-seg" data-finish="shrine"><legend>Stone shrine</legend>
+          <button type="button" data-value="off" aria-pressed="true">Not yet built</button>
+          <button type="button" data-value="on" aria-pressed="false">Built round it (1954–57)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="shutters"><legend>Shutters (bare logs only)</legend>
+          <button type="button" data-value="open" aria-pressed="true">Open</button>
+          <button type="button" data-value="closed" aria-pressed="false">Closed (1934 photographs)</button></fieldset>
+      </div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="logs" data-when="exterior=logs" data-pos="18,8.4,15.05" data-view="out:34,9,42:16,7,12">
+        <button type="button" class="cs-poi-go">Blue ash logs</button>
+        <div class="cs-poi-text"><p>The walls are hand-hewn ash logs about 6½ inches thick, laid in courses and notched together at the
+        corners, where their ends stand out. The 1934 survey drew them log by log.</p>
+        <p class="cs-src">Historic American Buildings Survey, elevations (1934). The site’s Cane Ridge page: “a blue ash log building.”</p></div></li>
+      <li data-id="offsets" data-pos="0,9.5,16.9" data-view="out:16,9,46:0,7,14">
+        <button type="button" class="cs-poi-go">The offsets</button>
+        <div class="cs-poi-text"><p>No log in the side walls was longer than twenty feet. The builders joined shorter logs into an
+        offset, or alcove, about two feet deep and nine feet long in the middle of each side wall. The one on the north side
+        holds the pulpit.</p><p class="cs-src">Survey data pages and first-floor plan (1934).</p></div></li>
+      <li data-id="chinking" data-when="exterior=logs" data-pos="-6,5.4,15.05" data-view="out:-12,7,26:-6,5,15">
+        <button type="button" class="cs-poi-go">Chinking</button>
+        <div class="cs-poi-text"><p>The gaps between the logs are filled with mud and pieces of limestone. In 1798, William Rogers remembered, “there was no chinking between the logs, no glass in the windows.” In the 1932 restoration the logs were rechinked with cement. Switch between them under Chinking.</p>
+        <p class="cs-src">Survey elevations (“mud and limestone chinking”) and data pages; James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 32.</p></div></li>
+      <li data-id="shakes" data-part="roof" data-pos="-12,22.2,8" data-view="out:-38,34,44:-10,18,4">
+        <button type="button" class="cs-poi-go">Split oak shakes</button>
+        <div class="cs-poi-text"><p>The roof is covered with oak shakes split by hand, four feet long, on hewn rafters set thirty inches
+        apart. William Rogers remembered the roof of 1798 as clapboards; the model shows the 1934 roof throughout.</p>
+        <p class="cs-src">Survey drawings and data pages (1934); Rogers (1910), p. 32.</p></div></li>
+      <li data-id="gables" data-when="exterior=logs" data-pos="-24.6,19.5,0" data-view="out:-58,18,16:-22,15,0">
+        <button type="button" class="cs-poi-go">The gables</button>
+        <div class="cs-poi-text"><p>Above the logs the gables are framed with hewn four-by-four studs and covered with the same split
+        shakes.</p><p class="cs-src">Survey elevations, sections and roof details (1934).</p></div></li>
+      <li data-id="ladder" data-when="exterior=logs" data-pos="-24.6,11.2,0" data-view="out:-64,14,18:-22,8,0">
+        <button type="button" class="cs-poi-go">The gallery doors</button>
+        <div class="cs-poi-text"><p>A door high in each gable opens onto the gallery. In the first meeting house “the only entrance to the
+        balcony was by means of a ladder placed on the outside of the church.” Which door it served, and what it looked
+        like, is not recorded: the ladder here is a guess.</p><p class="cs-src">Survey data pages, elevations and balcony plan (1934).</p></div></li>
+      <li data-id="shutters" data-when="exterior=logs;interior=logs" data-pos="-13.9,5.2,15.1" data-view="out:-22,7,34:-13,5,14">
+        <button type="button" class="cs-poi-go">Windows and shutters</button>
+        <div class="cs-poi-text"><p>The windows are small openings closed by board shutters on iron strap hinges. The survey noted that
+        the openings had been altered, and that its elevations show their size most nearly. Open or close them under Shutters.</p>
+        <p class="cs-src">Survey elevations and longitudinal section (1934).</p></div></li>
+      <li data-id="eastdoor" data-pos="24.5,3.6,0" data-view="out:58,10,22:22,4,0">
+        <button type="button" class="cs-poi-go">The east door</button>
+        <div class="cs-poi-text"><p>In 1882 the east door was closed and the pulpit moved to the east end. Both were put back in 1932.
+        The survey also drew the door key full size: nine inches long, of tool steel and brass.</p>
+        <p class="cs-src">Survey data pages and detail sheet (1934).</p></div></li>
+      <li data-id="weather" data-when="exterior=weather" data-pos="-18,9.6,15.5" data-view="out:-34,9,42:-16,7,12">
+        <button type="button" class="cs-poi-go">Weatherboards</button>
+        <div class="cs-poi-text"><p>In 1829 the building was weatherboarded outside, and lathed and plastered inside, so that it looked like an ordinary frame building. A photograph printed in 1910 shows it: white boards and trim, a white cornice, and tall windows with many small panes and no shutters. When the windows were made taller is not recorded; the model shows them from 1829. The restorers of 1932 took it all off again.</p>
+        <p class="cs-src">Survey data pages (1934); James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 37 and the photograph of the outside. The window sizes are read off the photograph.</p></div></li>
+      <li data-id="revival" data-when="camp=on;shrine=off" data-pos="-0.7,10.9,-66.8" data-view="camp">
+        <button type="button" class="cs-poi-go">The preaching stand</button>
+        <div class="cs-poi-text"><p>In August 1801 no house could hold the crowds, and they “repaired to a stand erected in the woods.” Rogers describes “an oblong square with temporary pulpit in the center made of split boards with handrail for its protection, and rough hewn logs at regular intervals for seats.” No picture or size is known. This stand takes its size from one John Rogers described in the woods of Warren County, Ohio: three or four feet high, about ten feet by five or six, with a board in front for the book, “covered with a thick layer of green brush.” The ground ran on “for several hundred yards”; only a little of it is shown. A letter written that month put the stand about 100 yards from the meeting house. It is drawn much nearer here, about 40 feet off, so that both can be seen.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 56; Catharine C. Cleveland, <cite>The Great Revival in the West</cite> (1916), pp. 98–99; W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171. Which side of the house it stood on is a guess.</p></div></li>
+      <li data-id="campfires" data-when="camp=on;shrine=off" data-pos="13,8.2,-100.5" data-view="out:34,12,-128:8,4,-96">
+        <button type="button" class="cs-poi-go">Fires for light</button>
+        <div class="cs-poi-text"><p>At the Ohio meeting the light came from half a dozen raised platforms “set up on forks,” about five feet high, the timber covered with dirt, with fires built in the middle. At Cane Ridge there were camp-fires, with lamps and candles in the trees.</p>
+        <p class="cs-src">W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171; Rogers (1910), p. 56. Their places here are a guess.</p></div></li>
+      <li data-id="tents" data-when="camp=on;shrine=off" data-pos="-35,7.4,-83" data-view="out:-8,11,-112:-38,3,-80">
+        <button type="button" class="cs-poi-go">Tents in streets</button>
+        <div class="cs-poi-text"><p>“The surrounding grounds were filled with tents in regular street order.” Only a few are shown. Families came by wagon and stayed for days, while as many as seven ministers preached at once in different parts of the ground. Stone wrote that they were “united in one mind, one soul and one subject,” the salvation of sinners.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 56; the site’s Cane Ridge page. The form of the tents is a guess.</p></div></li>
+      <li data-id="pulpit" data-when="pulpit=raised" data-pos="0,6.6,-12" data-view="in:0,-1.2,0,6">
+        <button type="button" class="cs-poi-go">The first pulpit</button>
+        <div class="cs-poi-text"><p>The pulpit stood in the middle of the north side, “boxed up, with entrance at the side reached by several steps,” so high “that the speaker literally looked down upon his audience.” It was eight feet wide and six high. William Rogers remembered it in 1798 as made of clapboards; his grandson described one of tongued and grooved plank. When it changed is not recorded: the model changes it with the repairs of 1829. Barton W. Stone was ordained in this house in 1798, and on June 28, 1804, the Last Will and Testament of the Springfield Presbytery was signed at Cane Ridge. How high the floor inside stood, and which side the steps were on, are guesses.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), pp. 31, 32 and 38; the site’s Cane Ridge page.</p></div></li>
+      <li data-id="pulpitnow" data-when="pulpit=box" data-pos="0,5,-12.85" data-view="in:0,-3,0,4">
+        <button type="button" class="cs-poi-go">The pulpit today</button>
+        <div class="cs-poi-text"><p>The boxed pulpit in the north offset today, with the communion table and two chairs before it. It is lower than the first one, which was taken out in 1882. The survey of 1934 drew only a low platform (switch Pulpit to see it; the desk on it is a guess).</p>
+        <p class="cs-src">Scott Harp’s tour videos; survey plan and data pages (1934).</p></div></li>
+      <li data-id="pulpitsurvey" data-when="pulpit=north" data-pos="0,4.6,-13.4" data-view="in:0,-3,0,2">
+        <button type="button" class="cs-poi-go">The pulpit in 1934</button>
+        <div class="cs-poi-text"><p>When the survey was made, only a low platform stood in the north offset, where the first pulpit had been until 1882. A photograph of February 1934 shows a small panelled desk on it; the desk here is a plain guess. Barton W. Stone was ordained in this house in 1798.</p>
+        <p class="cs-src">Survey plan and photograph 3 (1934); Rogers (1910), p. 38; the site’s Cane Ridge page.</p></div></li>
+      <li data-id="square" data-when="seats=benches" data-part="square" data-pos="0,3.2,-6.2" data-view="in:6.4,0.6,40,-10">
+        <button type="button" class="cs-poi-go">The open square</button>
+        <div class="cs-poi-text"><p>In front of the pulpit “was an open square with the communion table near the center.” The officers of the church and the senior sisters sat about it in “high-back, antique chairs arranged irregularly.” The number of chairs and their form are guesses.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 38.</p></div></li>
+      <li data-id="chandeliers" data-part="chandeliers" data-pos="10,9.6,0" data-view="in:2.6,1.5,-101,14">
+        <button type="button" class="cs-poi-go">The chandeliers</button>
+        <div class="cs-poi-text"><p>A pair of chandeliers hung about twenty feet apart on cords that ran through the ceiling over pulleys. Each had a white wooden base about ten inches across, with a knob below to pull it down by, and wires bent like an S turned over, three feet long. Each wire held a small tin pan with a crimped edge and a tallow candle. How many wires there were, and how high they hung, are guesses.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 37.</p></div></li>
+      <li data-id="eastend" data-part="east1882" data-pos="20.9,5.4,0" data-view="in:7.4,1.9,-95,2">
+        <button type="button" class="cs-poi-go">The east end, 1882</button>
+        <div class="cs-poi-text"><p>In 1882 the pulpit was moved to the east end. A photograph printed in 1910 shows it: two arched panels on its front, a tall armchair on each side, a framed panel on the wall behind, lamps on brackets, and the communion table under a white cloth. Sizes are read off the photograph and may be out by a tenth; the colours are guesses.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 38 and the plate “Auditorium View.”</p></div></li>
+      <li data-id="stove" data-part="east1882" data-pos="-0.12,4.9,0.1" data-view="in:-7.5,1.2,-97,-5">
+        <button type="button" class="cs-poi-go">The stove</button>
+        <div class="cs-poi-text"><p>The house had “no chimneys, no fireplaces” in 1798. By 1910 an iron stove stood in the wide aisle on a board, its pipe rising toward the ceiling. Where the pipe left the house is not shown.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 32 and the plate “Auditorium View.”</p></div></li>
+      <li data-id="gallery" data-part="gallery" data-pos="-6.6,10.4,-0.2" data-view="in:-3,-10,160,16">
+        <button type="button" class="cs-poi-go">The gallery</button>
+        <div class="cs-poi-text"><p>The first meeting house had “a massive balcony, which seated approximately one-half of the number of
+        persons seated in the main body of the church.” It was torn down in 1829 and its timbers used for a stock barn
+        nearby; in 1932 it was rebuilt from the old material, with a new rail of solid cherry “said to be very similar to the
+        original.” It runs round three sides, leaving an open well in front of the pulpit.</p>
+        <p class="cs-src">Survey data pages, balcony plan and longitudinal section (1934).</p></div></li>
+      <li data-id="posts" data-part="gallery" data-pos="11.85,3.6,-4" data-view="in:4,-9,-122,2">
+        <button type="button" class="cs-poi-go">Oak posts</button>
+        <div class="cs-poi-text"><p>Solid oak posts carry the gallery beams, which are eight by fourteen inches. Mind your head: the
+        gallery floor is eight feet up.</p><p class="cs-src">Survey plan and cross section (1934).</p></div></li>
+      <li data-id="framing" data-when="interior=logs" data-pos="-12,16.75,-5.1" data-view="in:-4,-6,70,58">
+        <button type="button" class="cs-poi-go">Roof framing</button>
+        <div class="cs-poi-text"><p>Oak tie beams ten by twelve inches cross the room at the quarter points; queen posts, braces and purlins
+        carry the rafters. With no ceiling the framing is open to view: the “beamed ceiling” the 1932 restorers uncovered.</p>
+        <p class="cs-src">Survey cross and longitudinal sections; data pages (1934).</p></div></li>
+      <li data-id="puncheons" data-part="benchesPuncheon" data-pos="5.85,1.9,-6" data-view="in:13,-1.2,65,-14">
+        <button type="button" class="cs-poi-go">Split-log seats</button>
+        <div class="cs-poi-text"><p>“The floors and seats were of puncheons smoothed with broadax”: logs split and hewn flat. The seats had no backs until 1829. “An aisle ran through the center the full length of the building.” A modern reference work gives an earth floor when the house was finished: switch Floor to see it. How many seats there were, and how they stood, is a guess.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), pp. 32 and 37; <cite>Encyclopedia of the Stone-Campbell Movement</cite> (2004), p. 163.</p></div></li>
+      <li data-id="benches" data-when="seats=benches" data-pos="5.85,2.4,5.6" data-view="in:12,-0.5,130,-12">
+        <button type="button" class="cs-poi-go">Backed benches</button>
+        <div class="cs-poi-text"><p>In 1829 the old seats were “laid aside” for “benches with ample supports, both in rear and in front.” These copy one the survey drew in 1934: a thick slab seat on splayed legs, with a back of a rail and a board. Whether it dates from 1829 is not known, and their number and layout are guesses.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 37; survey detail sheet (1934).</p></div></li>
+      <li data-id="pews" data-when="seats=pews" data-pos="-0.8,3.2,8.8" data-view="in:-13.5,1.5,-120,-8">
+        <button type="button" class="cs-poi-go">Pews</button>
+        <div class="cs-poi-text"><p>New pews were built in 1882. The photograph printed in 1910 shows them on both sides of a wide aisle, facing east. They were kept in 1932 and set in a U round the north pulpit. Their form is taken from the pews there today.</p>
+        <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), the plate “Auditorium View”; <cite>Encyclopedia of the Stone-Campbell Movement</cite> (2004), p. 163; Scott Harp’s tour videos.</p></div></li>
+      <li data-id="stairs" data-part="stairs" data-pos="-14.95,5.4,11.6" data-view="in:-6,6,118,6">
+        <button type="button" class="cs-poi-go">Stairs to the gallery</button>
+        <div class="cs-poi-text"><p>No stairs were built at first: the gallery was reached by a ladder outside. The restorers of 1932
+        built stairs, one in each end of the house, rising under the gallery. The survey’s plans leave them out, so their
+        exact places are a guess from the photographs.</p><p class="cs-src"><cite>Encyclopedia of the Stone-Campbell Movement</cite>
+        (2004), p. 163; survey photograph 4 (February 1934); the site’s panorama from the pulpit.</p></div></li>
+      <li data-id="shrine" data-when="shrine=on" data-pos="0,11,34.6" data-view="out:-75,26,75:0,12,0">
+        <button type="button" class="cs-poi-go">The stone shrine</button>
+        <div class="cs-poi-text"><p>To shelter the old house, a building of golden native stone was raised round it. Its cornerstone
+        reads “Meeting House 1791 / Shrine 1954,” and it was dedicated as a shrine to Christian unity in 1957. A porch with a
+        round arch opens in the middle of each long side, and an apse with round-headed windows closes one end. Switch
+        Roof off to look down into it. No drawings of it were found: its size and shape are read off photographs and the
+        tour videos, scaled from the meeting house, and which end the apse is at is a guess.</p>
+        <p class="cs-src">Cornerstone (Scott Harp’s tour video, <a href="https://www.therestorationmovement.com/video/03CaneRidge02.mp4">Cane Ridge: The Life of Barton W.
+        Stone</a>); <cite>Encyclopedia of the Stone-Campbell Movement</cite> (2004), p. 163; photographs on Wikimedia Commons
+        and the site’s Cane Ridge page.</p></div></li>
+      <li data-id="aisle" data-when="shrine=on" data-pos="-3,12.4,25.7" data-view="in:-31,21.5,-70,8,-1.25">
+        <button type="button" class="cs-poi-go">Inside the shrine</button>
+        <div class="cs-poi-text"><p>Inside, a flagstone walk runs all the way round the meeting house, under a white board ceiling on
+        white posts and rafters, with a lantern on each post and benches under the windows. Two stone steps with iron rails
+        lead up to each end door.</p>
+        <p class="cs-src">Scott Harp’s tour video <a href="https://www.therestorationmovement.com/video/02CaneRidge01.mp4">Cane Ridge Meeting House: Windows Tell
+        Stories</a> and the 2015 walk-through (<a href="https://www.therestorationmovement.com/images11/Cane%20Ridge%20Meetinghouse%202015.mp4">video</a>).</p></div></li>
+      <li data-id="glass" data-when="shrine=on" data-pos="15,6,25.4" data-view="in:9,20.5,-131,14,-1.25">
+        <button type="button" class="cs-poi-go">The windows</button>
+        <div class="cs-poi-text"><p>Eight tall windows of turquoise glass light the shrine, each with a picture in stained glass taken
+        from a painting by W. C. Bower: how Cane Ridge looked when it was built, Stone preaching, the Christian Messenger
+        being printed, the pool where Stone was immersed, the signing of the Last Will and Testament, and more. The
+        pictures here are only patches of colour: see them in the video.</p>
+        <p class="cs-src">Scott Harp’s tour video <a href="https://www.therestorationmovement.com/video/02CaneRidge01.mp4">Cane Ridge Meeting House: Windows Tell
+        Stories</a>; the site’s Cane Ridge page.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/cane-ridge/cane-ridge-meeting-house.html" download="cane-ridge-meeting-house.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer (Cura, PrusaSlicer, Bambu Studio and the
+        like) at 1:100 scale, about 6 by 4 inches, and 3½ inches high. Press Roof off first to print it open, so you can see inside. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, for 3D viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>Adron Doran called Cane Ridge “the beginning point of the Restoration appeal.” Barton W. Stone came here to preach
+  for the Presbyterians in 1796, and at his ordination in this house in 1798 he would accept the Westminster Confession
+  only “so far as I see it consistent with the Word of God”: he had already decided that its doctrine of election and
+  predestination was not. The great revival of August 1801 gathered round the house. When the Synod of Kentucky put
+  Stone and four other preachers out in 1803 for preaching against Calvinism, they met at Cane Ridge to form a
+  presbytery of their own, the Springfield Presbytery, and the next year they dissolved it. The marker at the meeting
+  house records: “Springfield Presbytery Dissolved And ‘Christian Church’ Launched June 28, 1804.” They called on all to
+  give up human creeds, take the Bible alone as the rule of faith and practice, and wear the name Christian only.
+  Stone’s work here began, Doran wrote, “six or eight years before Thomas and Alexander Campbell came to America from
+  Ireland.” Stone is buried in the churchyard.</p>
+
+  <h2>Reference Content</h2>
+  <p>The shape and size come from the Historic American Buildings Survey’s measured drawings of the meeting house, made in
+  January and February 1934 after the 1932 restoration: plans of the floor and gallery, all four elevations, two sections,
+  and details of the roof, a bench, the gallery rail, the latches and the door key. The history comes from the survey’s
+  data pages, which quote the restoration account.</p>
+  <ul>
+    <li><strong>Measured (1934 drawings):</strong> the log walls, 29 feet 9 inches by 48 feet 7 inches and 6½ inches thick; the
+    offsets in the side walls; the doors, gallery doors, windows and the window behind the pulpit; the floor and gallery
+    levels; the oak tie beams, queen posts, braces, purlins and rafters; the gallery beams, posts and rail; the pulpit
+    platform; the bench.</li>
+    <li><strong>From the written record:</strong> the weatherboarding, plaster and ceiling of 1829–1932; the gallery taken
+    down in 1829 and rebuilt in 1932; the pulpit moved east and the east door closed in 1882; the cement chinking of 1932;
+    the outside ladder to the first gallery. From Rogers’s book of 1910: the first pulpit, eight feet wide and six high; the
+    split-log floor and seats of 1798; the open square, its table and chairs; the chandeliers; the preaching stand, log seats
+    and tents of 1801 (the stand’s size from a description of one in Ohio).</li>
+    <li><strong>From photographs and video (sizes estimated):</strong> the east end of 1882 with its pulpit, stove, lamps and table, and
+    the white weatherboards and tall windows, from two photographs printed in 1910; the stone shrine of 1954–57 round the house; the
+    boxed pulpit, communion table, pews, stairs, door steps and lamps as they are today. The pews and the stairs are
+    also shown in 1934 (the survey’s photographs show both, and the written record says the 1882 pews were kept and
+    stairs built in 1932).</li>
+    <li><strong>Guessed:</strong> the number and layout of the seats in every period before 1882; the height of the first
+    pulpit’s floor and the side its steps were on; the number of chairs in the square and of lights on the chandeliers; all the
+    colours inside; the date of the tall windows; the ladder; how the east door was closed; the desk on the 1934 platform; the
+    tents, the number of log seats and the side of the house the camp ground lay on; the trees. The 1801 roof covering was
+    clapboards by one memory; the 1934 shakes are shown in every period. Accounts of the first floor differ: earth when the
+    house was finished (see the encyclopedia under Sources), split logs in William Rogers’s memory of 1798. The periods
+    of 1798 and 1801 show the split logs.</li>
+    <li><strong>Where Rogers and the model differ:</strong> he says the walls inside were “repapered and tastefully decorated” in 1882, but the
+    photograph shows them plain, so they are plain here. He also says that the offset in the south wall was closed up years after the house was
+    built. He gives no date, so it is open in every period.</li>
+    <li><strong>Not shown:</strong> the cemetery, the museum and the other buildings on the grounds; the pictures in the
+    stained glass.</li>
+  </ul>
+  <p>For more, see <a href="/_states/kentucky/caneridge.htm">the Cane Ridge Meetinghouse</a>,
+  <a href="/_states/kentucky/stone.htm">Barton W. Stone</a> and <a href="/_states/ohio/purvianc.htm">David Purviance</a>, or
+  <a href="https://en.wikipedia.org/wiki/Cane_Ridge_Meeting_House">Cane Ridge Meeting House on Wikipedia</a>.</p>
+
+  <h2>The measured drawings</h2>
+  <p>Historic American Buildings Survey, 1934. Public domain. Select a sheet to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="/assets/models/cane-ridge/sheets/plans.jpg"><img src="/assets/models/cane-ridge/sheets/plans-sm.jpg" width="720" height="583" loading="lazy" alt="Sheet 7: first floor plan and balcony plan."><span>Sheet 7: first floor and balcony plans</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/cross-section.jpg"><img src="/assets/models/cane-ridge/sheets/cross-section-sm.jpg" width="720" height="584" loading="lazy" alt="Sheet 5: cross section through the gallery and roof trusses."><span>Sheet 5: cross section</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/long-section.jpg"><img src="/assets/models/cane-ridge/sheets/long-section-sm.jpg" width="720" height="583" loading="lazy" alt="Sheet 6: longitudinal section showing the gallery rail and roof framing."><span>Sheet 6: longitudinal section</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/west.jpg"><img src="/assets/models/cane-ridge/sheets/west-sm.jpg" width="720" height="583" loading="lazy" alt="Sheet 1: west elevation, with the door and the gallery door above it."><span>Sheet 1: west elevation</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/north.jpg"><img src="/assets/models/cane-ridge/sheets/north-sm.jpg" width="720" height="584" loading="lazy" alt="Sheet 2: north elevation, with the offset in the middle."><span>Sheet 2: north elevation</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/east.jpg"><img src="/assets/models/cane-ridge/sheets/east-sm.jpg" width="720" height="583" loading="lazy" alt="Sheet 3: east elevation."><span>Sheet 3: east elevation</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/south.jpg"><img src="/assets/models/cane-ridge/sheets/south-sm.jpg" width="720" height="583" loading="lazy" alt="Sheet 4: south elevation."><span>Sheet 4: south elevation</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/details.jpg"><img src="/assets/models/cane-ridge/sheets/details-sm.jpg" width="720" height="584" loading="lazy" alt="Sheet 8: details of the roof, a bench, the gallery rail, latches and the door key."><span>Sheet 8: details</span></a></li>
+    <li><a href="/assets/models/cane-ridge/sheets/title.jpg"><img src="/assets/models/cane-ridge/sheets/title-sm.jpg" width="720" height="581" loading="lazy" alt="Title sheet: Cane Ridge Meeting House, near Paris, Bourbon County, Kentucky, erected in 1791."><span>Title sheet</span></a></li>
+  </ul>
+
+  <h2>Photographs</h2>
+  <p>From the site’s <a href="/_states/kentucky/caneridge.htm">Cane Ridge</a> page, the Historic American Buildings Survey (1934 and 1939, public domain) and Wikimedia Commons, each credited under the photograph. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images/Cane%20Ridge%2013.jpg"><img src="https://www.therestorationmovement.com/images/Cane%20Ridge%2013.jpg" width="670" height="409" loading="lazy" alt="The log meetinghouse standing in the open, with its board roof, before the shrine was built over it."><span>Before the stone shrine was built over it</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images/Cane_Ridge_08a.jpg"><img src="https://www.therestorationmovement.com/images/Cane_Ridge_08a.jpg" width="461" height="307" loading="lazy" alt="The limestone shrine that covers the meetinghouse, among trees."><span>The stone shrine over the meetinghouse</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images/CANRDG13.JPG"><img src="https://www.therestorationmovement.com/images/CANRDG13.JPG" width="467" height="342" loading="lazy" alt="The log walls of the meetinghouse under the shrine’s roof, with a window in the side."><span>The log meetinghouse inside the shrine</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images/Cane%20Ridge%2012.jpg"><img src="https://www.therestorationmovement.com/images/Cane%20Ridge%2012.jpg" width="490" height="326" loading="lazy" alt="Inside the meetinghouse: benches, the posts that hold up the gallery, and the pulpit at the far end."><span>Inside the log meetinghouse</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images/Cane_Ridge_05a.jpg"><img src="https://www.therestorationmovement.com/images/Cane_Ridge_05a.jpg" width="346" height="230" loading="lazy" alt="The pulpit against the log wall, with a small table in front of it."><span>The pulpit</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images/Cane_Ridge_07a.jpg"><img src="https://www.therestorationmovement.com/images/Cane_Ridge_07a.jpg" width="346" height="230" loading="lazy" alt="The gallery railing along the upper wall, under the roof timbers."><span>The gallery</span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1934-south-west.jpg"><img src="/assets/models/cane-ridge/photos/habs-1934-south-west-thumb.jpg" width="720" height="518" loading="lazy" alt="The log meetinghouse in winter, from the south-west: the board roof, a door and windows in the side."><span>1934: the south side and west end<br><small>Historic American Buildings Survey, Theodore Webb, 1934 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1934-north-east.jpg"><img src="/assets/models/cane-ridge/photos/habs-1934-north-east-thumb.jpg" width="720" height="523" loading="lazy" alt="The meetinghouse from the north-east, a large tree beside the east end."><span>1934: the north side and east end<br><small>Historic American Buildings Survey, Theodore Webb, 1934 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1934-pulpit.jpg"><img src="/assets/models/cane-ridge/photos/habs-1934-pulpit-thumb.jpg" width="720" height="517" loading="lazy" alt="Inside in 1934: the panelled pulpit against the log wall, a chair beside it and a window above."><span>1934: the pulpit niche<br><small>Historic American Buildings Survey, Theodore Webb, 1934 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1934-balcony.jpg"><img src="/assets/models/cane-ridge/photos/habs-1934-balcony-thumb.jpg" width="720" height="516" loading="lazy" alt="Inside in 1934: the gallery railing round two walls, the roof framing above, benches stacked below."><span>1934: looking up to the gallery<br><small>Historic American Buildings Survey, Theodore Webb, 1934 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1934-roof.jpg"><img src="/assets/models/cane-ridge/photos/habs-1934-roof-thumb.jpg" width="720" height="516" loading="lazy" alt="Inside in 1934: the roof trusses and the board roof, the gallery railing in front."><span>1934: looking up into the roof<br><small>Historic American Buildings Survey, Theodore Webb, 1934 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/habs-1939-south.jpg"><img src="/assets/models/cane-ridge/photos/habs-1939-south-thumb.jpg" width="720" height="518" loading="lazy" alt="The south side of the meetinghouse under trees in 1939, with the offset in the middle of the wall."><span>1939: the south side<br><small>Historic American Buildings Survey, Charles E. Peterson, 1939 (public domain)</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/light-1932-restoration.jpg"><img src="/assets/models/cane-ridge/photos/light-1932-restoration-thumb.jpg" width="720" height="540" loading="lazy" alt="A framed photograph on a log wall: the meetinghouse as restored in 1932."><span>A photograph of the 1932 restoration, hanging in the shrine<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/light-shrine.jpg"><img src="/assets/models/cane-ridge/photos/light-shrine-thumb.jpg" width="720" height="540" loading="lazy" alt="The stone shrine with its slate roof, behind a young tree on the lawn."><span>The shrine today<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/cane-ridge/photos/light-log-corner.jpg"><img src="/assets/models/cane-ridge/photos/light-log-corner-thumb.jpg" width="720" height="960" loading="lazy" alt="The corner of the log meetinghouse, with a lit window and doorway, inside the shrine."><span>A corner of the log walls inside the shrine<br><small>Photo: Chris Light, CC BY-SA 4.0, via Wikimedia Commons</small></span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>Historic American Buildings Survey, <cite>Cane Ridge Meeting House, Little Rock Road, Paris, Bourbon County, KY</cite>,
+    HABS KY-20-8: measured drawings (9 sheets, 1934), photographs by Theodore Webb (February 1934) and Charles E. Peterson
+    (1939), and data pages. Library of Congress, Prints and Photographs Division, call number HABS KY,9-CANRI,1-.</li>
+    <li>The site’s <a href="/_states/kentucky/caneridge.htm">Cane Ridge Meetinghouse</a> page.</li>
+    <li><cite>The Encyclopedia of the Stone-Campbell Movement</cite> (Grand Rapids: Eerdmans, 2004), p. 163: the earth floor
+    at completion and the capacity of about 400 (noted by the site’s owner); the boxed pulpit, the 1882 pews, the 1932
+    stairs and the shrine’s dedication in 1957.</li>
+    <li>James R. Rogers, <cite><a href="/books/cane-ridge-meeting-house-rogers-1910.pdf">The Cane Ridge Meeting-House</a></cite> (1910): the house as
+    his grandfather William Rogers remembered it, the changes of 1829 and 1882, the camp ground of 1801 (pp. 31–38 and 56), and
+    the photographs of the outside and inside.</li>
+    <li>W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171: John Rogers’s description of a preaching stand, its
+    seats and its fires.</li>
+    <li>Catharine C. Cleveland, <cite>The Great Revival in the West, 1797–1805</cite> (1916), pp. 98–99: the stand of August 1801.</li>
+    <li>Scott Harp’s tour videos on this site: <a href="https://www.therestorationmovement.com/video/02CaneRidge01.mp4">Cane Ridge Meeting House: Windows Tell
+    Stories</a>, <a href="https://www.therestorationmovement.com/video/03CaneRidge02.mp4">Cane Ridge: The Life of Barton W. Stone</a> (the cornerstone), and
+    <a href="https://www.therestorationmovement.com/images11/Cane%20Ridge%20Meetinghouse%202015.mp4">a walk round inside, 2015</a>.</li>
+    <li>Photographs of the shrine on Wikimedia Commons by Chris Light and by Jim Tingle (CC BY-SA 4.0), used for its
+    shape only; the site’s panoramas of the inside.</li>
+    <li>Rick Cherok, “Cane Ridge Meeting House: A Place Worth Seeing,” <cite>Christian Standard</cite>, July 2025: the
+    shrine “built from 1954-1957.”</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Cane_Ridge_Meeting_House">Cane Ridge Meeting House</a>;
+    <a href="https://en.wikipedia.org/wiki/Cane_Ridge_Revival">Cane Ridge Revival</a>;
+    <a href="https://en.wikipedia.org/wiki/Historic_American_Buildings_Survey">Historic American Buildings Survey</a>.</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>

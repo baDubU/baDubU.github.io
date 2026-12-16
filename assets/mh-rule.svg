@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="12" viewBox="0 0 168 12">
+<!-- Harbinger theme: the short wavy-and-beaded rule set between articles in the Millennial Harbinger -->
+<g fill="none" stroke="#231c14" stroke-width="1.1" stroke-linecap="round">
+<path d="M2 6q3-3 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0"/>
+<path d="M112 6q3-3 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0 6 0"/>
+</g>
+<g fill="#231c14">
+<path d="M58 6l4-3 4 3-4 3zM66 6l4-3.5 4 3.5-4 3.5zM74 6l5-4.5 5 4.5-5 4.5zM84 6l5-4.5 5 4.5-5 4.5zM94 6l4-3.5 4 3.5-4 3.5zM102 6l4-3 4 3-4 3z"/>
+</g>
+</svg>

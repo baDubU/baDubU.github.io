@@ -1,0 +1,268 @@
+[
+ {
+  "name": "Tuscan",
+  "left": "gold/01_Tuscan_LEFT.webp",
+  "right": "gold/01_Tuscan_RIGHT.webp",
+  "inset": 0.148,
+  "ink": 123
+ },
+ {
+  "name": "Doric",
+  "left": "gold/02_Doric_LEFT.webp",
+  "right": "gold/02_Doric_RIGHT.webp",
+  "inset": 0.177,
+  "ink": 116
+ },
+ {
+  "name": "Ionic",
+  "left": "gold/03_Ionic_LEFT.webp",
+  "right": "gold/03_Ionic_RIGHT.webp",
+  "inset": 0.196,
+  "ink": 115
+ },
+ {
+  "name": "Corinthian Restrained",
+  "left": "gold/04_Corinthian_Restrained_LEFT.webp",
+  "right": "gold/04_Corinthian_Restrained_RIGHT.webp",
+  "inset": 0.225,
+  "ink": 122
+ },
+ {
+  "name": "Composite",
+  "left": "gold/05_Composite_LEFT.webp",
+  "right": "gold/05_Composite_RIGHT.webp",
+  "inset": 0.196,
+  "ink": 119
+ },
+ {
+  "name": "Greek Doric Parthenon",
+  "left": "gold/06_Greek_Doric_Parthenon_LEFT.webp",
+  "right": "gold/06_Greek_Doric_Parthenon_RIGHT.webp",
+  "inset": 0.163,
+  "ink": 115
+ },
+ {
+  "name": "Archaic Greek Doric Paestum",
+  "left": "gold/07_Archaic_Greek_Doric_Paestum_LEFT.webp",
+  "right": "gold/07_Archaic_Greek_Doric_Paestum_RIGHT.webp",
+  "inset": 0.15,
+  "ink": 109
+ },
+ {
+  "name": "Roman Doric",
+  "left": "gold/08_Roman_Doric_LEFT.webp",
+  "right": "gold/08_Roman_Doric_RIGHT.webp",
+  "inset": 0.158,
+  "ink": 106
+ },
+ {
+  "name": "Attic Ionic Erechtheion",
+  "left": "gold/09_Attic_Ionic_Erechtheion_LEFT.webp",
+  "right": "gold/09_Attic_Ionic_Erechtheion_RIGHT.webp",
+  "inset": 0.025,
+  "ink": 100
+ },
+ {
+  "name": "Asiatic Ionic",
+  "left": "gold/10_Asiatic_Ionic_LEFT.webp",
+  "right": "gold/10_Asiatic_Ionic_RIGHT.webp",
+  "inset": 0.231,
+  "ink": 105
+ },
+ {
+  "name": "Greek Corner Ionic",
+  "left": "gold/11_Greek_Corner_Ionic_LEFT.webp",
+  "right": "gold/11_Greek_Corner_Ionic_RIGHT.webp",
+  "inset": 0.059,
+  "ink": 95
+ },
+ {
+  "name": "Scamozzi Ionic",
+  "left": "gold/12_Scamozzi_Ionic_LEFT.webp",
+  "right": "gold/12_Scamozzi_Ionic_RIGHT.webp",
+  "inset": 0.294,
+  "ink": 94
+ },
+ {
+  "name": "Aeolic",
+  "left": "gold/13_Aeolic_LEFT.webp",
+  "right": "gold/13_Aeolic_RIGHT.webp",
+  "inset": 0.254,
+  "ink": 109
+ },
+ {
+  "name": "Corinthian Bassae",
+  "left": "gold/14_Corinthian_Bassae_LEFT.webp",
+  "right": "gold/14_Corinthian_Bassae_RIGHT.webp",
+  "inset": 0.227,
+  "ink": 106
+ },
+ {
+  "name": "Corinthian Lysicrates",
+  "left": "gold/15_Corinthian_Lysicrates_LEFT.webp",
+  "right": "gold/15_Corinthian_Lysicrates_RIGHT.webp",
+  "inset": 0.113,
+  "ink": 124
+ },
+ {
+  "name": "Tower of the Winds",
+  "left": "gold/16_Tower_of_the_Winds_LEFT.webp",
+  "right": "gold/16_Tower_of_the_Winds_RIGHT.webp",
+  "inset": 0.1,
+  "ink": 123
+ },
+ {
+  "name": "Imperial Roman Corinthian",
+  "left": "gold/17_Imperial_Roman_Corinthian_LEFT.webp",
+  "right": "gold/17_Imperial_Roman_Corinthian_RIGHT.webp",
+  "inset": 0.16,
+  "ink": 120
+ },
+ {
+  "name": "Composite Arch of Titus",
+  "left": "gold/18_Composite_Arch_of_Titus_LEFT.webp",
+  "right": "gold/18_Composite_Arch_of_Titus_RIGHT.webp",
+  "inset": 0.179,
+  "ink": 120
+ },
+ {
+  "name": "Egyptian Fluted Beni Hasan",
+  "left": "gold/19_Egyptian_Fluted_Beni_Hasan_PROVISIONAL_LEFT.webp",
+  "right": "gold/19_Egyptian_Fluted_Beni_Hasan_PROVISIONAL_RIGHT.webp",
+  "inset": 0.163,
+  "ink": 142
+ },
+ {
+  "name": "Egyptian Papyrus Bud",
+  "left": "gold/20_Egyptian_Papyrus_Bud_LEFT.webp",
+  "right": "gold/20_Egyptian_Papyrus_Bud_RIGHT.webp",
+  "inset": 0.181,
+  "ink": 102
+ },
+ {
+  "name": "Egyptian Open Papyrus",
+  "left": "gold/21_Egyptian_Open_Papyrus_LEFT.webp",
+  "right": "gold/21_Egyptian_Open_Papyrus_RIGHT.webp",
+  "inset": 0.064,
+  "ink": 94
+ },
+ {
+  "name": "Egyptian Open Lotus",
+  "left": "gold/22_Egyptian_Open_Lotus_LEFT.webp",
+  "right": "gold/22_Egyptian_Open_Lotus_RIGHT.webp",
+  "inset": 0.184,
+  "ink": 99
+ },
+ {
+  "name": "Egyptian Palmiform",
+  "left": "gold/23_egyptian_palmiform_LEFT.webp",
+  "right": "gold/23_egyptian_palmiform_RIGHT.webp",
+  "inset": 0.108,
+  "ink": 98
+ },
+ {
+  "name": "Egyptian Tent Pole",
+  "left": "gold/24_egyptian_tent_pole_LEFT.webp",
+  "right": "gold/24_egyptian_tent_pole_RIGHT.webp",
+  "inset": 0.209,
+  "ink": 98
+ },
+ {
+  "name": "Egyptian Composite Floral",
+  "left": "gold/25_egyptian_composite_floral_LEFT.webp",
+  "right": "gold/25_egyptian_composite_floral_RIGHT.webp",
+  "inset": 0.069,
+  "ink": 97
+ },
+ {
+  "name": "Romanesque Cushion",
+  "left": "gold/26_romanesque_cushion_LEFT.webp",
+  "right": "gold/26_romanesque_cushion_RIGHT.webp",
+  "inset": 0.11,
+  "ink": 98
+ },
+ {
+  "name": "Italian Renaissance Corinthian",
+  "left": "gold/27_italian_renaissance_corinthian_LEFT.webp",
+  "right": "gold/27_italian_renaissance_corinthian_RIGHT.webp",
+  "inset": 0.102,
+  "ink": 127
+ },
+ {
+  "name": "Palladian Tuscan",
+  "left": "gold/28_Palladian_Tuscan_LEFT.webp",
+  "right": "gold/28_Palladian_Tuscan_RIGHT.webp",
+  "inset": 0.146,
+  "ink": 136
+ },
+ {
+  "name": "Palladian Ionic",
+  "left": "gold/29_Palladian_Ionic_LEFT.webp",
+  "right": "gold/29_Palladian_Ionic_RIGHT.webp",
+  "inset": 0.094,
+  "ink": 131
+ },
+ {
+  "name": "Serlian Doric",
+  "left": "gold/30_Serlian_Doric_LEFT.webp",
+  "right": "gold/30_Serlian_Doric_RIGHT.webp",
+  "inset": 0.101,
+  "ink": 96
+ },
+ {
+  "name": "Baroque Solomonic",
+  "left": "gold/31_Baroque_Solomonic_LEFT.webp",
+  "right": "gold/31_Baroque_Solomonic_RIGHT.webp",
+  "inset": 0.131,
+  "ink": 118
+ },
+ {
+  "name": "American Greek Revival Ionic",
+  "left": "gold/32_American_Greek_Revival_Ionic_LEFT.webp",
+  "right": "gold/32_American_Greek_Revival_Ionic_RIGHT.webp",
+  "inset": 0.164,
+  "ink": 91
+ },
+ {
+  "name": "Spiral Fluted",
+  "left": "gold/33_Spiral_Fluted_LEFT.webp",
+  "right": "gold/33_Spiral_Fluted_RIGHT.webp",
+  "inset": 0.065,
+  "ink": 126
+ },
+ {
+  "name": "Cabled Fluted",
+  "left": "gold/34_Cabled_Fluted_LEFT.webp",
+  "right": "gold/34_Cabled_Fluted_RIGHT.webp",
+  "inset": 0.087,
+  "ink": 137
+ },
+ {
+  "name": "Reeded",
+  "left": "gold/35_Reeded_LEFT.webp",
+  "right": "gold/35_Reeded_RIGHT.webp",
+  "inset": 0.1,
+  "ink": 141
+ },
+ {
+  "name": "Banded Rusticated",
+  "left": "gold/36_Banded_Rusticated_LEFT.webp",
+  "right": "gold/36_Banded_Rusticated_RIGHT.webp",
+  "inset": 0.146,
+  "ink": 135
+ },
+ {
+  "name": "Foliate Vine Wreathed",
+  "left": "gold/37_Foliate_Vine_Wreathed_LEFT.webp",
+  "right": "gold/37_Foliate_Vine_Wreathed_RIGHT.webp",
+  "inset": 0.033,
+  "ink": 124
+ },
+ {
+  "name": "BONUS Library Scholarly",
+  "left": "gold/BONUS_Library_Scholarly_LEFT.webp",
+  "right": "gold/BONUS_Library_Scholarly_RIGHT.webp",
+  "inset": 0.208,
+  "ink": 105
+ }
+]

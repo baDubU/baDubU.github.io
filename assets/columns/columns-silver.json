@@ -1,0 +1,261 @@
+[
+ {
+  "name": "Tuscan",
+  "left": "silver/01_Tuscan_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/01_Tuscan_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.125,
+  "ink": 174
+ },
+ {
+  "name": "Doric",
+  "left": "silver/02_Doric_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/02_Doric_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.158,
+  "ink": 151
+ },
+ {
+  "name": "Ionic",
+  "left": "silver/03_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/03_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.146,
+  "ink": 155
+ },
+ {
+  "name": "Corinthian",
+  "left": "silver/04_Corinthian_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/04_Corinthian_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.198,
+  "ink": 148
+ },
+ {
+  "name": "Composite",
+  "left": "silver/05_Composite_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/05_Composite_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.188,
+  "ink": 151
+ },
+ {
+  "name": "Greek Doric Parthenon",
+  "left": "silver/06_Greek_Doric_Parthenon_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/06_Greek_Doric_Parthenon_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.123,
+  "ink": 165
+ },
+ {
+  "name": "Archaic Greek Doric Paestum",
+  "left": "silver/07_Archaic_Greek_Doric_Paestum_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/07_Archaic_Greek_Doric_Paestum_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.035,
+  "ink": 157
+ },
+ {
+  "name": "Roman Doric",
+  "left": "silver/08_Roman_Doric_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/08_Roman_Doric_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.119,
+  "ink": 162
+ },
+ {
+  "name": "Attic Ionic Erechtheion",
+  "left": "silver/09_Attic_Ionic_Erechtheion_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/09_Attic_Ionic_Erechtheion_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.129,
+  "ink": 164
+ },
+ {
+  "name": "Asiatic Ionic",
+  "left": "silver/10_Asiatic_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/10_Asiatic_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.14,
+  "ink": 158
+ },
+ {
+  "name": "Greek Corner Ionic",
+  "left": "silver/11_Greek_Corner_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/11_Greek_Corner_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.058,
+  "ink": 39
+ },
+ {
+  "name": "Scamozzi Ionic",
+  "left": "silver/12_Scamozzi_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/12_Scamozzi_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.115,
+  "ink": 164
+ },
+ {
+  "name": "Aeolic",
+  "left": "silver/13_Aeolic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/13_Aeolic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.181,
+  "ink": 143
+ },
+ {
+  "name": "Corinthian Temple of Apollo at Bassae",
+  "left": "silver/14_Corinthian_Temple_of_Apollo_at_Bassae_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/14_Corinthian_Temple_of_Apollo_at_Bassae_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.131,
+  "ink": 154
+ },
+ {
+  "name": "Corinthian Lysicrates Monument",
+  "left": "silver/15_Corinthian_Lysicrates_Monument_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/15_Corinthian_Lysicrates_Monument_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.154,
+  "ink": 160
+ },
+ {
+  "name": "Corinthian Type Tower of the Winds",
+  "left": "silver/16_Corinthian_Type_Tower_of_the_Winds_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/16_Corinthian_Type_Tower_of_the_Winds_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.117,
+  "ink": 170
+ },
+ {
+  "name": "Imperial Roman Corinthian",
+  "left": "silver/17_Imperial_Roman_Corinthian_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/17_Imperial_Roman_Corinthian_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.16,
+  "ink": 149
+ },
+ {
+  "name": "Composite Arch of Titus",
+  "left": "silver/18_Composite_Arch_of_Titus_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/18_Composite_Arch_of_Titus_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.179,
+  "ink": 162
+ },
+ {
+  "name": "Egyptian Fluted Beni Hasan",
+  "left": "silver/19_Egyptian_Fluted_Beni_Hasan_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/19_Egyptian_Fluted_Beni_Hasan_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.104,
+  "ink": 41
+ },
+ {
+  "name": "Egyptian Papyrus Bud",
+  "left": "silver/20_Egyptian_Papyrus_Bud_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/20_Egyptian_Papyrus_Bud_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.104,
+  "ink": 162
+ },
+ {
+  "name": "Egyptian Open Papyrus",
+  "left": "silver/21_Egyptian_Open_Papyrus_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/21_Egyptian_Open_Papyrus_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.062,
+  "ink": 66
+ },
+ {
+  "name": "Egyptian Open Lotus",
+  "left": "silver/22_Egyptian_Open_Lotus_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/22_Egyptian_Open_Lotus_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.183,
+  "ink": 46
+ },
+ {
+  "name": "Egyptian Palmiform",
+  "left": "silver/23_Egyptian_Palmiform_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/23_Egyptian_Palmiform_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.108,
+  "ink": 46
+ },
+ {
+  "name": "Egyptian Tent Pole",
+  "left": "silver/24_Egyptian_Tent_Pole_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/24_Egyptian_Tent_Pole_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.208,
+  "ink": 34
+ },
+ {
+  "name": "Egyptian Composite Floral",
+  "left": "silver/25_Egyptian_Composite_Floral_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/25_Egyptian_Composite_Floral_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.069,
+  "ink": 34
+ },
+ {
+  "name": "Romanesque Cushion",
+  "left": "silver/26_Romanesque_Cushion_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/26_Romanesque_Cushion_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.11,
+  "ink": 120
+ },
+ {
+  "name": "Italian Renaissance Corinthian",
+  "left": "silver/27_Italian_Renaissance_Corinthian_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/27_Italian_Renaissance_Corinthian_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.152,
+  "ink": 173
+ },
+ {
+  "name": "Palladian Tuscan",
+  "left": "silver/28_Palladian_Tuscan_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/28_Palladian_Tuscan_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.094,
+  "ink": 178
+ },
+ {
+  "name": "Palladian Ionic",
+  "left": "silver/29_Palladian_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/29_Palladian_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.127,
+  "ink": 165
+ },
+ {
+  "name": "Serlian Doric",
+  "left": "silver/30_Serlian_Doric_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/30_Serlian_Doric_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.1,
+  "ink": 46
+ },
+ {
+  "name": "Baroque Solomonic",
+  "left": "silver/31_Baroque_Solomonic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/31_Baroque_Solomonic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.169,
+  "ink": 46
+ },
+ {
+  "name": "American Greek Revival Ionic",
+  "left": "silver/32_American_Greek_Revival_Ionic_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/32_American_Greek_Revival_Ionic_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.165,
+  "ink": 38
+ },
+ {
+  "name": "Spiral Fluted",
+  "left": "silver/33_Spiral_Fluted_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/33_Spiral_Fluted_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.169,
+  "ink": 46
+ },
+ {
+  "name": "Cabled Fluted",
+  "left": "silver/34_Cabled_Fluted_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/34_Cabled_Fluted_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.154,
+  "ink": 46
+ },
+ {
+  "name": "Reeded",
+  "left": "silver/35_Reeded_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/35_Reeded_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.09,
+  "ink": 146
+ },
+ {
+  "name": "Banded Rusticated",
+  "left": "silver/36_Banded_Rusticated_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/36_Banded_Rusticated_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.156,
+  "ink": 151
+ },
+ {
+  "name": "Foliate Vine Wreathed",
+  "left": "silver/37_Foliate_Vine_Wreathed_LEFT_Reading_Room_Silver_Ink.webp",
+  "right": "silver/37_Foliate_Vine_Wreathed_RIGHT_Reading_Room_Silver_Ink.webp",
+  "inset": 0.183,
+  "ink": 46
+ }
+]

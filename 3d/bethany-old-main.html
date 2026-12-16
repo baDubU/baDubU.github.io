@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-DqEunBsX7TG87NfQHuyxXJH8Dj0vr7GSUjqVzLslWJU='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>Bethany College Old Main (3D model) · RM History</title>
+<meta name="description" content="A 3D model of Old Main at Bethany College, West Virginia: the long red-brick Gothic building begun in 1858 under Alexander Campbell, its clock tower, Commencement Hall, Oglebay Hall and the arcade behind, built from the 1976 Historic American Buildings Survey drawings.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/bethany-old-main/old-main-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/bethany-old-main/old-main-model.js">
+<link rel="modulepreload" href="/assets/models/bethany-old-main/old-main-interior.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/bethany-old-main.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bethany College Old Main (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/bethany-old-main.html">
+<meta property="og:description" content="A 3D model of Old Main at Bethany College, West Virginia: the long red-brick Gothic building begun in 1858 under Alexander Campbell, its clock tower, Commencement Hall, Oglebay Hall and the arcade behind, built from the 1976 Historic American Buildings Survey drawings.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/wv/bethanycollege.htm">Bethany College</a> <span aria-hidden="true">›</span> <span aria-current="page">Old Main (3D model)</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">100</span><span class="mh-rh-title">Bethany College Old Main (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>Old Main, Bethany College</h1>
+<p class="lede cs-lede">Alexander Campbell laid the cornerstone of Bethany College’s new building on May 31, 1858, the year
+after fire destroyed the first college building. It went up from north to south, the north wing by the fall term of 1858,
+the centre and its tower by 1859, the south wing by 1861; the Civil War stopped the work, and Commencement Hall was finished
+only in 1871. Society Hall at the north end burned in 1879 and was replaced by Oglebay Hall in 1911–12.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of Old Main at Bethany College, outside and in. Use the buttons below it to move round it and through its rooms."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the building" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">The front</button>
+          <button type="button" data-go="lawn">On the lawn</button>
+          <button type="button" data-go="entrance">The central entrance</button>
+          <button type="button" data-go="tower">The tower</button>
+          <button type="button" data-go="commencement">Commencement Hall</button>
+          <button type="button" data-go="oglebay">Oglebay Hall</button>
+          <button type="button" data-go="arcade">The arcade</button>
+          <button type="button" data-go="rear">From behind</button>
+          <button type="button" data-go="above">From above</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Inside</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="inside" aria-pressed="false">Inside the front door</button>
+          <button type="button" data-go="corridor">The corridor</button>
+          <button type="button" data-go="stair">The tower stair</button>
+          <button type="button" data-go="chapel">Room 204, the old chapel</button>
+          <button type="button" data-go="gallery">In the arcade</button>
+          <button type="button" data-go="hall">Commencement Hall</button>
+          <button type="button" data-go="stage">From the stage</button>
+          <button type="button" data-go="balcony">The balcony</button>
+        </div></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div></div>
+      <p class="cs-note">The model follows the measured drawings of 1976, the carved heads of the windows, the oriel, the
+      finials and the ironwork from their detail sheets; on phones and tablets the carving is drawn in outline. Inside, the
+      central section, the tower stair, the arcade and Commencement Hall are drawn as the survey found them in 1976; the
+      classrooms of the wings and the upper floors of the end halls are not drawn. Click a floor to walk there.</p>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="building" data-pos="0,60,0" data-view="outside">
+        <button type="button" class="cs-poi-go">Seven sections on one line</button>
+        <div class="cs-poi-text"><p>“The building consists of seven sections arranged along a single axis … While each of the
+        seven sections has a distinctive massing and main (front) elevation, they are coordinated and balanced into a
+        picturesque but disciplined structure that stretches for 420 feet across the principal hill on the Bethany campus.”
+        From south to north: Commencement Hall, a one-storey and a two-storey connecting section, the central tower section,
+        two more connecting sections, and Oglebay Hall.</p>
+        <p class="cs-src">HABS WV-118, data pages (1981); the first-floor plans, sheets 5 and 6.</p></div></li>
+      <li data-id="tower" data-pos="-56,140,0" data-view="tower">
+        <button type="button" class="cs-poi-go">The clock tower</button>
+        <div class="cs-poi-text"><p>“The red brick clock tower, rising over 140 feet at the center of the building, is the
+        dominant feature and a landmark for miles around.” It is 22 feet square and holds the principal stair. One early
+        lithograph drew it with a crenelated top and two others with a flared roof; as built it was finished “with a steep
+        pyramidal roof with straight sides.” A stair turret beside it carries the spire and weather vane.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 17 and 21.</p></div></li>
+      <li data-id="entrance" data-pos="3.6,14.4,0" data-view="entrance">
+        <button type="button" class="cs-poi-go">The central entrance and the oriel</button>
+        <div class="cs-poi-text"><p>“The central entrance is sheltered by a broad four-centered arch which opens upon a wide
+        passageway to the main stairs in the tower at the rear.” Above it is an oriel “of wood construction” resting “on a
+        corbelled stone base,” and octagonal buttresses with sandstone pinnacles frame the centre bay. The room behind the
+        oriel served as the college chapel from 1860 to 1924. The keystone of the arch to the corridor records: “This building
+        was begun 1858 / finished 1871 / John Taylor / Supt.”</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 17, 24 and 26.</p></div></li>
+      <li data-id="keystone" data-pos="-26.2,11.2,0" data-view="inside">
+        <button type="button" class="cs-poi-go">The keystone, 1858–1871</button>
+        <div class="cs-poi-text"><p>The passage from the front door runs straight back through the building to the tower
+        stair. Over the arch where it meets the corridor, the keystone is inscribed: “This building was begun 1858 / finished
+        1871 / John Taylor / Supt.” Arched double doors on either side lead into the two front rooms, panelled in 1976 with
+        composition board under suspended ceilings.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 5 and 12. Which face of the keystone bears the words is a guess.</p></div></li>
+      <li data-id="stair" data-pos="-56,9,0" data-view="stair">
+        <button type="button" class="cs-poi-go">The tower stair</button>
+        <div class="cs-poi-text"><p>“The main staircase in the tower contains a pair of quarter-landing stairs, which share
+        their second landing (on axis with the front and rear doorways) and rise together to the second-floor level. The
+        newel posts are square, with chamfered corners, and the balusters are turned.” The stairhall opens to the corridor
+        under a broad brick arch, its sliding doors pushed back to the jambs; the wainscot rises with the stairs.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 5, 7, 24; photographs 11 and 14.</p></div></li>
+      <li data-id="chapel" data-pos="-22,28,0" data-view="chapel">
+        <button type="button" class="cs-poi-go">Room 204, the old chapel</button>
+        <div class="cs-poi-text"><p>The large room behind the oriel was the college chapel from 1860 to 1924. Its ceiling is
+        divided into panels “arranged six across and four deep” by beams about a foot deep, which end on the front and rear
+        walls in curved brackets. A platform “17 inches high, 19 feet wide, and 6 feet deep” stands in the oriel, under a broad
+        moulded arch with a shield on its keystone.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 7, 14, 24, 30; photographs 16 and 17.</p></div></li>
+      <li data-id="glass" data-pos="-43.1,26.7,-19" data-view="in:-20,-14,80,14,15.1">
+        <button type="button" class="cs-poi-go">The stained glass</button>
+        <div class="cs-poi-text"><p>The upper sashes of Room 204’s four corner windows are stained glass: under a cusped canopy
+        each light carries a shield, in the middle one the emblem of an Evangelist. The model draws one pattern for all of
+        them; the lower sashes are plain.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheet 30; photograph 18.</p></div></li>
+      <li data-id="gallery" data-pos="-35.5,8,60" data-view="gallery">
+        <button type="button" class="cs-poi-go">Inside the arcade</button>
+        <div class="cs-poi-text"><p>Behind its arches the arcade is a corridor 14 feet wide and 120 feet long on each side,
+        “brick walls and piers, stone sills, quarry tile floor, beamed ceiling.” The quarry tile was laid in 1937. Its doors
+        into the classrooms have four-centred heads over transoms and panelled leaves.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheet 12; photographs 12 and 13.</p></div></li>
+      <li data-id="trusses" data-pos="-45,30,172" data-view="stage">
+        <button type="button" class="cs-poi-go">Commencement Hall’s roof</button>
+        <div class="cs-poi-text"><p>“The open trussed roof of Commencement Hall, reconstructed in 1924, consists of eight wooden
+        trusses, laminated and bolted together.” Arched braces rise from the walls to a collar and king post under the boarded
+        roof. The hall below has a concrete floor, plaster walls and auditorium seats; the stage stands behind a pointed arch
+        at the west end.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 5, 12, 22; photograph 22. The shape of the braces and the height
+        of the stage are read from the photograph.</p></div></li>
+      <li data-id="balcony" data-pos="-20,14,172" data-view="balcony">
+        <button type="button" class="cs-poi-go">The balcony</button>
+        <div class="cs-poi-text"><p>Over the stairhall at the front of Commencement Hall a balcony of “wood seating steps”
+        looks down the hall. Behind its partitions, under the great east window, the survey photographed a laboratory in 1976.
+        No section was drawn through the balcony, so its heights are a guess.</p>
+        <p class="cs-src">HABS WV-118, sheets 12 and 14; photographs 19 and 20.</p></div></li>
+      <li data-id="commencement" data-pos="0,48,172" data-view="commencement">
+        <button type="button" class="cs-poi-go">Commencement Hall</button>
+        <div class="cs-poi-text"><p>The southernmost hall, “variously known as Commencement Hall, Alumni Hall, Chapel Hall, the
+        Great Hall, or the Public Hall,” was begun in 1860 but finished only in 1871, after the war. Its stained glass came from
+        the Pittsburgh Stained and Cut Glass Works. It became a gymnasium in 1890, a dormitory about 1900, and a chapel and
+        hall again in 1924, when the front vestibule was probably added. A stair turret stands at its south-east corner.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 5, 17, 22.</p></div></li>
+      <li data-id="oglebay" data-pos="0,52,-183" data-view="oglebay">
+        <button type="button" class="cs-poi-go">Oglebay Hall</button>
+        <div class="cs-poi-text"><p>The north end was first Society Hall, built in 1858 for the literary societies and the
+        first college chapel; it burned on October 23, 1879, and its ruins stood for decades. In 1911 Earl W. Oglebay of
+        Wheeling paid for “the Oglebay Hall of Agriculture,” dedicated in 1912: “Tudor Gothic architecture in harmony with the
+        main college building,” by Edward Bates Franzheim. Its great window over the entrance ends in Perpendicular tracery.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 6, 18, 19.</p></div></li>
+      <li data-id="arcade" data-pos="-45,20,90" data-view="arcade">
+        <button type="button" class="cs-poi-go">The arcade</button>
+        <div class="cs-poi-text"><p>“An open arcaded corridor runs for 301 feet along the rear of the building, passing through
+        the center section just in front of the tower. The arcade consists of four-centered arches — eight of them in the north
+        connecting sections and nine of them in the south. These had diamond-pattern wrought iron railings at least as early as
+        the 1890s.” The basement arches on the south were filled with glass brick in 1937.</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 20 and 21.</p></div></li>
+      <li data-id="bays" data-pos="3,40,66" data-view="out:110,30,90:0,22,66">
+        <button type="button" class="cs-poi-go">Bay windows and the cupola</button>
+        <div class="cs-poi-text"><p>“Bay windows five panels wide are located on the front (east) of both one-story connecting
+        sections and both two-story connecting sections,” each under a cross gable. “A slate-clad cupola, consisting of a steep
+        pyramidal roof with four intersecting cross gables, is located near the center of the ridge line in the south
+        two-story connecting section.”</p>
+        <p class="cs-src">HABS WV-118, data pages; sheets 17, 18.</p></div></li>
+      <li data-id="materials" data-pos="2,10,-60" data-view="out:60,8,-80:0,10,-60">
+        <button type="button" class="cs-poi-go">Red brick and buff sandstone</button>
+        <div class="cs-poi-text"><p>“The walls are red brick, laid in common bond,” on foundations “mostly limestone.” The
+        windows have “sills, cusped spandrels, and label moldings carved of buff sandstone”; the mullions are of molded brick,
+        under segmental brick relieving arches. The roofs are of grey slate from Pittsburgh. The design relies “on the massing
+        of building blocks with relatively austere surfaces of brick” rather than carved stone.</p>
+        <p class="cs-src">HABS WV-118, data pages.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/bethany-old-main/bethany-old-main.html" download="bethany-old-main.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer at 1:600 scale, about 8½ by 3 inches.
+        The ground and the trees are left out. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, with the land close around it, for 3D
+      viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>Alexander Campbell founded Bethany College in 1840, and Old Main is the building of his last years: he laid its
+  cornerstone in 1858, the <cite>Millennial Harbinger</cite> reported its progress, and he lived to see all but Commencement
+  Hall finished. The Historic American Buildings Survey finds it “noteworthy among the few surviving American college
+  buildings from the decades before the Civil War as one of the largest and the most accomplished of those employing a
+  Gothic style,” and in 1859 the <cite>Cincinnati Gazette</cite> called its style “the Collegiate Gothic.” An account of
+  the early twentieth century, which the survey records as a legend, held that it was “a replica in part of the main
+  building of Glasgow University, where Alexander Campbell and his father had been students.” It stands across Buffalo
+  Creek from the Campbell Mansion and God’s Acre.</p>
+
+  <h2>Reference Content</h2>
+  <p>The model is built from the Historic American Buildings Survey’s thirty measured drawings of Old Main (HABS WV-118,
+  1976), at one-eighth inch to the foot, and its written data pages (1981).</p>
+  <ul>
+    <li><strong>From the drawings:</strong> the plan of every section, with the dimension strings of the first-floor plans;
+    every height (eaves, ridges, gables, the tower’s stages) and every window and door of the front, from the front
+    elevations; the arcade and the rear walls from the rear elevations; the end halls, Oglebay Hall’s north, south and west
+    sides and Commencement Hall’s west gable and north side window by window, from their elevations, sections and plans.</li>
+    <li><strong>From the detail sheets</strong> (half an inch to the foot): the cusped ogee heads of the wings’ and the central
+    section’s windows and the carved stops of their labels; Commencement Hall’s pointed lights and their carved transom; the
+    window walls of Oglebay Hall with their band of shields; the canted oriel over the entrance; the iron roof cresting and
+    the tower’s balcony railing and brackets; the gables’ pinnacles.</li>
+    <li><strong>From the data pages:</strong> the materials, the dates of each part, the arcade’s arches, the tower’s roof,
+    and the description of the inside: its stair, Room 204’s ceiling and platform, the corridors, the trusses.</li>
+    <li><strong>Inside:</strong> the rooms as the survey found them in 1976, from the first- and second-floor plans, the
+    plans that give each room’s finishes and size, the section through the tower, the drawing of Room 204’s east wall and
+    the survey’s photographs of the rooms.</li>
+    <li><strong>Simplified:</strong> the carving is shaped, not sculpted (the shields, foliage and bosses are plain blocks; the
+    tracery in the heads of the great windows is left out); Oglebay Hall’s roofs, drawn as slopes rising to a flat top, as all
+    its elevations show, but not checked against a roof plan; the north porch of Commencement Hall, sized from a small
+    drawing; the lie of the land round the building and the trees.</li>
+    <li><strong>Guessed inside:</strong> the floor of Commencement Hall (some 2½ feet below the first floor), the heights of
+    its stage and balcony and the shape of its proscenium; the height of the suspended ceilings in the two front rooms; the
+    flights from the stairhall down to the basement entrance of Commencement Hall, which are left out; furniture other than
+    the hall’s seats. The rooms of the wings, the basements and the upper floors of the end halls are not drawn.</li>
+  </ul>
+  <p>For more, see <a href="/3d/first-bethany-college.html">the first college in 3D</a>, <a href="/_states/wv/bethanycollege.htm">Bethany College</a>, <a href="/_states/wv/acampbell.htm">Alexander
+  Campbell</a>, <a href="/3d/campbell-mansion.html">the Campbell Mansion in 3D</a>, <a href="/3d/gods-acre.html">God’s Acre in
+  3D</a>, or <a href="https://en.wikipedia.org/wiki/Old_Main_(Bethany_College)">Old Main (Bethany College) on Wikipedia</a>.</p>
+
+  <h2>Photographs</h2>
+  <p>From the site’s <a href="/_states/wv/bethanycollege.htm">Bethany College</a> page, the Historic American Buildings Survey (public domain) and Wikimedia Commons, each credited under the photograph. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images5/bethanycollege14.jpg"><img src="https://www.therestorationmovement.com/images5/bethanycollege14.jpg" width="1000" height="750" loading="lazy" alt="Old Main’s tower behind trees, the fountain and garden in front."><span>Old Main from the fountain</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/bethanycollege15.jpg"><img src="https://www.therestorationmovement.com/images5/bethanycollege15.jpg" width="1000" height="750" loading="lazy" alt="The central section of Old Main, its oriel window over the main door."><span>The central section</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images5/bethanycollege16.jpg"><img src="https://www.therestorationmovement.com/images5/bethanycollege16.jpg" width="750" height="1000" loading="lazy" alt="The long arcade of pointed brick arches, its brick floor."><span>The arcade</span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-general-east.jpg"><img src="/assets/models/bethany-old-main/photos/habs-general-east-thumb.jpg" width="720" height="517" loading="lazy" alt="The long front of Old Main across the lawn, the tower in the middle."><span>The whole front from the east<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-east-southeast.jpg"><img src="/assets/models/bethany-old-main/photos/habs-east-southeast-thumb.jpg" width="720" height="998" loading="lazy" alt="The east front: Gothic windows, gables, bare trees."><span>The east front from the south-east<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-clock-tower.jpg"><img src="/assets/models/bethany-old-main/photos/habs-clock-tower-thumb.jpg" width="720" height="1007" loading="lazy" alt="The clock tower with its balcony and steep roof."><span>The clock tower<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-oglebay.jpg"><img src="/assets/models/bethany-old-main/photos/habs-oglebay-thumb.jpg" width="720" height="519" loading="lazy" alt="Oglebay Hall: a battlemented brick front with a large Gothic window."><span>Oglebay Hall, the north end<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-arcade.jpg"><img src="/assets/models/bethany-old-main/photos/habs-arcade-thumb.jpg" width="720" height="515" loading="lazy" alt="Looking down the arcade under its pointed arches."><span>The arcade, looking north<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-tower-stair.jpg"><img src="/assets/models/bethany-old-main/photos/habs-tower-stair-thumb.jpg" width="720" height="512" loading="lazy" alt="A double staircase seen through a wide brick arch."><span>The stair to the tower<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-stair-newel.jpg"><img src="/assets/models/bethany-old-main/photos/habs-stair-newel-thumb.jpg" width="720" height="984" loading="lazy" alt="One flight of the tower stair: a square newel, turned balusters, dark panelled wainscot."><span>A flight of the tower stair<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-room-204.jpg"><img src="/assets/models/bethany-old-main/photos/habs-room-204-thumb.jpg" width="720" height="514" loading="lazy" alt="A large empty room with a beamed ceiling, an arch over a platform and stained glass windows; stacked school desks."><span>Room 204, the old chapel, in 1976<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-stained-window.jpg"><img src="/assets/models/bethany-old-main/photos/habs-stained-window-thumb.jpg" width="720" height="1001" loading="lazy" alt="Three tall windows, their upper sashes stained glass with canopies and shields."><span>Stained glass in Room 204<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/habs-commencement-hall.jpg"><img src="/assets/models/bethany-old-main/photos/habs-commencement-hall-thumb.jpg" width="720" height="515" loading="lazy" alt="Inside Commencement Hall: the timber roof, rows of seats, the stage."><span>Commencement Hall<br><small>Historic American Buildings Survey (public domain)</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/nyttend-west-front.jpg"><img src="/assets/models/bethany-old-main/photos/nyttend-west-front-thumb.jpg" width="720" height="540" loading="lazy" alt="The west side of Old Main and its tower, across a lawn."><span>The west front<br><small>Photo: Nyttend, public domain, via Wikimedia Commons</small></span></a></li>
+    <li><a href="/assets/models/bethany-old-main/photos/nyttend-west-tower.jpg"><img src="/assets/models/bethany-old-main/photos/nyttend-west-tower-thumb.jpg" width="720" height="960" loading="lazy" alt="The tower rising over the west side of the building."><span>The tower from the west<br><small>Photo: Nyttend, public domain, via Wikimedia Commons</small></span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>Historic American Buildings Survey, HABS WV-118, “Bethany College, ‘Old Main’ Building,” Route 67, Bethany, Brooke County,
+    West Virginia: 30 measured drawings (West Virginia project, 1976; drawn by A. Dean Knott, Timothy Allanbrook and others),
+    22 photographs and data pages (1981). Library of Congress.</li>
+    <li>The site’s pages on <a href="/_states/wv/bethanycollege.htm">Bethany College</a> and its photographs.</li>
+    <li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Old_Main_(Bethany_College)">Old Main (Bethany College)</a>.</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>

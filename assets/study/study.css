@@ -1,0 +1,153 @@
+/* Alexander Campbell's Study: 3D viewer (campbell-study.html). Colours come from the site's style tokens, so the
+   controls follow whichever of the four design styles is chosen; the 3D scene itself has its own sky and lighting.
+   Layout: the viewer at full width, the controls underneath in four stacked sections (no tabs, no scroll bar).
+   Type (2026-11-18): the Quotes page's sizes, from the --fs-* tokens in site.css (intro, reading text, citations, small). */
+.cs-lede { max-width: none; font-size: var(--fs-intro, 1.05em); }
+.cs-app { display: flex; flex-direction: column; gap: 10px; font-family: var(--font-ui); margin: 16px 0 28px; }
+/* svh: the height with the browser's toolbars showing, so on a phone the viewer is never taller than what is seen */
+.cs-stage { position: relative; min-width: 0; height: min(68vh, 700px); height: min(68svh, 700px); min-height: 380px; border: 1px solid var(--rule);
+  border-radius: var(--radius); overflow: hidden; background: #dfe7e6;
+  -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.cs-stage canvas { display: block; width: 100%; max-width: 100%; height: 100%; touch-action: none; outline: none; }
+.cs-stage canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--accent); }
+.cs-loading { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #2b2520; background: #dfe7e6; font-size: 16px; }
+
+/* numbered hotspots */
+.cs-hotspots { position: absolute; inset: 0; pointer-events: none; }
+.cs-app .cs-hot { position: absolute; left: 0; top: 0; margin: -14px 0 0 -14px; width: 28px; height: 28px; padding: 0; border-radius: 50%;
+  border: 2px solid #fff; background: var(--accent); color: var(--accent-ink); font: 700 13px/24px var(--font-ui); text-align: center;
+  pointer-events: auto; cursor: pointer; box-shadow: 0 1px 5px rgba(0, 0, 0, .45); }
+.cs-app .cs-hot.active { outline: 3px solid rgba(255, 255, 255, .85); outline-offset: 1px; }
+.cs-hot[hidden] { display: none; }
+
+/* caption card inside the viewer */
+.cs-card { position: absolute; left: 12px; bottom: 42px; width: min(440px, calc(100% - 24px)); max-height: calc(100% - 70px); overflow: auto;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px 10px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .28); font: var(--fs-text, 1.1rem)/var(--lh-text, 1.55) var(--font-body);
+  -webkit-touch-callout: default; -webkit-user-select: text; user-select: text; }
+.cs-card-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+.cs-card-title { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.05rem; }
+.cs-app .cs-card-close { flex: none; width: 28px; height: 28px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; }
+.cs-card-body p { margin: 0 0 8px; }
+.cs-src { font: var(--fs-cite, 16px)/1.45 var(--font-ui); color: var(--muted); }
+
+/* hint line */
+.cs-hint { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 6px 12px; background: rgba(24, 21, 18, .58); color: #fff;
+  font-size: var(--fs-small, 15px); text-align: center; pointer-events: none; }
+.cs-door-hover .cs-hint::after { content: " — click to step inside"; font-weight: 700; }
+
+/* buttons */
+.cs-app button { font: 600 var(--fs-small, 15px) var(--font-ui); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--surface-2); color: var(--ink); cursor: pointer; }
+.cs-app a.cs-btn-link { display: inline-block; font: 600 var(--fs-small, 15px) var(--font-ui); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rule);
+  background: var(--surface-2); color: var(--ink); text-decoration: none; line-height: normal; }
+/* hover marks only where there is a mouse: on a touch screen they would stay on whatever was tapped last */
+@media (hover: hover) {
+  .cs-app button:hover, .cs-app a.cs-btn-link:hover { border-color: var(--accent); }
+  .cs-app .cs-hot:hover { outline: 3px solid rgba(255, 255, 255, .85); outline-offset: 1px; }
+}
+.cs-app a.cs-btn-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-app button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.cs-app button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.cs-app button:disabled { opacity: .6; cursor: progress; }
+.cs-app button.cs-done { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+/* one height for every button in a row, a quick colour change, and a press you can feel */
+.cs-app button, .cs-app a.cs-btn-link { min-height: 34px; line-height: 1.2; transition: background-color .15s, border-color .15s, color .15s; }
+.cs-app button:active:not(:disabled), .cs-app a.cs-btn-link:active { transform: translateY(1px); }
+.cs-app .cs-seg button { text-wrap: balance; }                    /* "Taken down / (1829–1932)", not "(1829– / 1932)" */
+.cs-app .cs-hot, .cs-app .cs-card-close { min-height: 0; }
+.cs-app .cs-poi-go { min-height: 24px; }   /* point-of-interest links: 24px tap targets with a mouse too (WCAG 2.5.8) */
+/* touch screens: targets a finger can hit (44 px buttons, 36 px numbered markers) */
+@media (pointer: coarse) {
+  .cs-app button, .cs-app a.cs-btn-link { min-height: 44px; padding-left: 14px; padding-right: 14px; }
+  .cs-app a.cs-btn-link { display: inline-flex; align-items: center; }
+  .cs-app .cs-seg button { padding: 8px 6px; }
+  .cs-app .cs-hot { width: 36px; height: 36px; margin: -18px 0 0 -18px; font-size: 15px; line-height: 32px; }
+  .cs-app .cs-card-close { width: 40px; height: 40px; min-height: 40px; }
+  .cs-app .cs-poi-go { min-height: 36px; padding: 6px 8px; }
+  .cs-app .cs-poi li { margin-bottom: 0; }
+}
+
+/* the control panel under the viewer: four sections stacked one under another, every control showing at once.
+   The panel grows to fit (no fixed height, no scroll bar); on wide screens each section's name sits in a left column. */
+.cs-panel { padding: 0; font-size: var(--fs-small, 15px); }
+.cs-pane { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 8px 20px; padding: 14px 16px; box-sizing: border-box; }
+.cs-pane + .cs-pane { border-top: 1px solid var(--rule); }
+.cs-app h2.cs-pane-head { margin: 4px 0 0; font: 700 1rem var(--font-head); text-align: left; color: var(--ink); }
+.cs-pane-body { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 10px 36px; min-width: 0; }
+.cs-app .cs-group h3 { text-align: left; }
+.cs-group h3 { margin: 0 0 6px; font: 600 var(--fs-label, 12px) var(--font-ui); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.cs-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-note { margin: 6px 0 0; font-size: var(--fs-small, 15px); color: var(--muted); line-height: 1.4; }
+.cs-period { width: 100%; }
+.cs-period .cs-note { max-width: 560px; }
+/* under the period buttons, six switches side by side, each a small column with its two choices stacked */
+.cs-finishes { flex: 1 1 100%; min-width: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px 10px; }
+.cs-seg { display: grid; grid-template-columns: 1fr; align-content: start; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cs-seg legend { padding: 0; margin: 0 0 3px; font-size: var(--fs-small, 15px); color: var(--muted); }
+.cs-app .cs-seg button { border-radius: var(--radius); padding: 5px 6px; font-size: var(--fs-small, 15px); line-height: 1.2; }
+.cs-poi { margin: 0; padding-left: 1.7em; columns: 4 210px; column-gap: 28px; font-size: var(--fs-small, 15px); width: 100%; }
+.cs-poi li { margin: 0 0 3px; break-inside: avoid; }
+.cs-app .cs-poi-go { border: 0; background: none; padding: 1px 6px; border-radius: var(--radius); color: var(--link); text-decoration: underline;
+  text-underline-offset: 2px; font-weight: 600; text-align: left; vertical-align: top; }   /* number stays on the first line when a name wraps */
+.cs-app .cs-poi-go[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+.cs-poi-text { display: none; }
+
+/* full screen (.cs-full, set by fullScreen in models/kit.js): the model fills the screen above the controls, and takes
+   at least 60% of it; controls that do not fit in the rest scroll on their own. Where the browser cannot put the
+   viewer full screen (iPhone Safari) it is pinned over the page (.cs-full-fake) and the page underneath stops
+   scrolling. The model has its own "Exit full screen" button, so a phone need not scroll the controls to leave. */
+.cs-app.cs-full { background: var(--bg); padding: 10px; margin: 0; height: 100vh; height: 100dvh; box-sizing: border-box; }
+.cs-app.cs-full-fake { position: fixed; inset: 0; z-index: 1000; padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+  max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
+.cs-app.cs-full .cs-stage { flex: 1 1 0; height: auto; min-height: 60%; }
+.cs-app.cs-full .cs-panel { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.cs-app.cs-full .cs-pane { padding: 8px 14px; }
+.cs-exit-full { display: none; }
+.cs-app.cs-full .cs-exit-full { display: block; position: absolute; top: 8px; right: 8px; z-index: 2; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+
+/* about the model */
+.cs-about { max-width: 860px; }
+.cs-about h2 { margin-top: 1.6em; font-family: var(--font-head); }
+.cs-about p, .cs-about li { font-size: var(--fs-text, 1.1rem); line-height: var(--lh-text, 1.55); }
+.cs-about li { margin-bottom: .35em; }
+/* the Sources list reads like the Quotes page's attributions */
+.cs-about .cs-sources li { font: var(--fs-cite, 16px)/1.45 var(--font-ui); }
+.cs-figure { margin: 18px 0; }
+.cs-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); background: #fff; }
+.cs-figure figcaption { font-size: var(--fs-small, 15px); color: var(--muted); margin-top: 6px; }
+
+@media (max-width: 1000px) {
+  .cs-finishes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 860px) {
+  .cs-stage { height: 62vh; height: 62svh; min-height: 320px; }
+  .cs-pane { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cs-pane-body { gap: 12px 24px; }
+  .cs-poi { columns: 2 150px; }
+  .cs-card { bottom: 38px; max-height: 55%; }
+  .cs-hint { font-size: 12px; }
+}
+/* phones: points of interest in two columns. An open caption hides the hint line (two lines on a phone, and it covered
+   the caption's last line) and sits lower, in smaller type, so more of the model shows above it. */
+@media (max-width: 560px) {
+  .cs-poi { columns: 2 120px; column-gap: 10px; padding-left: 1.5em; }
+  .cs-card { bottom: 8px; max-height: 58%; font-size: 16px; }
+  .cs-card .cs-src { font-size: 14px; }
+  .cs-card:not([hidden]) ~ .cs-hint { visibility: hidden; }
+}
+@media (max-width: 480px) {
+  .cs-finishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* a phone held sideways: the model takes most of the screen (320 px was taller than what shows); in full screen the
+   controls go beside the model, in one column that scrolls */
+@media (orientation: landscape) and (max-height: 560px) {
+  .cs-stage { height: 82vh; height: 82svh; min-height: 220px; }
+  .cs-app.cs-full { flex-direction: row; }
+  .cs-app.cs-full .cs-stage { min-height: 0; }
+  .cs-app.cs-full .cs-panel { flex: 0 0 min(360px, 42%); }
+  .cs-app.cs-full .cs-pane { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .cs-app.cs-full .cs-finishes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-app.cs-full .cs-poi { columns: 1; }
+}

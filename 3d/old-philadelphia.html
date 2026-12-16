@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-theme="oracles">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4z2PLC7bw0Z4nOokJVj9GShM8dFjpPp2Tpd/bRu6sis=' 'sha256-e79mQqQoTBDBLmEP/+Oh2Qbm6qGxu3fVrvSoZDJUxcg='; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https://www.therestorationmovement.com https://therestorationmovement.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://server.arcgisonline.com; media-src 'self' blob:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com; form-action 'self'; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="/assets/fonts/base.css">
+<link rel="stylesheet" href="/assets/site.css">
+<script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
+<script src="/assets/site.js" defer></script>
+<title>Old Philadelphia Meetinghouse (3D model) · RM History</title>
+<meta name="description" content="A 3D model of the Old Philadelphia meetinghouse near Viola, Tennessee, a timber-framed church of the 1830s, with its pegged oak frame.">
+<link rel="stylesheet" href="/assets/study/study.css">
+<link rel="stylesheet" href="/assets/models/models.css">
+<script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/old-philadelphia/old-philadelphia-model.js"}}</script>
+<link rel="modulepreload" href="/assets/models/viewer.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/build/three.module.min.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/controls/OrbitControls.js">
+<link rel="modulepreload" href="/assets/vendor/three-0.169.0/examples/jsm/environments/RoomEnvironment.js">
+<link rel="modulepreload" href="/assets/models/textures.js">
+<link rel="modulepreload" href="/assets/models/kit.js">
+<link rel="modulepreload" href="/assets/models/bvh.js">
+<link rel="modulepreload" href="/assets/models/export.js">
+<link rel="modulepreload" href="/assets/models/old-philadelphia/old-philadelphia-model.js">
+<link rel="canonical" href="https://www.therestorationmovement.com/3d/old-philadelphia.html">
+<meta property="og:site_name" content="History of the Restoration Movement">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Old Philadelphia Meetinghouse (3D model)">
+<meta property="og:url" content="https://www.therestorationmovement.com/3d/old-philadelphia.html">
+<meta property="og:description" content="A 3D model of the Old Philadelphia meetinghouse near Viola, Tennessee, a timber-framed church of the 1830s, with its pegged oak frame.">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/atom+xml" title="Recent additions · History of the Restoration Movement" href="/feed.xml">
+</head>
+<body>
+<div class="cr-spines" aria-hidden="true"></div>
+<div class="lo-sides" aria-hidden="true"></div>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap nav-bar-mobile"><a href="/">Home</a><form class="mobile-search" action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"></form><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a><button class="nav-toggle" aria-expanded="false" aria-controls="nav-list">Menu</button></div>
+    <ul id="nav-list" class="wrap nav-list">
+      <li><a href="/">Home</a></li>
+      <li class="nav-group wide"><details><summary>Explore</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Curated</p><ul><li><a href="/people.html">People</a></li><li><a href="/locations-events.html">Locations and Events</a></li><li><a href="/masterindex.htm">Master Index</a></li><li><a href="/people.html?set=women">Women of the RM</a></li><li><a href="/people.html?set=songwriters">Song Writers of the RM</a></li><li><a href="/schools.htm">Schools of the RM</a></li><li><a href="/indepndnt.htm">Independent Movements</a></li></ul><p class="nav-heading nav-heading-stacked">Graves</p><ul><li><a href="/map.html">Grave Map</a></li><li><a href="/chguide.htm">Do-It-Yourself Travel Guide</a></li></ul></div><div class="nav-col"><p class="nav-heading">Writings</p><ul><li><a href="/articles.htm">Articles</a></li><li><a href="/quotes.html">Quotes</a></li><li><a href="/meeting-minutes.html">Meeting Minutes</a></li><li><a href="/ga/gaobits.htm">Gospel Advocate Obituaries</a></li></ul><p class="nav-heading nav-heading-stacked">This Site</p><ul><li><a href="/about.htm">About This Site</a></li><li><a href="/recent.htm">New Pages</a></li><li><a href="/links.htm">Links</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Library</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="/library.html">The Library</a></li><li><a href="/library.html?kind=lesson">Lessons</a></li><li><a href="/library.html?kind=audio">Audio &amp; Video Lessons</a></li><li><a href="/library.html?kind=journal">Journals &amp; Magazines</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 Lessons ↗</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Extras</summary><div class="nav-panel"><div class="nav-col"><p class="nav-heading">Novelties</p><ul><li><a href="/era-of-christian-reform.html">The Era of Christian Reform (1878)</a></li></ul><p class="nav-heading nav-heading-stacked">Journeys</p><ul><li><a href="/journeys/index.html">Journeys</a></li></ul><p class="nav-heading nav-heading-stacked">Design</p><ul><li><a href="/themes.html">The Story Behind Our Themes</a></li></ul><p class="nav-heading nav-heading-stacked">Architecture</p><ul><li><a href="/locations-events.html?set=model">Architecture in 3D</a></li></ul></div></div></details></li><li class="nav-group "><details><summary>Support</summary><div class="nav-panel"><div class="nav-col"><ul><li><a href="https://squareup.com/store/therestorationmovement-dot-com">Store ↗</a></li><li><a href="https://365.polishingthepulpit.com">PTP365 memberships ↗</a></li><li><a href="/lookingfor.htm">Help find graves &amp; people</a></li><li><a href="/contact.html">Send information or photos</a></li><li><a href="/donate.html">Donate</a></li><li><a href="/contact.html" class="nav-cta">Contact Us</a></li></ul></div></div></details></li>
+      <li class="nav-style"><select id="theme-select" aria-label="Design style" title="Design style">
+        <option value="oracles">Living Oracles (1)</option><option value="creath">Creath Jr. (2)</option>
+        <option value="harbinger">Harbinger (3)</option><option value="reading">Reading Room (4)</option>
+        <option value="ledger">Church Ledger (5)</option><option value="colonnade">Pewter Colonnade (6)</option>
+        <option value="study">Lamplight Study (7)</option><option value="moonlight">Moonlight Study (8)</option>
+        <option value="field">Field Guide (9)</option><option value="sage">Sage (10)</option>
+        <option value="linen">Linen (11)</option><option value="pewter">Pewter (12)</option>
+        <option value="lamplight">Lamplight (13)</option></select></li>
+      <li class="nav-search"><form action="/search.html" role="search"><input type="search" name="q" placeholder="Search..." aria-label="Search the site"><button>Search</button></form></li><li class="nav-demo"><a class="demo-badge" href="https://www.therestorationmovement.com/" title="A demo of the remodel. The live site is therestorationmovement.com">DEMO</a></li>
+    </ul>
+  </nav>
+</header>
+<main class="wrap wide mh-page">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/index.htm">Home</a> <span aria-hidden="true">›</span> <a href="/_states/tennessee/oldphiladelphia.htm">Old Philadelphia Meetinghouse</a> <span aria-hidden="true">›</span> <span aria-current="page">3D model</span></nav>
+<div class="mh-runhead" aria-hidden="true"><span class="mh-folio">267</span><span class="mh-rh-title">Old Philadelphia Meetinghouse (3D model).</span><span class="mh-folio"></span></div>
+
+<h1>Old Philadelphia Meetinghouse</h1>
+<p class="lede cs-lede">The Philadelphia congregation in Warren County, Tennessee, built this frame meetinghouse in the
+1830s, of hewn oak, pegged together, on rocks hauled from miles away. It was the centre of the Restoration Movement’s work in
+eastern Middle Tennessee. No measured drawings exist; the model is built from the National Register nomination of 1988 and
+its photographs.</p>
+
+<div class="cs-app" id="cs-app">
+  <div class="cs-stage" id="cs-stage" data-mode="out">
+    <canvas id="cs-canvas" tabindex="0" aria-label="3D model of the Old Philadelphia Meetinghouse. Use the buttons below it to move round and inside."></canvas>
+    <div class="cs-hotspots" id="cs-hotspots"></div>
+    <div class="cs-card" id="cs-card" role="region" aria-live="polite" aria-label="About this part of the meetinghouse" hidden>
+      <div class="cs-card-head"><h2 class="cs-card-title"></h2><button type="button" class="cs-card-close" aria-label="Close">×</button></div>
+      <div class="cs-card-body"></div>
+    </div>
+    <p class="cs-hint" id="cs-hint"></p>
+    <div class="cs-loading" id="cs-loading">Building the model…<noscript> This model needs JavaScript.</noscript></div>
+  </div>
+
+  <div class="cs-panel panel" aria-label="Model controls">
+    <section class="cs-pane" id="cs-pane-go" aria-labelledby="cs-h-go"><h2 class="cs-pane-head" id="cs-h-go">Views</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Go to</h3>
+        <div class="cs-btns">
+          <button type="button" data-go="outside" aria-pressed="true">Outside</button>
+          <button type="button" data-go="inside" aria-pressed="false">Step inside</button>
+          <button type="button" data-go="pulpit">Pulpit</button>
+          <button type="button" data-go="corner">From the corner</button>
+          <button type="button" data-go="north">North end</button>
+          <button type="button" data-go="plan">Plan view</button>
+        </div></div>
+      <div class="cs-group"><h3>Show</h3>
+        <div class="cs-btns">
+          <button type="button" data-toggle="cut" aria-pressed="false">Roof off</button>
+          <button type="button" data-toggle="labels" aria-pressed="true">Labels</button>
+          <button type="button" data-go="reset">Reset view</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-finish" aria-labelledby="cs-h-finish"><h2 class="cs-pane-head" id="cs-h-finish">Period &amp; finishes</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group cs-period"><h3>Period</h3>
+        <div class="cs-btns">
+          <button type="button" data-preset="1830s" data-set="roof=shakes; modern=off">1830s</button>
+          <button type="button" data-preset="1900" data-set="roof=tin; modern=off">About 1900–1985</button>
+          <button type="button" data-preset="1988" data-set="roof=shakes; modern=on">1988</button>
+        </div>
+        <p class="cs-note">1830s: as built, with a split-shake roof. About 1900–1985: the tin roof. 1988: after the restoration that
+        began in 1985, with a new split-shake roof, electric lamps, handrails and tablets, as in the nomination’s photographs.</p></div>
+      <div class="cs-group cs-finishes cs-fx">
+        <fieldset class="cs-seg" data-finish="roof"><legend>Roof</legend>
+          <button type="button" data-value="shakes" aria-pressed="true">Split shakes (1830s; 1980s)</button>
+          <button type="button" data-value="tin" aria-pressed="false">Tin (about 1900–1980s)</button></fieldset>
+        <fieldset class="cs-seg" data-finish="walls"><legend>Walls</legend>
+          <button type="button" data-value="finished" aria-pressed="true">Weatherboards and plaster</button>
+          <button type="button" data-value="frame" aria-pressed="false">The frame only</button></fieldset>
+        <fieldset class="cs-seg" data-finish="shutters"><legend>Shutters</legend>
+          <button type="button" data-value="closed" aria-pressed="true">Closed (1988 photographs)</button>
+          <button type="button" data-value="open" aria-pressed="false">Open</button></fieldset>
+        <fieldset class="cs-seg" data-finish="modern"><legend>Lamps, handrails, tablets</legend>
+          <button type="button" data-value="on" aria-pressed="true">Shown (1980s)</button>
+          <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
+      </div>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
+      <div class="cs-pane-body">
+    <ol class="cs-poi" id="cs-poi">
+      <li data-id="doors" data-pos="4.75,3,20.5" data-view="out:20,6,44:2,2,18">
+        <button type="button" class="cs-poi-go">Two doors</button>
+        <div class="cs-poi-text"><p>Stone steps lead up to two single doors in the south end. The doors are boards on battens, reworked in
+        the restoration of the 1980s.</p><p class="cs-src">National Register nomination (1988) and its photographs.</p></div></li>
+      <li data-id="siding" data-pos="-13.2,4.5,6" data-view="out:-40,8,22:-12,4,4">
+        <button type="button" class="cs-poi-go">Weatherboards</button>
+        <div class="cs-poi-text"><p>About forty per cent of the original weatherboards survive. The rest were replaced, in the restoration
+        begun in 1985, with weathered boards from buildings of the same period, and some old boards were turned round.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="roof" data-part="roof" data-pos="6,13.7,4" data-view="out:30,26,30:4,12,0">
+        <button type="button" class="cs-poi-go">Split shakes</button>
+        <div class="cs-poi-text"><p>The first roof was split shakes. Around 1900 it was replaced with tin, which was sagging by the 1970s;
+        the restoration put on a new split-shake roof. Switch between them under Roof.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="shutters" data-pos="13.2,5,0" data-view="out:38,6,6:12,5,0">
+        <button type="button" class="cs-poi-go">Shutters and sash</button>
+        <div class="cs-poi-text"><p>Each side has three windows covered by vertical board shutters. Behind them, six-over-six sash still hold
+        some of their first panes of glass.</p><p class="cs-src">National Register nomination (1988) and its photographs.</p></div></li>
+      <li data-id="north" data-pos="0,6,-20.2" data-view="out:-14,8,-46:0,6,-18">
+        <button type="button" class="cs-poi-go">The blank north end</button>
+        <div class="cs-poi-text"><p>The north end has no openings at all. The pulpit stands against it inside.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="piers" data-pos="6.98,-1.5,21.25" data-view="out:16,0,34:6,-1,18">
+        <button type="button" class="cs-poi-go">Rocks and stumps</button>
+        <div class="cs-poi-text"><p>The building stands on large limestone rocks hauled from three or four miles away. The ground was woods,
+        and the stumps of the trees cleared for it can still be seen under the floor.</p>
+        <p class="cs-src">National Register nomination (1988). The number and places of the piers and stumps are a guess.</p></div></li>
+      <li data-id="frame" data-pos="13.2,4,-19.6" data-view="out:34,10,-38:10,4,-16">
+        <button type="button" class="cs-poi-go">The pegged frame</button>
+        <div class="cs-poi-text"><p>Hand-hewn white oak sills eight inches square and forty feet long, red oak posts and plates eight
+        inches square, joined with mortises, tenons and wooden pegs; oak puncheons carry the floor. Only two sills had to be
+        replaced. Choose “The frame only” under Walls to see it; the studs and braces between the posts are a guess.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="posts" data-pos="3.95,4.03,-0.38" data-view="in:-9,-14,-137,4">
+        <button type="button" class="cs-poi-go">Two rows of posts</button>
+        <div class="cs-poi-text"><p>Two rows of square wooden posts hold up the roof and divide the pews into three rows.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="pews" data-pos="1.1,3,6.75" data-view="in:9,12,56,-10">
+        <button type="button" class="cs-poi-go">The pews</button>
+        <div class="cs-poi-text"><p>The plain pews, with their scrolled ends, are believed to be the originals. How many rows there were is
+        a guess.</p><p class="cs-src">National Register nomination (1988) and its photographs.</p></div></li>
+      <li data-id="pulpit" data-pos="0,4.3,-16.2" data-view="in:0,10,0,0">
+        <button type="button" class="cs-poi-go">The pulpit</button>
+        <div class="cs-poi-text"><p>The simple wooden pulpit is believed to be original. Among those who preached here were Calvin Curlee,
+        Joseph Ramsey, Tolbert Fanning and Jesse L. Sewell, who served the church for many years and is buried in
+        the cemetery behind it; in the early twentieth century Marshall Keeble preached here.</p>
+        <p class="cs-src">National Register nomination (1988); the site’s Old Philadelphia pages.</p></div></li>
+      <li data-id="ceiling" data-part="ceiling" data-pos="-3,8.35,2" data-view="in:-2,4,30,55">
+        <button type="button" class="cs-poi-go">Poplar ceiling</button>
+        <div class="cs-poi-text"><p>Floor and ceiling are yellow poplar boards, tongued and grooved; the ceiling is laid in a board and
+        batten pattern. Much of the ceiling had to be rebuilt; little of the floor did.</p>
+        <p class="cs-src">National Register nomination (1988).</p></div></li>
+      <li data-id="congregation" data-pos="0,15,20.3" data-view="out:8,10,52:0,8,18">
+        <button type="button" class="cs-poi-go">The congregation</button>
+        <div class="cs-poi-text"><p>Settlers from North Carolina came to the Hickory Creek country from about 1805. The county historian
+        found Philadelphia to be the only congregation in the area known to have grown out of the James O’Kelly movement, and
+        black members had a prominent part in it from the slave Moses in 1811 onward. The Tennessee Missionary Society began
+        here. The nomination dates the building about 1830; an 1893 Gospel Advocate account says the church began to build in
+        1835.</p><p class="cs-src">The site’s Old Philadelphia pages (James A. Dillon, Jr., 1986; Gospel Advocate, 1893); National Register nomination (1988).</p></div></li>
+      <li data-id="tablet" data-part="modern" data-pos="-10.5,0.3,24.3" data-view="out:-16,3,36:-10,-1,24">
+        <button type="button" class="cs-poi-go">The ministers’ tablet</button>
+        <div class="cs-poi-text"><p>A tablet in a brick frame lists the “Ministers known to have served Old Philadelphia, 1805–1940.”
+        Its place here is approximate.</p><p class="cs-src">The site’s photograph.</p></div></li>
+    </ol>
+      </div>
+    </section>
+
+    <section class="cs-pane" id="cs-pane-more" aria-labelledby="cs-h-more"><h2 class="cs-pane-head" id="cs-h-more">More</h2>
+      <div class="cs-pane-body">
+      <div class="cs-group"><h3>Screen</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-full" aria-pressed="false">Full screen</button>
+          <button type="button" id="cs-link">Copy link to this view</button>
+        </div></div>
+      <div class="cs-group"><h3>Download</h3>
+        <div class="cs-btns">
+          <button type="button" id="cs-stl">3D Printing (.stl)</button>
+          <button type="button" id="cs-download">3D Modeling (.glb)</button>
+          <a class="cs-btn-link" id="cs-offline" href="/assets/models/old-philadelphia/old-philadelphia-meetinghouse.html" download="old-philadelphia-meetinghouse.html">Standalone HTML (.html)</a>
+        </div>
+        <p class="cs-note"><strong>3D printing:</strong> the .stl file opens in any slicer (Cura, PrusaSlicer, Bambu Studio and the
+        like) at 1:75 scale, about 7 by 4½ inches, and 3¼ inches high. Press Roof off first to print it open, or choose “The frame
+        only” to print the frame. The
+      handrails, lamps and tablets of the 1980s are left out. Turn supports on in the slicer, and if it offers to
+      repair the model, say yes.</p>
+        <p class="cs-note"><strong>3D modeling:</strong> the .glb file, in metres, is the model as now shown, for 3D viewers.
+        <strong>Standalone HTML:</strong> the .html file is this whole page in one file; open it in a browser, no internet needed.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="cs-about">
+  <h2>Historical Significance</h2>
+  <p>Old Philadelphia shows that the plea to be Christians only grew up in more than one place. Settlers from North
+  Carolina, the Price family among them, came here as early as 1805 and joined their neighbours “on the basis of taking
+  the Bible as their only guide.” The Warren County historian James A. Dillon, Jr., calls it “the only congregation in
+  our area of Tennessee known to have evolved out of the James O’Kelly movement,” and Scott Harp writes that New
+  Testament Christianity was established here “separate from the influence of the Campbells and Stones.” It took in
+  Stone’s teaching in the 1820s and Campbell’s later.</p>
+  <p>“By 1840, Philadelphia was the center of evangelistic efforts by the restoration movement in Eastern Middle
+  Tennessee”: Tolbert Fanning, J. J. Trott and J. D. Eichbaum preached here, and Jesse L. Sewell from 1858. The church
+  missed only two Lord’s days through the Civil War, when Federal soldiers camped in the house and grounds, and by 1893
+  it had sent out seven preachers. Black members have been part of it throughout; in the early twentieth century the
+  house was used mainly by African-American brethren, and Marshall Keeble preached here.</p>
+
+  <h2>Reference Content</h2>
+  <p>No measured drawings of the meetinghouse were found. The National Register nomination of 1988 describes it, inside and
+  out, and gives the forty-foot sills. Its seven photographs, taken after the restoration, give the rest: with the forty-foot
+  side as the ruler, the building is about 26 feet wide, the walls about 8½ feet from floor to plate, and the ridge about 17
+  feet up.</p>
+  <ul>
+    <li><strong>From the nomination:</strong> the length; the frame of oak sills, posts and plates; the stone foundation; the
+    two doors and stone steps; the three shuttered windows on each side and none at the north end; the two rows of posts
+    and three rows of pews; the poplar floor and ceiling; the plaster; the shake roof, the tin roof and the new shakes; the
+    electric lights.</li>
+    <li><strong>Measured on photographs:</strong> the width, wall height and roof pitch; the places and sizes of the doors and
+    windows; the steps.</li>
+    <li><strong>Guessed:</strong> the studs and braces; the spacing of the inside posts; the number of pews; the piers and
+    stumps; the places of the lamps and tablets; the trees. The cemetery behind the church, the picnic shelter and the
+    privies are not shown.</li>
+  </ul>
+  <p>For more, see <a href="/_states/tennessee/oldphiladelphia.htm">the Old Philadelphia Meetinghouse</a> and
+  <a href="/_states/tennessee/oldphilhist.htm">its history</a>, <a href="/_states/tennessee/curlee.htm">Calvin Curlee</a>,
+  <a href="/_states/tennessee/sewell,jl.htm">Jesse L. Sewell</a>, <a href="/_states/tennessee/fanning,tolbert.htm">Tolbert
+  Fanning</a> and <a href="/_states/tennessee/keeble.htm">Marshall Keeble</a>.</p>
+
+  <h2>Photographs</h2>
+  <p>From the site’s <a href="/_states/tennessee/oldphiladelphia.htm">Old Philadelphia</a> page, and one from Wikimedia Commons, credited under it. Select a photograph to see it larger.</p>
+  <ul class="cs-sheets">
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil02.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil02.jpg" width="1000" height="750" loading="lazy" alt="The meetinghouse from the south-west: the doors and steps in the south end, and the west side."><span>From the south-west</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil07.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil07.jpg" width="1000" height="750" loading="lazy" alt="Inside, looking south toward the doors, with the two rows of posts."><span>Inside, looking toward the doors</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil10.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil10.jpg" width="1000" height="750" loading="lazy" alt="The tablet of ministers known to have served Old Philadelphia, 1805 to 1940."><span>The ministers’ tablet</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil01.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil01.jpg" width="1000" height="750" loading="lazy" alt="The roofed sign by the road, the meetinghouse behind it."><span>The sign and the meetinghouse</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil04.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil04.jpg" width="1000" height="750" loading="lazy" alt="The weatherboarded meetinghouse with steps up to its doors."><span>From the south-east</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil05.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil05.jpg" width="1000" height="750" loading="lazy" alt="The meetinghouse from across the gravel and grass."><span>From the road</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil03.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil03.jpg" width="1000" height="750" loading="lazy" alt="The meetinghouse at the far side of a grassy field among trees."><span>In its field</span></a></li>
+    <li><a href="https://www.therestorationmovement.com/images6/oldphil09.jpg"><img src="https://www.therestorationmovement.com/images6/oldphil09.jpg" width="1000" height="750" loading="lazy" alt="A painting of the meetinghouse in a rough wooden frame."><span>A painting of the meetinghouse</span></a></li>
+    <li><a href="/assets/models/old-philadelphia/photos/commons-2014.jpg"><img src="/assets/models/old-philadelphia/photos/commons-2014-thumb.jpg" width="720" height="474" loading="lazy" alt="The south end and east side of the meetinghouse in March 2014: two board doors with stone steps, shuttered windows."><span>2014<br><small>Photo: Brian Stansberry, CC BY 3.0, via Wikimedia Commons</small></span></a></li>
+  </ul>
+
+  <h2>Sources</h2>
+  <ul class="cs-sources">
+    <li>National Register of Historic Places registration form, <cite>Philadelphia Church of Christ</cite> (Philadelphia
+    Christian Church; Old Philadelphia), Vervilla Road, Warren County, Tennessee, 1988 (reference 88002537), with seven
+    photographs.</li>
+    <li>The site’s <a href="/_states/tennessee/oldphiladelphia.htm">Old Philadelphia Meetinghouse</a> page, with an 1893 Gospel
+    Advocate account, and <a href="/_states/tennessee/oldphilhist.htm">James A. Dillon, Jr.’s history</a> (1986).</li>
+  </ul>
+</section>
+
+<script type="module" src="/assets/models/viewer.js"></script>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 1964 · December 16, 2026 · 15d975d9" aria-label="Build 1964 · December 16, 2026 · 15d975d9" tabindex="0">&#x1F56E;&#xFE0E;</span></p></div>
+</footer>
+</body>
+</html>
