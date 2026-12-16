@@ -32,10 +32,10 @@ Edited by Scott Harp. Biographies of preachers and church leaders (most with pho
 
 ## Extras
 
-- [The Era of Christian Reform (1878)](https://www.therestorationmovement.com/era-of-christian-reform.html): Interactive 1878 lithograph of the leaders of the Restoration Movement: point to a face to see who it is.
 - [Journeys](https://www.therestorationmovement.com/journeys/index.html): Interactive maps that follow the journeys of the Restoration Movement, stop by stop.
-- [The Story Behind Our Themes](https://www.therestorationmovement.com/themes.html): An exhibit of the books, journal and church ledger behind the site’s themes: an 1871 Living Oracles, the 1872 Creath memoir, an 1849 Millennial Harbinger and a 1930s account book.
-- [Architecture in 3D](https://www.therestorationmovement.com/locations-events.html?set=model)
+- [3D Models](https://www.therestorationmovement.com/locations-events.html?set=model)
+- [Website Themes](https://www.therestorationmovement.com/themes.html): An exhibit of the books, journal and church ledger behind the site’s themes: an 1871 Living Oracles, the 1872 Creath memoir, an 1849 Millennial Harbinger and a 1930s account book.
+- [The Era of Christian Reform (1878)](https://www.therestorationmovement.com/era-of-christian-reform.html): Interactive 1878 lithograph of the leaders of the Restoration Movement: point to a face to see who it is.
 
 ## Articles
 
@@ -53,6 +53,7 @@ Edited by Scott Harp. Biographies of preachers and church leaders (most with pho
 - [The Persecution Of Baptists In Early America: From The Whipping Post To Religious Freedom, Kentucky And The Restoration Movement](https://www.therestorationmovement.com/_articles/baptist-persecution.htm)
 - [Thomas Campbell: Fighting For Unity: The Divided Presbyterians He Was Born Among, And His Plea For One Church](https://www.therestorationmovement.com/_articles/thomas-campbell-unity.htm)
 - [The Hard Winter Of 1855-56: The Christians On Stranger Creek, Kansas Territory](https://www.therestorationmovement.com/_articles/kansas-winter-1855.htm)
+- [The First Meetings Of The Church In St. Louis: Robert B. Fife And The Disciples, 1837 To 1845](https://www.therestorationmovement.com/_articles/st-louis-first-meetings.htm)
 - [H.T. Anderson's Translation Of The Bible](https://www.therestorationmovement.com/_states/dc/andersontrans.htm)
 - [John Augustus Williams](https://www.therestorationmovement.com/_states/kentucky/williams,ja.htm)
 - [Hymnals In The Restoration Movement, A Study Of](https://www.therestorationmovement.com/books/wolfgang.pdf)
