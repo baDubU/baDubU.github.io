@@ -2,13 +2,13 @@
  "files_read": 1658,
  "biographies": 1485,
  "with_section": 1101,
- "entries": 22365,
+ "entries": 22377,
  "shared_names": {
-  "chas burns": [
+  "charles burns": [
    "/_states/alabama/burns.htm",
    "/_states/tennessee/burns,ce.html"
   ],
-  "charles burns": [
+  "chas burns": [
    "/_states/alabama/burns.htm",
    "/_states/tennessee/burns,ce.html"
   ],
@@ -16,19 +16,23 @@
    "/_states/alabama/cates.html",
    "/_states/alabama/cates02.html"
   ],
+  "wm davis": [
+   "/_states/alabama/davis,wm.htm",
+   "/_states/texas/davis.htm"
+  ],
   "william davis": [
    "/_states/alabama/davis,wm.htm",
    "/_states/texas/davis.htm"
   ],
-  "wm davis": [
-   "/_states/alabama/davis,wm.htm",
-   "/_states/texas/davis.htm"
+  "albert r hill": [
+   "/_states/alabama/hill,albert,jr.htm",
+   "/_states/alabama/hill,albert.htm"
   ],
   "a r hill": [
    "/_states/alabama/hill,albert,jr.htm",
    "/_states/alabama/hill,albert.htm"
   ],
-  "albert r hill": [
+  "a ross hill": [
    "/_states/alabama/hill,albert,jr.htm",
    "/_states/alabama/hill,albert.htm"
   ],
@@ -40,21 +44,17 @@
    "/_states/alabama/hill,albert,jr.htm",
    "/_states/alabama/hill,albert.htm"
   ],
-  "a ross hill": [
-   "/_states/alabama/hill,albert,jr.htm",
-   "/_states/alabama/hill,albert.htm"
-  ],
   "j a jenkins": [
    "/_states/alabama/jenkins,ja.htm",
    "/_states/alabama/jenkins.htm"
   ],
-  "jno jones": [
+  "john jones": [
    "/_states/alabama/jones,jo.htm",
    "/_states/illinois/jones,jt.htm",
    "/_states/kentucky/jones,john.html",
    "/_states/tennessee/jones,ja.htm"
   ],
-  "john jones": [
+  "jno jones": [
    "/_states/alabama/jones,jo.htm",
    "/_states/illinois/jones,jt.htm",
    "/_states/kentucky/jones,john.html",
@@ -73,10 +73,6 @@
    "/_states/indiana/thompson,jp.htm",
    "/_states/ohio/thompson,john.htm"
   ],
-  "r a turner": [
-   "/_states/alabama/turner,rex.htm",
-   "/_states/alabama/turner,rexjr.htm"
-  ],
   "rex a turner": [
    "/_states/alabama/turner,rex.htm",
    "/_states/alabama/turner,rexjr.htm"
@@ -85,15 +81,23 @@
    "/_states/alabama/turner,rex.htm",
    "/_states/alabama/turner,rexjr.htm"
   ],
-  "r david underwood": [
-   "/_states/alabama/underwood,rd.htm",
-   "/_states/alabama/underwood.htm"
+  "r a turner": [
+   "/_states/alabama/turner,rex.htm",
+   "/_states/alabama/turner,rexjr.htm"
   ],
   "r d underwood": [
    "/_states/alabama/underwood,rd.htm",
    "/_states/alabama/underwood.htm"
   ],
+  "r david underwood": [
+   "/_states/alabama/underwood,rd.htm",
+   "/_states/alabama/underwood.htm"
+  ],
   "william williams": [
+   "/_states/alabama/williams.htm",
+   "/_states/kentucky/williams,wm.html"
+  ],
+  "w l williams": [
    "/_states/alabama/williams.htm",
    "/_states/kentucky/williams,wm.html"
   ],
@@ -102,10 +106,6 @@
    "/_states/kentucky/williams,wm.html"
   ],
   "william l williams": [
-   "/_states/alabama/williams.htm",
-   "/_states/kentucky/williams,wm.html"
-  ],
-  "w l williams": [
    "/_states/alabama/williams.htm",
    "/_states/kentucky/williams,wm.html"
   ],
@@ -129,11 +129,11 @@
    "/_states/georgia/copeland,jv.htm",
    "/_states/texas/copeland,john.htm"
   ],
-  "william fears": [
+  "wm fears": [
    "/_states/georgia/fears,wj.htm",
    "/_states/georgia/fears,ws.htm"
   ],
-  "wm fears": [
+  "william fears": [
    "/_states/georgia/fears,wj.htm",
    "/_states/georgia/fears,ws.htm"
   ],
@@ -141,11 +141,11 @@
    "/_states/illinois/davenport.htm",
    "/_states/illinois/davenport.htm#:~:text=William%20Davenport%20%281797-1869%29"
   ],
-  "jas holloway": [
+  "james holloway": [
    "/_states/indiana/holloway.html",
    "/_states/tennessee/holloway.html"
   ],
-  "james holloway": [
+  "jas holloway": [
    "/_states/indiana/holloway.html",
    "/_states/tennessee/holloway.html"
   ],
@@ -189,11 +189,11 @@
    "/_states/kentucky/mcgarvey,jw.htm",
    "/_states/kentucky/mcgarveyjr.html"
   ],
-  "jno mcgarvey": [
+  "jno william mcgarvey": [
    "/_states/kentucky/mcgarvey,jw.htm",
    "/_states/kentucky/mcgarveyjr.html"
   ],
-  "jno william mcgarvey": [
+  "jno mcgarvey": [
    "/_states/kentucky/mcgarvey,jw.htm",
    "/_states/kentucky/mcgarveyjr.html"
   ],
@@ -225,21 +225,21 @@
    "/_states/kentucky/stone.htm",
    "/_states/texas/stone,bwjr.htm"
   ],
-  "john williams": [
-   "/_states/kentucky/williams,ja.htm",
-   "/_states/tennessee/williams,jr.htm",
-   "/books/tuggle,ministers.htm#john-oscar-williams"
-  ],
   "jno williams": [
    "/_states/kentucky/williams,ja.htm",
    "/_states/tennessee/williams,jr.htm",
    "/books/tuggle,ministers.htm#john-oscar-williams"
   ],
-  "jas powell": [
+  "john williams": [
+   "/_states/kentucky/williams,ja.htm",
+   "/_states/tennessee/williams,jr.htm",
+   "/books/tuggle,ministers.htm#john-oscar-williams"
+  ],
+  "james powell": [
    "/_states/mississippi/powell,j.htm",
    "/_states/tennessee/powell.htm"
   ],
-  "james powell": [
+  "jas powell": [
    "/_states/mississippi/powell,j.htm",
    "/_states/tennessee/powell.htm"
   ],
@@ -255,11 +255,11 @@
    "/_states/missouri/campbell,ac.htm",
    "/_states/wv/acampbell.htm"
   ],
-  "john harris": [
+  "jno harris": [
    "/_states/missouri/harris.html",
    "/_states/oregon/harris,jm.htm"
   ],
-  "jno harris": [
+  "john harris": [
    "/_states/missouri/harris.html",
    "/_states/oregon/harris,jm.htm"
   ],
@@ -275,11 +275,11 @@
    "/_states/oklahoma/bryant.htm",
    "/_states/tennessee/bryant,jl.htm"
   ],
-  "ira y rice": [
+  "i young rice": [
    "/_states/oklahoma/rice.htm",
    "/_states/tennessee/rice,_iyjr.htm"
   ],
-  "i young rice": [
+  "ira y rice": [
    "/_states/oklahoma/rice.htm",
    "/_states/tennessee/rice,_iyjr.htm"
   ],
@@ -287,11 +287,11 @@
    "/_states/oklahoma/rice.htm",
    "/_states/tennessee/rice,_iyjr.htm"
   ],
-  "i y rice": [
+  "ira rice": [
    "/_states/oklahoma/rice.htm",
    "/_states/tennessee/rice,_iyjr.htm"
   ],
-  "ira rice": [
+  "i y rice": [
    "/_states/oklahoma/rice.htm",
    "/_states/tennessee/rice,_iyjr.htm"
   ],
@@ -307,19 +307,19 @@
    "/_states/oregon/shaw,tc.htm",
    "/_states/tennessee/shaw,tj.htm"
   ],
-  "geo woods": [
-   "/_states/oregon/woods,gl.htm",
-   "/_states/tennessee/woods,ge.htm"
-  ],
   "george woods": [
    "/_states/oregon/woods,gl.htm",
    "/_states/tennessee/woods,ge.htm"
   ],
-  "jas allen": [
+  "geo woods": [
+   "/_states/oregon/woods,gl.htm",
+   "/_states/tennessee/woods,ge.htm"
+  ],
+  "james allen": [
    "/_states/tennessee/allen,ja.htm",
    "/_states/tennessee/allen,jm.htm"
   ],
-  "james allen": [
+  "jas allen": [
    "/_states/tennessee/allen,ja.htm",
    "/_states/tennessee/allen,jm.htm"
   ],
@@ -331,11 +331,11 @@
    "/_states/tennessee/boles,_hj.htm",
    "/_states/tennessee/boles,_hl.htm"
   ],
-  "ernest clevenger": [
+  "e a clevenger": [
    "/_states/tennessee/clevenger.html",
    "/_states/tennessee/clevengerjr.html"
   ],
-  "e a clevenger": [
+  "ernest allen clevenger": [
    "/_states/tennessee/clevenger.html",
    "/_states/tennessee/clevengerjr.html"
   ],
@@ -343,7 +343,7 @@
    "/_states/tennessee/clevenger.html",
    "/_states/tennessee/clevengerjr.html"
   ],
-  "ernest allen clevenger": [
+  "ernest clevenger": [
    "/_states/tennessee/clevenger.html",
    "/_states/tennessee/clevengerjr.html"
   ],
@@ -363,7 +363,7 @@
    "/_states/tennessee/long.htm",
    "/_states/tennessee/long2.htm"
   ],
-  "william slaughter long": [
+  "wm slaughter long": [
    "/_states/tennessee/long.htm",
    "/_states/tennessee/long2.htm"
   ],
@@ -371,11 +371,7 @@
    "/_states/tennessee/long.htm",
    "/_states/tennessee/long2.htm"
   ],
-  "wm slaughter long": [
-   "/_states/tennessee/long.htm",
-   "/_states/tennessee/long2.htm"
-  ],
-  "w slaughter long": [
+  "william slaughter long": [
    "/_states/tennessee/long.htm",
    "/_states/tennessee/long2.htm"
   ],
@@ -387,15 +383,11 @@
    "/_states/tennessee/long.htm",
    "/_states/tennessee/long2.htm"
   ],
-  "w e morgan": [
-   "/_states/tennessee/morgan.html",
-   "/_states/tennessee/morgan2.html"
+  "w slaughter long": [
+   "/_states/tennessee/long.htm",
+   "/_states/tennessee/long2.htm"
   ],
   "wm morgan": [
-   "/_states/tennessee/morgan.html",
-   "/_states/tennessee/morgan2.html"
-  ],
-  "william morgan": [
    "/_states/tennessee/morgan.html",
    "/_states/tennessee/morgan2.html"
   ],
@@ -403,19 +395,15 @@
    "/_states/tennessee/morgan.html",
    "/_states/tennessee/morgan2.html"
   ],
-  "andy t ritchie": [
-   "/_states/tennessee/ritchie.htm",
-   "/_states/tennessee/ritchie.html"
+  "william morgan": [
+   "/_states/tennessee/morgan.html",
+   "/_states/tennessee/morgan2.html"
   ],
-  "andy thomas ritchie": [
-   "/_states/tennessee/ritchie.htm",
-   "/_states/tennessee/ritchie.html"
+  "w e morgan": [
+   "/_states/tennessee/morgan.html",
+   "/_states/tennessee/morgan2.html"
   ],
   "a t ritchie": [
-   "/_states/tennessee/ritchie.htm",
-   "/_states/tennessee/ritchie.html"
-  ],
-  "andy ritchie": [
    "/_states/tennessee/ritchie.htm",
    "/_states/tennessee/ritchie.html"
   ],
@@ -423,11 +411,23 @@
    "/_states/tennessee/ritchie.htm",
    "/_states/tennessee/ritchie.html"
   ],
-  "a t seitz": [
+  "andy thomas ritchie": [
+   "/_states/tennessee/ritchie.htm",
+   "/_states/tennessee/ritchie.html"
+  ],
+  "andy ritchie": [
+   "/_states/tennessee/ritchie.htm",
+   "/_states/tennessee/ritchie.html"
+  ],
+  "andy t ritchie": [
+   "/_states/tennessee/ritchie.htm",
+   "/_states/tennessee/ritchie.html"
+  ],
+  "a tillman seitz": [
    "/_states/tennessee/seitz,aaron.htm",
    "/_states/texas/seitz.htm"
   ],
-  "a tillman seitz": [
+  "a t seitz": [
    "/_states/tennessee/seitz,aaron.htm",
    "/_states/texas/seitz.htm"
   ],
@@ -435,7 +435,7 @@
    "/_states/tennessee/sewell,jl.htm",
    "/_states/texas/sewell,jp.htm"
   ],
-  "emory lon whitaker": [
+  "e lon whitaker": [
    "/_states/tennessee/whitaker,jr.htm",
    "/_states/tennessee/whitaker,sr.htm"
   ],
@@ -447,11 +447,11 @@
    "/_states/tennessee/whitaker,jr.htm",
    "/_states/tennessee/whitaker,sr.htm"
   ],
-  "e lon whitaker": [
+  "emory whitaker": [
    "/_states/tennessee/whitaker,jr.htm",
    "/_states/tennessee/whitaker,sr.htm"
   ],
-  "emory whitaker": [
+  "emory lon whitaker": [
    "/_states/tennessee/whitaker,jr.htm",
    "/_states/tennessee/whitaker,sr.htm"
   ],
@@ -459,11 +459,11 @@
    "/_states/texas/wallace,fe,jr.htm",
    "/_states/texas/wallace,fe,sr.htm"
   ],
-  "f e wallace": [
+  "foy e wallace": [
    "/_states/texas/wallace,fe,jr.htm",
    "/_states/texas/wallace,fe,sr.htm"
   ],
-  "foy e wallace": [
+  "f e wallace": [
    "/_states/texas/wallace,fe,jr.htm",
    "/_states/texas/wallace,fe,sr.htm"
   ]
@@ -6346,7 +6346,7 @@
   "his wife": 345,
   "longer name": 652,
   "named after": 520,
-  "sir": 65,
+  "sir": 66,
   "not capitalized": 272,
   "namesake": 81
  },
@@ -6360,9 +6360,9 @@
    "[o a burgess] leaders | whose presence we feel | Mrs O A Burgess and Mrs Helen E Moses | No",
    "[j a gano] J A Gano | Ammerman | | Mrs J A Gano | Ammerman | Mrs INIartha E Ammerman",
    "[j p thompson] H Tebbs | J P Tebbs | Mrs J P Thompson | Mrs Anna R Turner | Miss",
-   "[a m atkinson] etor | A l L Atkinson | Mrs A M Atkinson | Russell Errett | J H Fillmore",
-   "[w s dickinson] A Hinsdale | W K Pendleton | Mrs W S Dickinson | Lathrop Cooley | Joseph Smith |",
    "[isaac errett] F Smith | J Z Tyler | Mrs Isaac Errett | Dr E Williams | L Harvuot",
+   "[w s dickinson] A Hinsdale | W K Pendleton | Mrs W S Dickinson | Lathrop Cooley | Joseph Smith |",
+   "[a m atkinson] etor | A l L Atkinson | Mrs A M Atkinson | Russell Errett | J H Fillmore",
    "[r t brown] l Irs | Naomi Tomlinson | | Mrs R T Brown | I Cincinnati | Ohio | Bloomington",
    "[o a burgess] Mrs J K Rogers of Missouri | Mrs O A Burgess of Indiana | Mrs Joseph King of",
    "[o a burgess] Mrs C N Pearre | treasurer | Mrs O A Burgess | all of Indianapolis | Mrs Pearre",
@@ -6377,8 +6377,8 @@
    "[o a burgess] 10 | 000 was the gift of Mrs O A Burgess | The building was named by the",
    "[o a burgess] the Illinois C W B M | Mrs O A Burgess | the president of the national society",
    "[o a burgess] Kirk | Mrs Emma Campbell Ewing | Mrs O A Burgess | Mrs Persis L Christian | Miss",
-   "[john darst] treasurers in their order of service were Mrs John Darst | Mrs H W Everest | Mrs",
    "[j g waggoner] Happy | Mrs M M Lindsay | Mrs J G Waggoner | Miss Lura V Thompson | two",
+   "[john darst] treasurers in their order of service were Mrs John Darst | Mrs H W Everest | Mrs",
    "[john franklin] charter members | among them Mr and Mrs John Franklin | Sr | John Franklin | Jr",
    "[john franklin] Mrs C N Long | Mr and Mrs John Franklin | and Mr and Mrs G T",
    "[j w tyler] Christian life in the log church were Mrs J W Tyler | John and Elizabeth Rucker | and",
@@ -6402,8 +6402,8 @@
    "[o a carr] religious education of the Young | by Mrs O A Carr | 144 pages | price 50",
    "[o a burgess] N Pearre | Corresponding Secretary | and Mrs O A Burgess | Treasurer | with headquarters at Indianapolis",
    "[t b larimore] ILLUSTRATIONS | Mrs T B Larimore | | 39 | The Ten acre",
-   "[t b larimore] | | | | | | 134 Mrs T B Larimore | | | | | | |",
    "[r p meeks] | | | | 164 Mr and Mrs R P Meeks and Sons | | | | |",
+   "[t b larimore] | | | | | | 134 Mrs T B Larimore | | | | | | |",
    "[emily tubman] | was chosen to succeed him | Mrs Emily Tubman | of Georgia | subscribed 16 |",
    "[d s burnet] distinction | I mention especially Mr and Mrs D S Burnet | Gen and Mrs Garfield | Dr",
    "[b w johnson] to acknowledge the helpful service rendered by Mrs B W Johnson and Mrs O A Burgess | each",
@@ -6446,11 +6446,11 @@
    "[john henry] to send more laborers into the harvest | John Henry Clark | was born in Loudon County",
    "[thornton johnson] than pillars of stone or brass | Thomas Thornton Johnson | was a descendant of the |",
    "[william harrison] and love of all who know him | William Harrison Williams | | editor and proprietor of",
-   "[robert marshall] | Kentucky | September 10 | 1803 | Robert Marshall John Dunlavy R McNemar Barton W Stone",
    "[john dunlavy] | September 10 | 1803 | Robert Marshall John Dunlavy R McNemar Barton W Stone John Thompson",
+   "[robert marshall] | Kentucky | September 10 | 1803 | Robert Marshall John Dunlavy R McNemar Barton W Stone",
    "[barton w stone] 1803 | Robert Marshall John Dunlavy R McNemar Barton W Stone John Thompson The startled Synod chose a",
-   "[robert marshall] united to you in heart and affection | Robert Marshall John Dunlavy I Richard McNemar Barton W",
    "[john dunlavy] you in heart and affection | Robert Marshall John Dunlavy I Richard McNemar Barton W Stone John",
+   "[robert marshall] united to you in heart and affection | Robert Marshall John Dunlavy I Richard McNemar Barton W",
    "[barton w stone] | Robert Marshall John Dunlavy I Richard McNemar Barton W Stone John Thompson | Before the above letter",
    "[william hamilton] 219 Apology for Calvinism | An | by William Hamilton Bishop | 76 Apology for Renouncing the",
    "[john henry] and winter of 1839 | In connection with John Henry Brown | afterwards Major Brown | he",
@@ -6473,8 +6473,8 @@
    "[a d fillmore] A HISTORY OF THE A D Fillmore John Boggs T D Garvin MINISTEES or",
    "[jessie brown] music books for church and Bible schools | Jessie Brown Pounds is the author of a long",
    "[henry russell pritchard] DISCIPLES OF CHRIST IN OHIO Raccoon John Smith Henry Russell Pritchard G W Elley PIONEEKS IN SOUTHKEN OHIO",
-   "[john smith] DISCIPLES OF CHRIST IN OHIO Raccoon John Smith Henry Russell Pritchard G W Elley PIONEEKS",
    "[raccoon john smith] DISCIPLES OF CHRIST IN OHIO Raccoon John Smith Henry Russell Pritchard G W Elley PIONEEKS",
+   "[john smith] DISCIPLES OF CHRIST IN OHIO Raccoon John Smith Henry Russell Pritchard G W Elley PIONEEKS",
    "[w s dickinson] A HISTORY OF THE Ira D Washburn W S Dickinson John Shackleford CINCINNATI PIONEERS | PROMINENT IN",
    "[p h welshimer] Lima W F Rothenburger 1914 | Bowling Green P H Welshimer 1915 | Nelsonville W D Ward 1916",
    "[john mason] 1755 | They had but one child | John Mason Peck | who was born at South",
@@ -6490,16 +6490,16 @@
    "[john smith] Wesson Capt JoJm Dennitt Joseph Palmer Edmund Haywood John Smith Josepli Amory Henry Kendall John Tuipp NEW",
    "[william bates] Wealthy Cover Olney Mason Peleg Peckham Ethur Tourtellot William Bates John Eeesey Samuel Berry Samuel Silcly Philip",
    "[joseph martin] Masom Amasa Mason Wilham R Bcnso Reuben Bowen Joseph Martin John Haraden David Butler Oliver Sutton Col",
-   "[william jones] Seth Luther Newport Wanton SaUy Olney Martha Humphrey William Jones | zd Nathan Daggett Obadiah M Brown",
    "[william west] Amsburf Matilda Thuiber Nathaniel P Whiting BMijamin Burgess William West Anthony Cummings William Thurber William Holroyd J",
+   "[william jones] Seth Luther Newport Wanton SaUy Olney Martha Humphrey William Jones | zd Nathan Daggett Obadiah M Brown",
    "[nathan smith] Abel Bingham Ely Stone Stephen Baker Amos Smith Nathan Smith Joseph Jenks Uriah Palmer Northampton | Aaron",
    "[wm clark] EUioit H Hugins Hanover Co | Josiah Carter Wm Clark Anderson Grubbs Joha Simms Southampton Co |",
    "[james ward] | 9 James Rutland James House Thomas Sutton James Ward Daniel Smith Martin Co | Joseph Biggs",
    "[john adams] Searson Edgeftld District | Amos Duuose John Chiles John Adams Garrett Longmire Jacob Hibler Gabriel Williams Edmund",
-   "[john smith] Benson Spartanburgh District | George Brewton Shands Golightly John Smith Daniel Wilbanks William Underwood Benjamin Bearden Peier",
    "[james harden] Fennel | Jeremiah Rees Theophilus Hill James Willis James Harden William Right Robert Walton Henry Gibson John",
-   "[cyrus white] Slandefer Benj Whitefield | sen | James Henderson Cyrus White John Briggs Samuel Maddoc William Auglin Arrlngton",
+   "[john smith] Benson Spartanburgh District | George Brewton Shands Golightly John Smith Daniel Wilbanks William Underwood Benjamin Bearden Peier",
    "[john murphy] | Esq | John C Hall Hezekiah Davidson John Murphy John Baugh John B Lougan John Goodall",
+   "[cyrus white] Slandefer Benj Whitefield | sen | James Henderson Cyrus White John Briggs Samuel Maddoc William Auglin Arrlngton",
    "[wm morton] Ji est Tennessee | James Whitsett Richard Drury Wm Morton John Leakey David Clarke Daniel Elum Jeremiah",
    "[john thompson] David Rice William Mitchell John Spencef Thomas Mills John Thompson John Richardson John Jones Thomas Parker George",
    "[jessie brown] T W Phillips | B A Hinsdale | Jessie Brown Pounds | Conclusion pp | 293 354",
@@ -6548,8 +6548,8 @@
    "[mosheim] consult Doddridge paraphrase on the New Testament | Mosheim church history | and Dr Watts constitution",
    "[david caldwell] his religious views on others | While at David Caldwell Academy | where he originally planned to",
    "[j m pickens] state | Larimore also came to teach in J M Pickens school at Mountain Home | R B",
-   "[t b larimore] had acquired through hard work to enroll in T B Larimore school at Mars Hill | near Florence",
    "[david lipscomb] educated in the Nashville Bible School | now David Lipscomb College | He not only did good",
+   "[t b larimore] had acquired through hard work to enroll in T B Larimore school at Mars Hill | near Florence",
    "[benjamin franklin] Nothing else is known of this church | Benjamin Franklin Hall | who married Dorinda Chisholm |",
    "[benjamin franklin] Fanning Ephraim A Smith | But it was Benjamin Franklin Hall who first preached baptism for the",
    "[j m barnes] Highland Home | Alabama | not far from J M Barnes school | A note from Rosemary sister",
@@ -6621,6 +6621,7 @@
    "[walter scott] aforesaid topic | SIR WALTER SCOTT | Sir Walter Scott | the star that beamed with such",
    "[walter scott] P S It is related that while Sir Walter Scott was on his death bed he asked",
    "[william hamilton] | So is nearly all language | Sir William Hamilton showed that most of the apparently literal",
+   "[william hamilton] and creed mongers | and carried 1 Sir William Hamilton |",
    "[walter scott] him in these respects with Milton or Sir Walter Scott would positively be to offer insult to",
    "[john franklin] | Onsfin of the name Franklin | Sir John Franklin | Dr Benjamin Franklin | Ancestral lineage",
    "[john franklin] day | The reader will readily recall Sir John Franklin | who was lost in an effort",
@@ -6844,7 +6845,7 @@
      "Word and Work, December 1927",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1927/1927-12-WW.pdf",
-     "…All mail being sent to Lewis Oldham and family, E. L. Broaddus and family, George Benson and family, or Miss Ethel Mattley, should now be addressed to Hong Kong, [address omitted]. No mail should be sent to [address omitted] as formerly. [address…"
+     "…All mail being sent to Lewis Oldham and family, E. L. Broaddus and family, George Benson and family, or Miss Ethel Mattley, should now be addressed to Hong Kong, Box 433. No mail should be sent to Box 541 as formerly. Box 433 has now been allotted to…"
     ],
     [
      "Word and Work, March 1927",
@@ -9146,7 +9147,7 @@
      "Churches of Christ: A Historical, Biographical, and Pictorial History",
      2,
      "https://www.therestorationmovement.com/books/coc.pdf",
-     "…platforms and in lecture courses. His life has been a very busy and a very happy one. _________ DR. SUSIE C. RIJNHART. PROF. C. T. PAUL. Susie Carson Rijnhart is the daughter of the late J. S. Carson, M. A., a prominent Canadian educationalist.…"
+     "…His life has been a very busy and a very happy one. _________ DR. SUSIE C. RIJNHART. PROF. C. T. PAUL. Susie Carson Rijnhart is the daughter of the late J. S. Carson, M. A., a prominent Canadian educationalist. She was born in Western Ontario, in 1868…"
     ],
     [
      "Centennial Convention Report: One Hundredth Anniversary of the Disciples of Christ, Pittsburg, October 11-19, 1909",
@@ -9165,7 +9166,7 @@
     [
      "https://www.therestorationmovement.com/books/coc.pdf",
      2,
-     "susie c rijnhart"
+     "susie carson rijnhart"
     ],
     [
      "/books/centennial-convention-report-1909.pdf",
@@ -12012,13 +12013,13 @@
      "Words Of Truth, 1969",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%203%20-%201969.pdf",
-     "…was a fine little religious magazine being published in Birmingham, Alabama. “Editors and Publishers were A. E. Emmons Jr. [address omitted]” and “Emmerson J. Estes, [address omitted]” The Staff Writers were “David H. Bobo, Akron, Ohio; Jack Meyer…"
+     "…was a fine little religious magazine being published in Birmingham, Alabama. “Editors and Publishers were A. E. Emmons Jr. [address omitted]” and “Emmerson J. Estes, [address omitted]” The Staff Writers were “David H. Bobo, Akron, Ohio; Jack…"
     ],
     [
      "Words Of Truth, 1970",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%207%20-%201970.pdf",
-     "…some are already advocating the new morality, play boy concept. We need to convert the church. \"Why Worship\" ANTHONY E. EMMONS JR. Sometimes our critics can point out to us our failings and mistakes in a most graphic way. A n a tio n a lly s y n d ic a te d…"
+     "…some are already advocating the new morality, play boy concept. We need to convert the church. \"Why Worship\" ANTHONY E. EMMONS JR. Sometimes our critics can point out to us our failings and mistakes in a most graphic way. A n a tio n a lly s y n d ic a te…"
     ],
     [
      "Alabama Restoration Journal, No. 13",
@@ -12042,12 +12043,12 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%203%20-%201969.pdf",
      2,
-     "a e emmons jr"
+     "a e emmons"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%207%20-%201970.pdf",
      2,
-     "anthony e emmons jr"
+     "anthony e emmons"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal13.pdf",
@@ -13399,7 +13400,7 @@
      "A History of Shiloh Church of Christ, 1905-2008, Florence, Alabama, Church Directory, 1980",
      2,
      "https://www.therestorationmovement.com/books/shilohcc,FlorenceHist02.pdf",
-     "…Ladies Class . ............... , ...... 9:30 A.M. Bible Study . . .. . .................. 7:00 P.M. MINISTER JAMES ALDON HENDRIX Jo Holden Secretary S T A F F James A. Hendrix Don Curtis Education Director"
+     "…Bible Study . . .. . .................. 7:00 P.M. MINISTER JAMES ALDON HENDRIX Jo Holden Secretary S T A F F James A. Hendrix Don Curtis Education Director"
     ]
    ],
    "all": [
@@ -13411,7 +13412,7 @@
     [
      "https://www.therestorationmovement.com/books/shilohcc,FlorenceHist02.pdf",
      2,
-     "james aldon hendrix"
+     "james a hendrix"
     ]
    ]
   },
@@ -14367,7 +14368,7 @@
      "Word and Work, January 23 - #4 1912",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-04-WW.pdf",
-     "…There was a small Church of Christ at that time away out [address omitted] ministered to by J. M. Barnes, Samuel Jordan and others. (Watch it grow.) We attended services there Lord's day mornings. There were fourteen additions in our meetings, but…"
+     "…room. There was a small Church of Christ at that time away out 011 Herron St. ministered to by J. M. Barnes, Samuel Jordan and others. (Watch it grow.) We attended services there Lord's day mornings. There were fourteen additions in our meetings, but…"
     ],
     [
      "The Impact of Christian Education in Alabama",
@@ -16893,7 +16894,7 @@
      "Word and Work, September 10 - #37 1912",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-37-WW.pdf",
-     "…The local papers have spoken favorably of the meeting. We have mustered about 10 here who are members. Guy Renfro. —AT W ORK— My debate with Elder T. A. H. Leslie at Bradford, Tenn., which began on August the 19th came to a sudden end on the…"
+     "…Advertiser by one of the leading members of the Baptist church here. “For several days Samuel Jordan and G. I. Renfro, of Highland Home, have been conducting a series of protracted meetings in Evergreen. The interest in the work of these men has…"
     ],
     [
      "Word and Work, August 13 - #33 1912",
@@ -16924,7 +16925,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-37-WW.pdf",
      2,
-     "guy renfro"
+     "g i renfro"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-33-WW.pdf",
@@ -18088,7 +18089,7 @@
      "Words Of Truth, 2005",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2042%20-%202005.pdf",
-     "…to be heeded by all of us today: “The issue at stake is inspiration.” As he was on so many other matters, Rex Turner Sr. was right on target. His judgment stands the test of time, and must be considered by all of those who take seriously the claims…"
+     "…the inspiration of the Gospels. However, not everyone unquestioningly submitted to modem criticism. The late Rex A. Turner, Sr. taught a class at Southern Christian University entitled, “The Synoptic Gospels.” In my class notes, notice what he says…"
     ]
    ],
    "all": [
@@ -18115,12 +18116,12 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2042%20-%202005.pdf",
      2,
-     "rex turner sr"
+     "rex a turner sr"
     ],
     [
      "https://www.therestorationmovement.com/lessons/2023-RexATurner.docx",
      2,
-     "rex turner sr"
+     "rex a turner sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal21.pdf",
@@ -20058,7 +20059,7 @@
     [
      "https://www.therestorationmovement.com/_journals/arj/journal15.pdf",
      2,
-     "james bales"
+     "james d bales"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1936/1936-12-WW.pdf",
@@ -20171,7 +20172,7 @@
      "Word and Work, December 1927",
      3,
      "https://www.therestorationmovement.com/_journals/ww/1927/1927-12-WW.pdf",
-     "…Hong Kong: “Change of address: All mail being sent to Lewis Oldham and family, E. L. Broaddus and family, George Benson and family, or Miss Ethel Mattley, should now be addressed to Hong Kong, [address omitted]. No mail should be sent to [address…"
+     "…Hong Kong: “Change of address: All mail being sent to Lewis Oldham and family, E. L. Broaddus and family, George Benson and family, or Miss Ethel Mattley, should now be addressed to Hong Kong, Box 433. No mail should be sent to Box 541 as formerly.…"
     ],
     [
      "Word and Work, August 1927",
@@ -20183,7 +20184,7 @@
      "Word and Work, March 1927",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1927/1927-03-WW.pdf",
-     "…(Missionary of Church of Christ, Volunteer for China). Address him, [address omitted], Morrilton, Ark. George S. Benson. Each missionary in the world has 100,000 upon which to work, while at home there is a minister to every 700. There were no…"
+     "…(Missionary of Church of Christ, Volunteer for China). Address him, 804 N. Morrill St., Morrilton, Ark. George S. Benson. Each missionary in the world has 100,000 upon which to work, while at home there is a minister to every 700. There were no…"
     ],
     [
      "Word and Work, December 1928",
@@ -20933,7 +20934,7 @@
      "Word and Work, December 1922",
      1,
      "https://www.therestorationmovement.com/_journals/ww/1922/1922-12-WW.pdf",
-     "…Portland. From Morrilton, Ark.: “School is doing well. We have more than one hundred students now.” A. S. Croom."
+     "…St., Portland. From Morrilton, Ark.: “School is doing well. We have more than one hundred students now.” A. S. Croom."
     ]
    ],
    "all": [
@@ -22913,7 +22914,7 @@
      "Word and Work, April 16 - #16 1912",
      11,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-16-WW.pdf",
-     "…your offerings to Sister Ethel Finley, [address omitted], Atlanta, Ga. WHO CAN NEGLECT THE GREAT SALVATION? S. H. Hall. “Therefore we ought to give the more earnest heed to the things which we have heard, lest at any time we should let them slip.…"
+     "…send your offerings to Sister Ethel Finley, 102 Ashby St., Atlanta, Ga. WHO CAN NEGLECT THE GREAT SALVATION? S. H. Hall. “Therefore we ought to give the more earnest heed to the things which we have heard, lest at any time we should let them slip.…"
     ],
     [
      "Word and Work, May 21 - #21 1912",
@@ -23881,25 +23882,25 @@
      "Alabama Restoration Journal, No. 6",
      3,
      "https://www.therestorationmovement.com/_journals/arj/journal06.pdf",
-     "…Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone Echoes\", by Mrs R.P. Meeks (sister of…"
+     "…by F.D. Srygley; \"Letters and Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone…"
     ],
     [
      "Alabama Restoration Journal, No. 10",
      2,
      "https://www.therestorationmovement.com/_journals/arj/journal10.pdf",
-     "…Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone Echoes\", by Mrs R.P. Meeks (sister of…"
+     "…by F.D. Srygley; \"Letters and Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone…"
     ],
     [
      "Alabama Restoration Journal, No. 12",
      2,
      "https://www.therestorationmovement.com/_journals/arj/journal12.pdf",
-     "…Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone Echoes\", by Mrs R.P. Meeks (sister of…"
+     "…by F.D. Srygley; \"Letters and Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone…"
     ],
     [
      "Alabama Restoration Journal, No. 14",
      2,
      "https://www.therestorationmovement.com/_journals/arj/journal14.pdf",
-     "…Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone Echoes\", by Mrs. R.P. Meeks (sister of…"
+     "…by F.D. Srygley; \"Letters and Sermons\", Vol. 1, by F.D. Srygley; \"Letters and Sermons\", Vols. 2 & 3, by Emma Page; \"Our Corner Book\", by Emma Page Larimore; \"At The Feet Of Jesus\", by R.P. Meeks (brother-in-law of Larimore); \"Hearthstone…"
     ]
    ],
    "all": [
@@ -23916,77 +23917,77 @@
     [
      "https://www.therestorationmovement.com/_journals/arj/journal10.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal12.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal14.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal16.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal17.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal18.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal19.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal20.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal21.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal03.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal04.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal05.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal07.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal08.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal09.pdf",
      2,
-     "emma page larimore"
+     "emma page"
     ],
     [
      "/books/letters-and-sermons-of-larimore-1900.pdf",
@@ -25753,7 +25754,7 @@
      "Word and Work, July 1928",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1928/1928-07-WW.pdf",
-     "…been decided that we get out the first issue of 24 pages for June. 1 A ' BUSINESS MAN'S VIEW. Says Brother George Pepperdine : \"If we really want the gospel to ·be preached to the heathen ; if we are Christians 'in reality as wen as in-name; if we are…"
+     "212 WORD AND WORK MOVING· PICTURES. J. M. MCCALEB. Brother Geo. Pepperdine, of Los. Angeles, Calif., has spent a month with us in studying the conditions and needs in Japan. He say·s we need a thousand…"
     ],
     [
      "Word and Work, December 1927",
@@ -25782,7 +25783,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1928/1928-07-WW.pdf",
      2,
-     "george pepperdine"
+     "geo pepperdine"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1927/1927-12-WW.pdf",
@@ -26188,7 +26189,7 @@
      "Bagby-Trice Discussion on the Design and Action of Baptism",
      5,
      "/books/bagby-trice-discussion-1914.pdf",
-     "BAGBY-TRICE DISCUSSION ON The Design and Action of Baptism JAMES T. BAGBY (Methodist) Barlow, Ky. W. HALLIDAY TRICE (Christian) [address omitted], Memphis, Tenn. _____ PRICE, 35 CENTS _____ Nashville, Tenn. McQUIDDY PRINTING COMPANY 1914"
+     "BAGBY-TRICE DISCUSSION ON The Design and Action of Baptism JAMES T. BAGBY (Methodist) Barlow, Ky. W. HALLIDAY TRICE (Christian) 189 Cox Street, Memphis, Tenn. _____ PRICE, 35 CENTS _____ Nashville, Tenn. McQUIDDY PRINTING COMPANY 1914"
     ],
     [
      "Word and Work, April 16 - #16 1912",
@@ -28298,7 +28299,7 @@
      "Lesson 6 - Restoration: Independent Movements in America (Lesson 5 in Program)",
      2,
      "https://www.therestorationmovement.com/ptp/Lesson%206.pptx",
-     "Dunning & Dasher, Perhaps The First N.T. Christians In Georgia Sheldon C. Dunning Died April 2, 1858 In The 79th Year Of His Age Mark The Perfect Man And Behold The Upright For The End Of That Man Is Peace…"
+     "…Year Of His Age Mark The Perfect Man And Behold The Upright For The End Of That Man Is Peace -Psalm 37:37 S.C. Dunning Is Buried At Laurel Grove Cemetery, Savannah, Georgia Christian H. Dasher 1789-1866 Dasher Is Buried At Sunset Hill Cemetery…"
     ]
    ],
    "all": [
@@ -28325,7 +28326,7 @@
     [
      "https://www.therestorationmovement.com/ptp/Lesson%206.pptx",
      2,
-     "sheldon c dunning"
+     "s c dunning"
     ],
     [
      "/books/church-falling-away-restoration-shepherd-1929.pdf",
@@ -29965,7 +29966,7 @@
      "Centennial Convention Report: One Hundredth Anniversary of the Disciples of Christ, Pittsburg, October 11-19, 1909",
      2,
      "/books/centennial-convention-report-1909.pdf",
-     "…man can hope to attain to the highest success as a preacher while giving much of his time to something else. A..R. MOORE. a THE DIVINE CALL. We not only need more preachers, but we need more efficient preachers. This is a sacred calling, and I…"
+     "280 CENTENNIAL CONVENTION REPORT Ae 'Sacted Calne Allen R. Moore, Birmingham, Ala. Carnegie Hall, Friday Afternoon, October 15. “The things which thou hast heard from me among many witnesses…"
     ],
     [
      "Alabama Restoration Journal, No. 1",
@@ -29993,7 +29994,7 @@
     [
      "/books/centennial-convention-report-1909.pdf",
      2,
-     "a r moore"
+     "allen r moore"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal01.pdf",
@@ -30464,7 +30465,7 @@
   },
   "/_states/illinois/campbell,george.htm": {
    "name": "George Campbell",
-   "files": 60,
+   "files": 61,
    "top": [
     [
      "A Debate Between Rev. A. Campbell and Rev. N. L. Rice, on the Action, Subject, Design and Administrator of Christian Baptism; Also, on the Character of Spiritual Influence in Conversion and Sanctification, and on the Expediency and Tendency of Ecclesiastic Creeds",
@@ -30546,6 +30547,11 @@
     [
      "/books/reformation-of-the-nineteenth-century-garrison-1901.pdf",
      5,
+     "george campbell"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     4,
      "george campbell"
     ],
     [
@@ -30636,7 +30642,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1915/1915-08-WW.pdf",
      2,
-     "geo campbell"
+     "george campbell"
     ],
     [
      "/books/origin-and-early-history-jennings-1919.pdf",
@@ -31602,7 +31608,7 @@
   },
   "/_states/illinois/munnell,thomas.htm": {
    "name": "Thomas Munnell",
-   "files": 33,
+   "files": 34,
    "top": [
     [
      "Hiram College and Western Reserve Eclectic Institute: Fifty Years of History, 1850–1900",
@@ -31754,6 +31760,11 @@
     [
      "https://www.therestorationmovement.com/books/Readings%20In%20The%20RM.pdf",
      2,
+     "thomas munnell"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     1,
      "thomas munnell"
     ],
     [
@@ -32561,7 +32572,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1945/1945-04-WW.pdf",
      2,
-     "winston n allen"
+     "winston allen"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1949/1949-04-WW.pdf",
@@ -37440,12 +37451,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1945/1945-02-WW.pdf",
      2,
-     "elmer ringer"
+     "elmer c ringer"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1945/1945-01-WW.pdf",
      2,
-     "elmer ringer"
+     "elmer c ringer"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1946/1946-02-WW.pdf",
@@ -41052,19 +41063,19 @@
      "Word and Work, August 1958",
      6,
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-08-WW.pdf",
-     "Seed Thoughts and OL Interest ‘To Christians J. L. Addams, Sr. Usually this page includes some poem, We realize that few ple do not appreciate poetry; some because they have never…"
+     "Seed Thoughts and OL Interest ‘To Christians J. L. Addams, Sr. Usually this page includes some poem, We realize that few ple do not appreciate poetry; some because they have never learned to…"
     ],
     [
      "Word and Work, July 1959",
      6,
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-07-WW.pdf",
-     "…181 \"Amo\" Wirholll \"Credo\" - Oalc A. j OI');CIISOII 182 Sir Willi:un Ram.-cy's Di~covcry 183 SEED T HOUGHTS -J. L. Addams, Sr. 181 TRUTH ARVANCE SECTION-Quesrlous Asked of Us. - S.C. 186 The Amplified New T estament 188 .De.'Jd to the Law - J. ll.…"
+     "…181 \"Amo\" Wirholll \"Credo\" - Oalc A. j OI');CIISOII 182 Sir Willi:un Ram.-cy's Di~covcry 183 SEED T HOUGHTS -J. L. Addams, Sr. 181 TRUTH ARVANCE SECTION-Quesrlous Asked of Us. - S.C. 186 The Amplified New T estament 188 .De.'Jd to the Law - J. ll. Clark…"
     ],
     [
      "Word and Work, August 1960",
      6,
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-08-WW.pdf",
-     "…SECTION-Questions Asked of Us-S.C. :!0~ L:1boring in Wor!l and Teaching -j. R. C. 205 SEED THOUGHTS -J. L. Addams, Sr. 206 l'll ECIOIIS R El'lliNTS - ls Satan ,\\ gainst Baptism? -ll.H.H. 208 M:ll'lin Lu ther on Uaptism 211 r•artucrship…"
+     "…SECTION-Questions Asked of Us-S.C. :!0~ L:1boring in Wor!l and Teaching -j. R. C. 205 SEED THOUGHTS -J. L. Addams, Sr. 206 l'll ECIOIIS R El'lliNTS - ls Satan ,\\ gainst Baptism? -ll.H.H. 208 M:ll'lin Lu ther on Uaptism 211 r•artucrship Statement…"
     ]
    ],
    "all": [
@@ -41081,22 +41092,22 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-08-WW.pdf",
      6,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-07-WW.pdf",
      6,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-08-WW.pdf",
      6,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-02-WW.pdf",
      6,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-10-WW.pdf",
@@ -41136,27 +41147,27 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-01-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-01-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-06-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-05-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-10-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-09-WW.pdf",
@@ -41166,12 +41177,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-06-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-03-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-02-WW.pdf",
@@ -41181,17 +41192,17 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-06-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-03-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-09-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-04-WW.pdf",
@@ -41201,12 +41212,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-02-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1988/1988-11-12-WW.pdf",
      4,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1946/1946-08-WW.pdf",
@@ -41376,12 +41387,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-04-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-08-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-01-WW.pdf",
@@ -41391,152 +41402,152 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-07-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-06-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-05-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-11-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-10-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-09-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-02-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-06-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-03-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-05-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-11-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-02-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-05-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-11-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-09-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-02-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-07-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-01-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-11-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-10-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-09-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-12-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-09-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-04-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-02-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-01-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-06-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-03-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-05-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-11-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-03-WW.pdf",
@@ -41546,7 +41557,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-05-WW.pdf",
      2,
-     "j l addams"
+     "j l addams sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1977/1977-05-WW.pdf",
@@ -42419,7 +42430,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1947/1947-09-WW.pdf",
      2,
-     "willis allen"
+     "willis h allen"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1948/1948-11-WW.pdf",
@@ -42444,7 +42455,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1954/1954-11-WW.pdf",
      2,
-     "willis allen"
+     "willis h allen"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-08-WW.pdf",
@@ -42479,7 +42490,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-08-WW.pdf",
      2,
-     "w h allen"
+     "willis h allen"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-05-WW.pdf",
@@ -42579,7 +42590,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1974/1974-06-WW.pdf",
      2,
-     "willis allen"
+     "willis h allen"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1975/1975-09-WW.pdf",
@@ -46072,7 +46083,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-03-WW.pdf",
      2,
-     "r h boll"
+     "robert boll"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-04-WW.pdf",
@@ -48554,7 +48565,7 @@
      "History Of Bacon College",
      4,
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pdf",
-     "…of Chicago, Theological Radical Group, Religious Snobs Radical Group, Religious Snobs • 1912, June, William C. Bower Hired To 1912, June, William C. Bower Hired To Chair Bible School Of Pedagogy Chair Bible School Of Pedagogy W.C. Bower A.W.…"
+     "…Hired To 1912, June, William C. Bower Hired To Chair Bible School Of Pedagogy Chair Bible School Of Pedagogy W.C. Bower A.W. Fortune"
     ],
     [
      "History Of Bacon College",
@@ -48572,7 +48583,7 @@
     [
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pdf",
      4,
-     "william c bower"
+     "w c bower"
     ],
     [
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pptx",
@@ -59315,7 +59326,7 @@
   },
   "/_states/kentucky/cox,jw.htm": {
    "name": "Dr. Josiah W. Cox",
-   "files": 10,
+   "files": 11,
    "top": [
     [
      "Christian Portrait Gallery, The (M.C. Tiers)",
@@ -59330,6 +59341,12 @@
      "…two young men were aided to some extent at Bethany College. At this meeting for the first time ap|)eared Dr. J. W. Cox, formerly of Kentucky, A. B. Jones of Tennessee and other young ministers. The meeting adjourned to meet in Liberty, Mo., in…"
     ],
     [
+     "Lard's Quarterly, Devoted to the Propagation and Defense of the Gospel, vol. 1",
+     1,
+     "/books/lards-quarterly-v1-1863.pdf",
+     "…eee DO THE UNIMMERSED COMMUNE THE FIRST ne ee HUMAN CREEDS AS TESTS OF TRUTH MAKE VOID THE WORD OF (010) J. W. Cox. CRITICISM OF THE HOLY THE SYNOPSIS OF THE “NEW INTEREST” IN DETROIT..._--.-.. REMARKS ON THE PRECEDING........... SHORT…"
+    ],
+    [
      "Lard's Quarterly, Devoted to the Propagation and Defense of the Gospel, vol. 2",
      1,
      "/books/lards-quarterly-v2-1865.pdf",
@@ -59340,12 +59357,6 @@
      1,
      "/books/memoirs-of-alexander-campbell-richardson-1897.pdf",
      "…feelings with which he was still occupied in his seventy-sixth year. The first was in reply to one from Dr. J. W. Cox, giving an account of the state of the Baptists in Kentucky. The second was addressed to Mr. and Mrs. Barclay, in the island of…"
-    ],
-    [
-     "The Reformation of the Nineteenth Century: A Series of Historical Sketches",
-     1,
-     "/books/reformation-of-the-nineteenth-century-garrison-1901.pdf",
-     "…peace of God which passeth all understanding keep your minds and hearts through Jesus Christ.' \"B. H. Smith, J. W. Cox, Saml. Johnson, J. J. Errett, E. V. Rice, H. H. Haley, J. D. Dawson, T. P. Haley, J. W. McGarvey, J. Atkinson, T. M. Allen, R.…"
     ]
    ],
    "all": [
@@ -59357,6 +59368,11 @@
     [
      "/books/pioneer-preachers-of-missouri-haley-1888.pdf",
      5,
+     "j w cox"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     1,
      "j w cox"
     ],
     [
@@ -60667,7 +60683,7 @@
      "History Of Bacon College",
      4,
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pdf",
-     "…June, William C. Bower Hired To Chair Bible School Of Pedagogy Chair Bible School Of Pedagogy W.C. Bower A.W. Fortune"
+     "…Teachers With New Theology New Teachers With New Theology • 1912, April 8, Alonzo W. Fortune 1912, April 8, Alonzo W. Fortune Came To The College Of The Bible Came To The College Of The Bible – Hiram College Graduate, Close To Ph.D. Hiram College…"
     ],
     [
      "History Of Bacon College",
@@ -60696,7 +60712,7 @@
     [
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pdf",
      4,
-     "a w fortune"
+     "alonzo w fortune"
     ],
     [
      "https://www.therestorationmovement.com/lessons/RM%20History%20Of%20Bacon%20College.pptx",
@@ -64104,7 +64120,7 @@
      "Word and Work, December 1919",
      5,
      "https://www.therestorationmovement.com/_journals/ww/1919/1919-12-WW.pdf",
-     "…Will you help to teach the truth by scattering free literature? Samples of more than 20 kinds upon request. Don Carlos Janes, [address omitted], Ixnnsville. Ky. We furnish the Scripture Text Calendar again this year. 30c each; 5 for $1.25; 12 for $2.75…"
+     "…Will you help to teach the truth by scattering free literature? Samples of more than 20 kinds upon request. Don Carlos Janes, 2229 Dearing Court, Ixnnsville. Ky. We furnish the Scripture Text Calendar again this year. 30c each; 5 for $1.25; 12 for…"
     ]
    ],
    "all": [
@@ -66116,7 +66132,7 @@
   },
   "/_states/kentucky/johnson,jt.htm": {
    "name": "John Telemachus Johnson",
-   "files": 134,
+   "files": 135,
    "top": [
     [
      "The Biography of Elder J. T. Johnson",
@@ -66404,6 +66420,11 @@
      "/books/general-history-baptists-benedict-v2-1813.pdf",
      2,
      "john johnson"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
+     "john t johnson"
     ],
     [
      "/books/life-and-times-of-benjamin-franklin-1879.pdf",
@@ -71191,12 +71212,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-03-WW.pdf",
      2,
-     "gordon r linscott"
+     "gordon linscott"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1981/1981-04-WW.pdf",
      2,
-     "gordon r linscott"
+     "gordon linscott"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1981/1981-06-WW.pdf",
@@ -72035,7 +72056,7 @@
   },
   "/_states/kentucky/loos,cl.htm": {
    "name": "Charles Louis Loos",
-   "files": 39,
+   "files": 40,
    "top": [
     [
      "Churches of Christ: A Historical, Biographical, and Pictorial History",
@@ -72158,6 +72179,11 @@
      "https://www.therestorationmovement.com/pdf/Provide,Daggett.pdf",
      3,
      "charles l loos"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
+     "c l loos"
     ],
     [
      "/books/reason-and-revelation-milligan-1868.pdf",
@@ -72752,7 +72778,7 @@
   },
   "/_states/kentucky/mcgarvey,jw.htm": {
    "name": "John William McGarvey",
-   "files": 221,
+   "files": 222,
    "top": [
     [
      "The Way, Volume 5 - 1903",
@@ -73014,6 +73040,11 @@
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/11%20The%20Rise%20of%20Liberalism.docx",
      3,
+     "j w mcgarvey"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
      "j w mcgarvey"
     ],
     [
@@ -75324,7 +75355,7 @@
      "Word and Work, December 1971",
      6,
      "https://www.therestorationmovement.com/_journals/ww/1971/1971-12-WW.pdf",
-     "…to Die John R. W Stott 359 MISSIONARY M E S S E N G E R ............................... 362 \"If Only . . .” Earl C. Mullins. Sr. 365 What is a Good Marriage? —W. R. H . .......................................366 The Holy Spirit and His Mission (2) —W. J.…"
+     "…to Die John R. W Stott 359 MISSIONARY M E S S E N G E R ............................... 362 \"If Only . . .” Earl C. Mullins. Sr. 365 What is a Good Marriage? —W. R. H . .......................................366 The Holy Spirit and His Mission (2) —W.…"
     ]
    ],
    "all": [
@@ -75341,7 +75372,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1972/1972-05-WW.pdf",
      7,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-09-WW.pdf",
@@ -75351,22 +75382,22 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1971/1971-12-WW.pdf",
      6,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-03-WW.pdf",
      6,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-05-WW.pdf",
      6,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1999/1999-06-WW.pdf",
      6,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2006/2006-04-WW.pdf",
@@ -75396,7 +75427,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1966/1966-06-WW.pdf",
      4,
-     "earl c mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1975/1975-11-12-WW.pdf",
@@ -75406,42 +75437,42 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-11-12-WW.pdf",
      4,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1988/1988-01-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-07-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-11-12-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1991/1991-11-12-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1993/1993-02-WW.pdf",
      4,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1993/1993-01-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1994/1994-02-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-06-WW.pdf",
@@ -75451,7 +75482,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1997/1997-04-WW.pdf",
      4,
-     "earl c mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1997/1997-03-WW.pdf",
@@ -75461,32 +75492,32 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-04-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-08-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-02-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-11-12-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-10-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2005/2005-02-WW.pdf",
      4,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1952/1952-03-WW.pdf",
@@ -75551,12 +75582,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1967/1967-08-SW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1967/1967-06-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1969/1969-08-WW.pdf",
@@ -75566,22 +75597,22 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1969/1969-10-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1970/1970-07-WW.pdf",
      2,
-     "earl c mullins"
+     "earl c mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1970/1970-10-WW.pdf",
      2,
-     "earl mullins"
+     "earl mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1974/1974-01-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1975/1975-08-WW.pdf",
@@ -75596,12 +75627,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-07-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1980/1980-06-WW.pdf",
@@ -75611,7 +75642,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1980/1980-05-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1981/1981-09-WW.pdf",
@@ -75621,57 +75652,57 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1983/1983-06-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1984/1984-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1986/1986-09-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-02-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-01-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-07-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1988/1988-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-05-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-09-WW.pdf",
      2,
-     "earl mullins"
+     "earl mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1990/1990-08-WW.pdf",
@@ -75681,67 +75712,67 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1990/1990-01-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1990/1990-07-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1990/1990-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1990/1990-09-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1991/1991-07-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-04-WW.pdf",
      2,
-     "earl mullins"
+     "earl mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-01-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-05-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-10-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-09-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1993/1993-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1994/1994-05-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1995/1995-03-WW.pdf",
@@ -75751,17 +75782,17 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-08-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-07-WW.pdf",
      2,
-     "earl c mullins sr"
+     "earl c mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1998/1998-07-WW.pdf",
@@ -75776,57 +75807,57 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1998/1998-11-12-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-01-WW.pdf",
      2,
-     "earl mullins"
+     "earl mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-09-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2002/2002-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2002/2002-05-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2003/2003-02-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2003/2003-06-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2004/2004-04-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2004/2004-02-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2005/2005-09-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2008/2008-01-02-WW.pdf",
      2,
-     "earl mullins sr"
+     "earl mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1953/1953-06-WW.pdf",
@@ -76439,7 +76470,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1943/1943-03-WW.pdf",
      2,
-     "charles neal"
+     "c m neal"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1956/1956-12-WW.pdf",
@@ -78134,7 +78165,7 @@
   },
   "/_states/kentucky/rogers,ji.htm": {
    "name": "John I. Rogers",
-   "files": 17,
+   "files": 18,
    "top": [
     [
      "B. F. Hall, in Autobiography of Elder Samuel Rogers, 1880, p. 59",
@@ -78209,6 +78240,11 @@
      "john i rogers"
     ],
     [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
+     "john i rogers"
+    ],
+    [
      "/books/sketches-of-our-pioneers-power-1898.pdf",
      2,
      "john i rogers"
@@ -78257,7 +78293,7 @@
   },
   "/_states/kentucky/rogers,john.htm": {
    "name": "John Rogers",
-   "files": 90,
+   "files": 91,
    "top": [
     [
      "The Life Of John Allen Gano, 1972 Master's Thesis, by Jerry Rushford",
@@ -78459,6 +78495,11 @@
     [
      "https://www.therestorationmovement.com/books/Readings%20In%20The%20RM.pdf",
      3,
+     "john rogers"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
      "john rogers"
     ],
     [
@@ -80024,7 +80065,7 @@
   },
   "/_states/kentucky/scott,walter.htm": {
    "name": "Walter Scott",
-   "files": 229,
+   "files": 228,
    "top": [
     [
      "Life of Elder Walter Scott, with Sketches of His Fellow-Laborers, William Hayden, Adamson Bentley, John Henry, and Others",
@@ -80705,11 +80746,6 @@
     ],
     [
      "/books/popular-lectures-campbell-1861.pdf",
-     1,
-     "walter scott"
-    ],
-    [
-     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "walter scott"
     ],
@@ -81840,7 +81876,7 @@
     [
      "/books/boswell-hardeman-discussion-1924.pdf",
      10,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2025%20-%201988.pdf",
@@ -81955,27 +81991,27 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-02-WW.pdf",
      4,
-     "john smith"
+     "racoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2000/2000-08-WW.pdf",
      4,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal12.pdf",
      4,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal20.pdf",
      4,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal08.pdf",
      4,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/books/hopson.pdf",
@@ -81990,7 +82026,7 @@
     [
      "https://www.therestorationmovement.com/ptp/Lesson%208.docx",
      4,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/lessons/Class%2011%20-%20Campbell,%20Life%20of%20Alexander.pdf",
@@ -82009,6 +82045,11 @@
     ],
     [
      "/books/general-history-baptists-benedict-v1-1813.pdf",
+     3,
+     "john smith"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
      3,
      "john smith"
     ],
@@ -82190,47 +82231,47 @@
     [
      "/books/makers-and-molders-haley-1914.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1919/1919-04-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1919/1919-02-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1919/1919-03-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "/books/hardeman-tabernacle-sermons-v3-1928.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1943/1943-06-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%203%20-%201969.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1974/1974-03-WW.pdf",
      2,
-     "john smith"
+     "racoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2013%20-%201977.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-04-WW.pdf",
@@ -82240,7 +82281,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2015%20-%201979.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/pdf/dungan,jones,1983.pdf",
@@ -82250,17 +82291,17 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1983/1983-05-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-08-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-01-WW.pdf",
      2,
-     "john smith"
+     "racoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1988/1988-08-WW.pdf",
@@ -82270,12 +82311,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1989/1989-01-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1991/1991-03-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2027%20-%201991.pdf",
@@ -82290,42 +82331,42 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-06-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1992/1992-11-12-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1995/1995-07-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2032%20-%201995.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1997/1997-09-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1999/1999-04-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2004/2004-06-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2008/2008-03-04-WW.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/lessons/2010,faulkner,thursday.pptx",
@@ -82335,72 +82376,72 @@
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/15%20%20The%20Relevance%20FBS,%20Part%20One.docx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/20%20Restoration%20Journals%20and%20the%20Church.docx",
      2,
-     "john smith"
+     "racoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/23%20The%20Restoration%20of%20Apostolic%20Preaching,%20%20Part%203.docx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/29%20F.B.Srygley's%20Alabama%20Roots.docx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal15.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal18.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/books/gaither.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/books/MatthewsPapers.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/ptp/Lesson%207.docx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/ptp/Lesson%207.pptx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/ptp/Lesson%208.pptx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/lessons/Class%2013%20-%20Growth%20And%20Departures.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/lessons/Class%2013%20-%20Growth%20And%20Departures.pptx",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/books/Logan%20County%20Kentucky%20Churches%20of%20Christ.pdf",
      2,
-     "john smith"
+     "raccoon john smith"
     ],
     [
      "https://www.therestorationmovement.com/lessons/GodHasSpoken.pptx",
@@ -82429,11 +82470,6 @@
     ],
     [
      "/books/works-of-barton-stone-mathes-1859.pdf",
-     1,
-     "john smith"
-    ],
-    [
-     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "john smith"
     ],
@@ -83094,7 +83130,7 @@
   },
   "/_states/kentucky/stone.htm": {
    "name": "Barton Warren Stone",
-   "files": 332,
+   "files": 333,
    "top": [
     [
      "Barton Warren Stone: Early American Advocate of Christian Unity",
@@ -83721,7 +83757,7 @@
     [
      "/books/plea-and-pioneers-in-virginia-hodge-1905.pdf",
      3,
-     "b w stone"
+     "barton w stone"
     ],
     [
      "/books/franklin-college-scobey-1906.pdf",
@@ -84090,6 +84126,11 @@
     ],
     [
      "/books/review-of-campbellism-examined-lard-1857.pdf",
+     1,
+     "barton w stone"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "barton w stone"
     ],
@@ -84896,7 +84937,7 @@
   },
   "/_states/kentucky/sweeney,js.htm": {
    "name": "John Steele Sweeney",
-   "files": 37,
+   "files": 36,
    "top": [
     [
      "Sweeney's Sermons",
@@ -84981,11 +85022,6 @@
      "john s sweeney"
     ],
     [
-     "/books/lards-quarterly-v1-1863.pdf",
-     2,
-     "j s sweeney"
-    ],
-    [
      "/books/reason-and-revelation-milligan-1868.pdf",
      2,
      "j s sweeney"
@@ -85023,7 +85059,7 @@
     [
      "https://www.therestorationmovement.com/books/BlueGrass,Russell.pdf",
      2,
-     "john sweeney"
+     "john s sweeney"
     ],
     [
      "/books/lards-quarterly-v4-1867.pdf",
@@ -85952,7 +85988,7 @@
      "Word and Work, December 1923",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1923/1923-12-WW.pdf",
-     "…3 for $1. \"Please publish our change of address from Childress, to [address omitted], Hillsboro, Texas.\"- R. A. Zahn. Sunday School Times subscriptions for 1924 will cost $1.75 in our club. Regular price is $2. Send subscriptions by Dec. 10. J.…"
+     "…50c; 3 for $1. \"Please publish our change of address from Childress, to 413 Second St., Hillsboro, Texas.\"- R. A. Zahn. Sunday School Times subscriptions for 1924 will cost $1.75 in our club. Regular price is $2. Send subscriptions by Dec. 10. J.…"
     ],
     [
      "Word and Work, December 1924",
@@ -90774,7 +90810,7 @@
      "Lesson 8 - Restoration: Unity & Division (1832–1900) (Lesson 7 in Program)",
      2,
      "https://www.therestorationmovement.com/ptp/Lesson%208.pptx",
-     "…Lamar wrote of his favor to accept the unimmersed into fellowship of the church. L.L. Pinkerton 1812-1875 Robert C. Cave 1843-1923"
+     "…started the Christian Monthly, in which he denounced plenary verbal inspiration of the Bible 1889 – Dr. R.C. Cave of St. Louis, dropped a bombshell in a sermon when he denounced both the virgin birth and the bodily resurrection of Christ.…"
     ],
     [
      "Christian Missions, and Historical Sketches of Missionary Societies Among the Disciples of Christ",
@@ -90804,7 +90840,7 @@
     [
      "https://www.therestorationmovement.com/ptp/Lesson%208.pptx",
      2,
-     "robert c cave"
+     "r c cave"
     ],
     [
      "/books/christian-missions-green-1884.pdf",
@@ -91267,7 +91303,7 @@
      "Word and Work, February 1924",
      3,
      "https://www.therestorationmovement.com/_journals/ww/1924/1924-02-WW.pdf",
-     "…Lessons on Hebrews, by R. H. Boll, S1.00. The Jewish Mission work which has been canned on by Missionary Stephen D. Eckstein under the auspices of the Garret Ave. Church of Christ, has, under God’s guidance since January 1, 1924, been transferred to…"
+     "…to Minister J. E. Blansett, 4302 Trellace Court, acting treasurer George A. Hardison, 710 North Hill St., or Stephen D. Eckstein, 4302 McKinney Ave., Dallas, Texas. Pray for our guidance and that the Lord may continue to keep us and to shield the work in…"
     ],
     [
      "Word and Work, December 1925",
@@ -91279,13 +91315,13 @@
      "Word and Work, November 1926",
      3,
      "https://www.therestorationmovement.com/_journals/ww/1926/1926-11-WW.pdf",
-     "…forth the light and continue to pray, feeling assured that in due time we shall l'eap if we faint not.\"- Stephen D. Eckstein. · , From F. L. Young, [address omitted], Dallas, Texas: \"My health has improved very much. I am preaching nearly every Lord's…"
+     "…forth the light and continue to pray, feeling assured that in due time we shall l'eap if we faint not.\"- Stephen D. Eckstein. · , From F. L. Young, 4514 Abbot Ave., Dallas, Texas: \"My health has improved very much. I am preaching nearly every Lord's day…"
     ],
     [
      "Word and Work, May 1927",
      3,
      "https://www.therestorationmovement.com/_journals/ww/1927/1927-05-WW.pdf",
-     "…of a booklet entitled “Israel’s Messiah” for free distribution among Jews, can be obtained by writing to Stephen D. Eckstein Hebrew Mission, [address omitted], Dallas, Texas. It was written by Paul Hays, and translated by Stephen D. Eckstein. It bears…"
+     "…of a booklet entitled “Israel’s Messiah” for free distribution among Jews, can be obtained by writing to Stephen D. Eckstein Hebrew Mission, 111 S. Harwood Street, Dallas, Texas. It was written by Paul Hays, and translated by Stephen D. Eckstein. It…"
     ]
    ],
    "all": [
@@ -91397,7 +91433,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1940/1940-06-WW.pdf",
      2,
-     "s d eckstein"
+     "stephen eckstein"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-01-WW.pdf",
@@ -94133,8 +94169,14 @@
   },
   "/_states/missouri/wright,allen.htm": {
    "name": "Allen Wright",
-   "files": 13,
+   "files": 14,
    "top": [
+    [
+     "Lard's Quarterly, Devoted to the Propagation and Defense of the Gospel, vol. 1",
+     31,
+     "/books/lards-quarterly-v1-1863.pdf",
+     "…airs and manners of the wealthy, were themes for which he never evinced even the smallest love. Yet Allen Wright was neither a boor noraclown. He looked at everything in the light of the Bible, and brought even the smallest affair of life to…"
+    ],
     [
      "Historical and Biographical Sketches of the Early Churches and Pioneer Preachers of the Christian Church in Missouri",
      30,
@@ -94158,15 +94200,14 @@
      4,
      "https://www.therestorationmovement.com/books/coc.pdf",
      "…M. P. Wills, F. R. Palmer, Abaslom Rice, James Love, Jacob and Joseph Coons, Jacob Creath, E. Ballenger, Allen Wright, M. Sidener, Henry Thomas, and Duke Young, moved from Kentucky to Missouri, and became towers of strength to the cause of…"
-    ],
-    [
-     "Lard's Quarterly, Devoted to the Propagation and Defense of the Gospel, vol. 2",
-     2,
-     "/books/lards-quarterly-v2-1865.pdf",
-     "…portrait is not the object of this paper. Fourteen years from this writing will carry us back to a time when Allen Wright was in his prime, and doing a great work in Missouri. He was present and acted his noble part in the meeting where Solomon made…"
     ]
    ],
    "all": [
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     31,
+     "allen wright"
+    ],
     [
      "/books/pioneer-preachers-of-missouri-haley-1888.pdf",
      30,
@@ -94314,7 +94355,7 @@
   },
   "/_states/missouri/young,duke.htm": {
    "name": "Duke Young",
-   "files": 3,
+   "files": 4,
    "top": [
     [
      "A Comprehensive History of the Disciples of Christ, Being an Account of a Century's Effort to Restore Primitive Christianity in Its Faith, Doctrine and Life",
@@ -94327,6 +94368,12 @@
      2,
      "https://www.therestorationmovement.com/books/coc.pdf",
      "…James Love, Jacob and Joseph Coons, Jacob Creath, E. Ballenger, Allen Wright, M. Sidener, Henry Thomas, and Duke Young, moved from Kentucky to Missouri, and became towers of strength to the cause of primitive Christianity in that state; and the…"
+    ],
+    [
+     "Lard's Quarterly, Devoted to the Propagation and Defense of the Gospel, vol. 1",
+     1,
+     "/books/lards-quarterly-v1-1863.pdf",
+     "…cared I for more than this? Long ago, in Missouri, in stands like this, stood James McBride, Allen Wright, Duke Young, and other men of like noble type; and preached Christ to the crowds that came to hear them—and seldom has it been better done.…"
     ],
     [
      "The Disciples of Christ",
@@ -94344,6 +94391,11 @@
     [
      "https://www.therestorationmovement.com/books/coc.pdf",
      2,
+     "duke young"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     1,
      "duke young"
     ],
     [
@@ -94694,7 +94746,7 @@
      "Churches of Christ: A Historical, Biographical, and Pictorial History",
      3,
      "https://www.therestorationmovement.com/books/coc.pdf",
-     "…two years. He died in Wilson, N. C., October 1, 1900, full of faith and of the Holy Spirit. _________ DR. JOHN TOMLINE WALSH. Born in Hanover county, Va., February 15, 1816; died in Kinston, N. C., August 7, 1886. He was of Scotch Irish descent. Was…"
+     "…hard to handle. He was the author of a \"Book of Sermons,\" \"Looking Down the Ages,\" \"The Life and Times of John T. Walsh, M. D.,\" \"Universalism Exposed from the Inner Temple,\" and \"What Shall I do to be Saved?\" Besides these, he published several…"
     ],
     [
      "Alexander Campbell to James Wallis, Bethany, November 25, 1847, in Selina Huntington Campbell, Home Life and Reminiscences of Alexander Campbell, 1882, page 38",
@@ -95566,7 +95618,7 @@
      "A History of the Christian Denomination in America, 1794-1911",
      24,
      "/books/christian-denomination-morrill-1912.pdf",
-     "…omitted], Rev. J. V. Himes and Rev. Jasper Hazen. 1834 Rev. Frederick Plummer, Rev. Simon Clough and Rev. David Millard. 1838 Rev. I. N. Walter, Rev. Jasper Hazen and Rev. Oliver Barr. 1842 Rev. Jasper Hazen, Rev. John Ross and Rev. Lyman Perry.…"
+     "…Lane, Rev. J. V. Himes and Rev. Jasper Hazen. 1834 Rev. Frederick Plummer, Rev. Simon Clough and Rev. David Millard. 1838 Rev. I. N. Walter, Rev. Jasper Hazen and Rev. Oliver Barr. 1842 Rev. Jasper Hazen, Rev. John Ross and Rev. Lyman Perry.…"
     ],
     [
      "The Centennial of Religious Journalism",
@@ -96219,7 +96271,7 @@
     [
      "https://www.therestorationmovement.com/books/coc.pdf",
      2,
-     "william baxter"
+     "wm baxter"
     ],
     [
      "/books/true-method-fanning-1854.pdf",
@@ -96340,7 +96392,7 @@
      "Life of Elder Walter Scott, with Sketches of His Fellow-Laborers, William Hayden, Adamson Bentley, John Henry, and Others",
      6,
      "/books/life-of-walter-scott-baxter-1874.pdf",
-     "LIFE Elder Walter ScotT; SKETCHES OF HIS FELLOW-LABORERS, William Hayden, Adamson Bentley, John Henry, and others. WILLIAM BAXTER. CINCINNATI: BOSWORTH, CHASE & HALL, PUBLISHERS, [address omitted] 1874."
+     "LIFE Elder Walter ScotT; SKETCHES OF HIS FELLOW-LABORERS, William Hayden, Adamson Bentley, John Henry, and others. WILLIAM BAXTER. CINCINNATI: BOSWORTH, CHASE & HALL, PUBLISHERS, 180 Elm Street. 1874."
     ]
    ],
    "all": [
@@ -98016,7 +98068,7 @@
   },
   "/_states/ohio/errett.htm": {
    "name": "Isaac Errett",
-   "files": 117,
+   "files": 118,
    "top": [
     [
      "Memoirs of Isaac Errett, with Selections from His Writings, vol. 1",
@@ -98288,6 +98340,11 @@
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/11%20The%20Rise%20of%20Liberalism.docx",
      3,
+     "isaac errett"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     2,
      "isaac errett"
     ],
     [
@@ -98639,7 +98696,7 @@
   },
   "/_states/ohio/fillmore.htm": {
    "name": "Augustus Damon Fillmore",
-   "files": 16,
+   "files": 15,
    "top": [
     [
      "History of the Disciples of Christ in Illinois, 1819-1914",
@@ -98705,11 +98762,6 @@
     ],
     [
      "/books/true-method-fanning-1854.pdf",
-     1,
-     "a d fillmore"
-    ],
-    [
-     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "a d fillmore"
     ],
@@ -101646,7 +101698,7 @@
     [
      "https://www.therestorationmovement.com/books/Oregon%20Trial,Rushford.pdf",
      2,
-     "w t moore"
+     "william thomas moore"
     ],
     [
      "https://www.therestorationmovement.com/books/Readings%20In%20The%20RM.pdf",
@@ -102176,7 +102228,7 @@
      "Word and Work, June 1966",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1966/1966-06-WW.pdf",
-     "…sing the last verse of 'Going Down the Valley.' \" Now this is the verse that was added in order to brighten Jessie Brown. Pounds' beautiful and popular, but doleful, funeral song: We a c going down die valley one by one: Yet before the shadowed vale…"
+     "…sing the last verse of 'Going Down the Valley.' \" Now this is the verse that was added in order to brighten Jessie Brown. Pounds' beautiful and popular, but doleful, funeral song: We a c going down die valley one by one: Yet before the shadowed vale may come…"
     ],
     [
      "The Reformation of the Nineteenth Century: A Series of Historical Sketches",
@@ -102205,7 +102257,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1966/1966-06-WW.pdf",
      2,
-     "jessie brown"
+     "jessie brown pounds"
     ],
     [
      "/books/reformation-of-the-nineteenth-century-garrison-1901.pdf",
@@ -105254,7 +105306,7 @@
   },
   "/_states/oregon/mcbride,james.htm": {
    "name": "Dr. James McBride",
-   "files": 5,
+   "files": 6,
    "top": [
     [
      "Historical and Biographical Sketches of the Early Churches and Pioneer Preachers of the Christian Church in Missouri",
@@ -105311,6 +105363,11 @@
     [
      "https://www.therestorationmovement.com/_journals/arj/journal21.pdf",
      2,
+     "james mcbride"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
+     1,
      "james mcbride"
     ]
    ]
@@ -108706,7 +108763,7 @@
      "Word and Work, August 1916",
      1,
      "https://www.therestorationmovement.com/_journals/ww/1916/1916-08-WW.pdf",
-     "…may be sent to Miss Nellie Straiton, [address omitted], Ft. Worth, Texas. Gifts for Miss Sarah Andrews to I. B. Bradley, of Dickson, Tenn. “Received a letter from a brother only recently baptized, saying he had baptized ten people.”— W. Hume…"
+     "…may be sent to Miss Nellie Straiton, 1030 So. Lake Street, Ft. Worth, Texas. Gifts for Miss Sarah Andrews to I. B. Bradley, of Dickson, Tenn. “Received a letter from a brother only recently baptized, saying he had baptized ten people.”— W. Hume…"
     ]
    ],
    "all": [
@@ -110569,7 +110626,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2024%20-%201987.pdf",
      2,
-     "hall l calhoun"
+     "hall laurie calhoun"
     ],
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/26%20%20John%20William%20McGarvey.docx",
@@ -111316,7 +111373,7 @@
      "Words Of Truth, 1970",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%207%20-%201970.pdf",
-     "…dark world that is too full of broken vows and wrecked marriages. \"A Christian s Dress\" BATSEL B. BAXTER and CHARLES E. CHUMLEY NOTE: (That which follows is an arrangement of excerpts from two sermons presented to audiences in Nashville, Tennessee. One…"
+     "…by Batsell Barrett Baxter. The other sermon was delivered at the Church of Christ on Granny White Pike by Charles Chumley. May God bless you with an understanding heart as you read these very pertinent statements made on the basis of the teaching of…"
     ],
     [
      "Words Of Truth Commemorative Issue",
@@ -111335,7 +111392,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%207%20-%201970.pdf",
      2,
-     "charles e chumley"
+     "charles chumley"
     ],
     [
      "https://www.therestorationmovement.com/pdf/WOT-1994-01-14.pdf",
@@ -112274,7 +112331,7 @@
      "Words Of Truth, 1994",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2030,31%20-%201994.pdf",
-     "…(12-31) CO LLEY, Gary \"Dear Father In Heaven, Give Me The Strength In The Coming Year\": (1-8) A Tribute To George W. DeHoff, Sr., September 20, 1913-January 1, 1993(1-29) That Precious Institution Called The Church Of Christ (2-12) The Occult Of \"New…"
+     "…(12-31) CO LLEY, Gary \"Dear Father In Heaven, Give Me The Strength In The Coming Year\": (1-8) A Tribute To George W. DeHoff, Sr., September 20, 1913-January 1, 1993(1-29) That Precious Institution Called The Church Of Christ (2-12) The Occult Of \"New Age\"…"
     ]
    ],
    "all": [
@@ -112301,7 +112358,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2030,31%20-%201994.pdf",
      2,
-     "george w dehoff"
+     "george w dehoff sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1940/1940-12-WW.pdf",
@@ -112899,13 +112956,13 @@
      "Words Of Truth, 1992",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2028%20-%201992.pdf",
-     "…\"someone here foolishly believed a devil's lie\" . . . because that's the truth. Tell It Like It Was And Is! Thomas F. Eaves, Sr. Many warnings (I Corinthians 9:16), and admonitions are given in the Scriptures (II Timothy 4:2-4) concerning the preaching of…"
+     "…\"someone here foolishly believed a devil's lie\" . . . because that's the truth. Tell It Like It Was And Is! Thomas F. Eaves, Sr. Many warnings (I Corinthians 9:16), and admonitions are given in the Scriptures (II Timothy 4:2-4) concerning the preaching…"
     ],
     [
      "Words Of Truth, 1999",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2036%20-%201999.pdf",
-     "…the plain of mediocrity and settle upon the mountain top of excellence (cf. 2 Corinthians 8:7). ALCOHOL Thomas F. Eaves, Sr. “Wine is a mocker, strong drink is a brawler, and whoever is led astray by it is not wise” (Proverbs 20:1). “Who has woe? Who…"
+     "…the plain of mediocrity and settle upon the mountain top of excellence (cf. 2 Corinthians 8:7). ALCOHOL Thomas F. Eaves, Sr. “Wine is a mocker, strong drink is a brawler, and whoever is led astray by it is not wise” (Proverbs 20:1). “Who has woe?…"
     ],
     [
      "Words Of Truth, 2000",
@@ -112928,17 +112985,17 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2028%20-%201992.pdf",
      2,
-     "thomas f eaves sr"
+     "thomas f eaves"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2036%20-%201999.pdf",
      2,
-     "thomas f eaves sr"
+     "thomas f eaves"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2037%20-%202000.pdf",
      2,
-     "thomas f eaves sr"
+     "thomas f eaves"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%207%20-%201971.pdf",
@@ -113487,7 +113544,7 @@
      "Churches of Christ: A Historical, Biographical, and Pictorial History",
      2,
      "https://www.therestorationmovement.com/books/coc.pdf",
-     "…Franklin College home near Nashville, Tenn., May 3, 1874, survived by his life-long helper and co-worker, Charlotte Fall Fanning, sister of the sainted Philip S. Fall. _______________ Was born in Columbus county, O., January 24, 1824. He began preaching in…"
+     "…A. Campbell, through Ohio, New York, Canada, New England and the Eastern cities. In 1837 he was married to Charlotte Fall, and in the same year opened a female seminary in Franklin, Tennessee. On the first day of January he moved to his place, five…"
     ]
    ],
    "all": [
@@ -113514,7 +113571,7 @@
     [
      "https://www.therestorationmovement.com/books/coc.pdf",
      2,
-     "charlotte fall fanning"
+     "charlotte fall"
     ],
     [
      "/books/living-pulpit-moore-1869.pdf",
@@ -120498,7 +120555,7 @@
      "Word and Work, May 28 - #22 1912",
      1,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-22-WW.pdf",
-     "…send one dollar to the cause at New Orleans. I f this is done the debt will be wiped out before July 1st.” W. S. Long, Jr. [address omitted] Memphis, Tenn. Bro. Long enclosed his dollar. Holland, Ga. 5-25-12. Within the next 30 days the congregation…"
+     "…send one dollar to the cause at New Orleans. I f this is done the debt will be wiped out before July 1st.” W. S. Long, Jr. 2170 Harbert Ave. Memphis, Tenn. Bro. Long enclosed his dollar. Holland, Ga. 5-25-12. Within the next 30 days the congregation…"
     ],
     [
      "Word and Work, May 7 - #19 1912",
@@ -128773,7 +128830,7 @@
      "Word and Work, February 6 - #6 1912",
      2,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-06-WW.pdf",
-     "…Procliamer This little book of twelve sermons is a little gem. It has twelve excellent sermons by Bro. E. S. B. Waldron. The price has been reduced from $1.00 to .75c to close out the edition. Order Now. Christian Word and Work [address omitted]…"
+     "…Procliamer This little book of twelve sermons is a little gem. It has twelve excellent sermons by Bro. E. S. B. Waldron. The price has been reduced from $1.00 to .75c to close out the edition. Order Now. Christian Word and Work 906 Jnlia St. New…"
     ],
     [
      "Word and Work, March 19 - #12 1912",
@@ -129074,13 +129131,13 @@
      "Word and Work, December 1937",
      4,
      "https://www.therestorationmovement.com/_journals/ww/1937/1937-12-WW.pdf",
-     "…three hundr·ed people with adjoining class rooms has been secured at 4332 North Kedzie. · \"Brother W. B. West, Jr., now -minister of the North Shore Church of Christ, .will.be the minister of the new combined church. His excellent work in Los…"
+     "…three hundr·ed people with adjoining class rooms has been secured at 4332 North Kedzie. · \"Brother W. B. West, Jr., now -minister of the North Shore Church of Christ, .will.be the minister of the new combined church. His excellent work in…"
     ],
     [
      "Word and Work, November 1937",
      4,
      "https://www.therestorationmovement.com/_journals/ww/1937/1937-11-WW.pdf",
-     "…three hundred people with adjoining class rooms has been secured at 4332 North Kedzie. “Brother W. B. West, Jr., now minister of the North Shore Church of Christ, will be the minister of the new combined church. His excellent work in Los…"
+     "…three hundred people with adjoining class rooms has been secured at 4332 North Kedzie. “Brother W. B. West, Jr., now minister of the North Shore Church of Christ, will be the minister of the new combined church. His excellent work in…"
     ],
     [
      "Words Of Truth, 1986",
@@ -129105,12 +129162,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1937/1937-12-WW.pdf",
      4,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1937/1937-11-WW.pdf",
      4,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2023%20-%201986.pdf",
@@ -129120,12 +129177,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1938/1938-03-WW.pdf",
      2,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1938/1938-05-WW.pdf",
      2,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2008%20-%201973%20-%201974.pdf",
@@ -129135,12 +129192,12 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2012%20-%201976.pdf",
      2,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2021%20-%201984.pdf",
      2,
-     "w b west jr"
+     "w b west"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal19.pdf",
@@ -131072,7 +131129,7 @@
      "Book of Gems; or, Choice Selections from the Writings of Benjamin Franklin",
      1,
      "/books/book-of-gems-franklin-1879.pdf",
-     "…Dear me! Well, let them read the Life of Benjamin Franklin and become ashamed of themselves.— £. B. Wilkes. O. A. Carr. Address all orders to JOHN BURNS, Publisher, [address omitted], St. Louis, Mo."
+     "…Dear me! Well, let them read the Life of Benjamin Franklin and become ashamed of themselves.— £. B. Wilkes. O. A. Carr. Address all orders to JOHN BURNS, Publisher, 717 Olive Street, St. Louis, Mo."
     ],
     [
      "History of Daughters College (1856-1893) and Its Founder, John Augustus Williams",
@@ -132269,7 +132326,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1913/1913-04-WW.pdf",
      2,
-     "j e dunn"
+     "john e dunn"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1913/1913-02-WW.pdf",
@@ -133241,12 +133298,12 @@
     [
      "https://www.therestorationmovement.com/_journals/arj/journal01.pdf",
      2,
-     "benjamin franklin hall"
+     "b f hall"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal10.pdf",
      2,
-     "benjamin franklin hall"
+     "b f hall"
     ],
     [
      "https://www.therestorationmovement.com/_journals/arj/journal11.pdf",
@@ -136088,7 +136145,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1928/1928-09-WW.pdf",
      2,
-     "g a klingman"
+     "george klingman"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-12-WW.pdf",
@@ -136103,7 +136160,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-03-WW.pdf",
      2,
-     "g a klingman"
+     "george a klingman"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-09-WW.pdf",
@@ -136530,7 +136587,7 @@
      "Word and Work, May 1930",
      1,
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-05-WW.pdf",
-     "…in The Word and Work that my address is changed from Harrison, Ark., to Ft. Payne, Ala., [address omitted].\" W. F. Lemmons. Some of our readers think that more space should be given to missionary letters. They will enjoy that department this month.…"
+     "…announce in The Word and Work that my address is changed from Harrison, Ark., to Ft. Payne, Ala., Box 127.\" W. F. Lemmons. Some of our readers think that more space should be given to missionary letters. They will enjoy that department this month.…"
     ],
     [
      "Trials and Triumphs in the Life of J. A. Copeland",
@@ -137419,7 +137476,7 @@
      "Word and Work, February 1962",
      12,
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-02-WW.pdf",
-     "…Christian College Chorus Under The Direction of John Fulda, Singing The Peaceable Kingdom. Director: Frank M. Mullins, Sr., Head of Bible Department Planning Committee: N. Wilson Burks, Paul Clark, Laverne Houtz, J. Edward Boyd, and Frank M. Mullins…"
+     "…Christian College Chorus Under The Direction of John Fulda, Singing The Peaceable Kingdom. Director: Frank M. Mullins, Sr., Head of Bible Department Planning Committee: N. Wilson Burks, Paul Clark, Laverne Houtz, J. Edward Boyd, and Frank M.…"
     ]
    ],
    "all": [
@@ -137431,7 +137488,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-07-WW.pdf",
      21,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1955/1955-02-WW.pdf",
@@ -137446,12 +137503,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-02-WW.pdf",
      12,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-04-WW.pdf",
      9,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-11-WW.pdf",
@@ -137471,12 +137528,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-03-WW.pdf",
      6,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-09-WW.pdf",
      6,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-10-WW.pdf",
@@ -137511,67 +137568,67 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1952/1952-12-WW.pdf",
      4,
-     "frank mullins"
+     "frank mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1956/1956-06-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-03-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-10-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-03-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-07-WW.pdf",
      4,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-09-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1972/1972-12-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1973/1973-01-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1984/1984-01-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1999/1999-04-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2002/2002-08-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2005/2005-07-WW.pdf",
      4,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-01-WW.pdf",
@@ -137641,7 +137698,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1954/1954-11-WW.pdf",
      3,
-     "frank mullins sr"
+     "f m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1956/1956-04-WW.pdf",
@@ -137661,7 +137718,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-06-WW.pdf",
      3,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-04-WW.pdf",
@@ -137671,12 +137728,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-06-WW.pdf",
      3,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-09-WW.pdf",
      3,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-12-WW.pdf",
@@ -137691,7 +137748,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1964/1964-06-WW.pdf",
      3,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-03-WW.pdf",
@@ -137921,7 +137978,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1954/1954-06-WW.pdf",
      2,
-     "f m mullins"
+     "f m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1954/1954-09-WW.pdf",
@@ -137931,7 +137988,7 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1955/1955-04-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1955/1955-09-WW.pdf",
@@ -137941,87 +137998,87 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-08-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-01-WW.pdf",
      2,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-06-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-10-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1957/1957-09-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-12-WW.pdf",
      2,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-01-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-07-WW.pdf",
      2,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1958/1958-05-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-02-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1959/1959-09-WW.pdf",
      2,
-     "frank mullins"
+     "frank mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-07-WW.pdf",
      2,
-     "frank mullins"
+     "frank mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-03-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1960/1960-05-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-04-WW.pdf",
      2,
-     "frank mullins"
+     "frank mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-08-WW.pdf",
      2,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-07-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1961/1961-05-WW.pdf",
@@ -138031,12 +138088,12 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-04-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1962/1962-11-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-02-WW.pdf",
@@ -138051,117 +138108,117 @@
     [
      "https://www.therestorationmovement.com/_journals/ww/1963/1963-05-WW.pdf",
      2,
-     "frank m mullins"
+     "frank m mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1975/1975-03-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1979/1979-02-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1982/1982-02-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1982/1982-03-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1984/1984-04-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1984/1984-11-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1987/1987-06-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1991/1991-02-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1991/1991-07-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1993/1993-01-WW.pdf",
      2,
-     "frank mullins"
+     "frank mullins sr"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1994/1994-08-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1994/1994-01-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1994/1994-09-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1995/1995-07-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-04-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1996/1996-08-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1997/1997-05-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1998/1998-07-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2001/2001-01-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2003/2003-11-12-WW.pdf",
      2,
-     "frank mullins sr"
+     "frank mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2006/2006-06-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/2006/2006-03-WW.pdf",
      2,
-     "frank m mullins sr"
+     "frank m mullins"
     ],
     [
      "https://www.therestorationmovement.com/_journals/ww/1929/1929-11-WW.pdf",
@@ -139371,7 +139428,7 @@
      "Word and Work, June 1930",
      1,
      "https://www.therestorationmovement.com/_journals/ww/1930/1930-06-WW.pdf",
-     "…[address omitted], Union City, New Jersey.” From Chicago: “ The brethren in Chicago have secured the help of W. L. Oliphant for a series of meeetings at the Cornell Ave., Church o f Christ from May 27 to June 5, and we are making every effort to reach…"
+     "…503 42nd St., Union City, New Jersey.” From Chicago: “ The brethren in Chicago have secured the help of W. L. Oliphant for a series of meeetings at the Cornell Ave., Church o f Christ from May 27 to June 5, and we are making every effort to reach…"
     ],
     [
      "Word and Work, July 1931",
@@ -141054,7 +141111,7 @@
      "Word and Work, January 16 - #3 1912",
      4,
      "https://www.therestorationmovement.com/_journals/ww/1912/1912-03-WW.pdf",
-     "…CHAS. NEAL Linton, Ind. E. S. JELLEY JR, Village Kalaware Taluka Karad, Satara, Bombay Presidency, India. JOHN STRAITON, ..[address omitted], Fort Worth, Tex. SUBSCRIPTIONS: All subscriptions payable In advance. When subscriptions expire the paper…"
+     "…CHAS. NEAL Linton, Ind. E. S. JELLEY JR, Village Kalaware Taluka Karad, Satara, Bombay Presidency, India. JOHN STRAITON, ..1030 So. Lake St., Fort Worth, Tex. SUBSCRIPTIONS: All subscriptions payable In advance. When subscriptions expire the paper…"
     ],
     [
      "Word and Work, February 1914",
@@ -142823,7 +142880,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2024%20-%201987.pdf",
      2,
-     "thomas warren"
+     "thomas b warren"
     ],
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2026%20-%201990.pdf",
@@ -143380,7 +143437,7 @@
      "Words Of Truth, 2003",
      2,
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2040%20-%202003.pdf",
-     "…ta n d in g o f Go d ’s W o r d [Editor's note: We believe you w ill enjoy the following article, written by Lawrence Ray Wilson and published in The M inister’s Monthly in June 1956. Brother Wilson served churches in Tennessee, Oklahoma, and Texas, and…"
+     "…be judged by the things written in the Bible makes little or no impression on them. It never occurs to them L.R. Wilson, deceased that it is a matter of eternal life or eternal death. Until we come to regard the Bible as our one and only way to…"
     ],
     [
      "30 Alabama Christian College at Berry",
@@ -143410,7 +143467,7 @@
     [
      "https://www.therestorationmovement.com/_journals/wot/Words%20of%20Truth%20-%20Vol%2040%20-%202003.pdf",
      2,
-     "lawrence ray wilson"
+     "l r wilson"
     ],
     [
      "https://www.therestorationmovement.com/_articles/Earl%20Kimbrough/30%20Alabama%20Christian%20College%20at%20Berry.docx",
@@ -146140,11 +146197,6 @@
      "alexander campbell"
     ],
     [
-     "/books/lards-quarterly-v1-1863.pdf",
-     2,
-     "alexander campbell"
-    ],
-    [
      "/books/forty-years-of-pioneer-life-peck-1864.pdf",
      2,
      "alexander campbell"
@@ -146676,6 +146728,11 @@
     ],
     [
      "/books/commentary-on-acts-mcgarvey-1863.pdf",
+     1,
+     "alexander campbell"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "alexander campbell"
     ],
@@ -147908,7 +147965,7 @@
     [
      "https://www.therestorationmovement.com/ptp/Lesson%208.pptx",
      2,
-     "j t barclay"
+     "james t barclay"
     ],
     [
      "/books/commentary-on-acts-mcgarvey-1863.pdf",
@@ -148800,7 +148857,7 @@
   },
   "/_states/wv/pendleton,wk.htm": {
    "name": "William Kimbrough Pendleton",
-   "files": 78,
+   "files": 79,
    "top": [
     [
      "Life of William Kimbrough Pendleton, LL.D., President of Bethany College",
@@ -149051,6 +149108,11 @@
     ],
     [
      "/books/commentary-on-acts-mcgarvey-1863.pdf",
+     1,
+     "w k pendleton"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "w k pendleton"
     ],
@@ -149716,7 +149778,7 @@
   },
   "/_states/wv/tcampbell.htm": {
    "name": "Thomas Campbell",
-   "files": 209,
+   "files": 210,
    "top": [
     [
      "Alexander Campbell, Letters from Europe, No. XVI, The Millennial Harbinger, 1847, page 643; also Robert Richardson, Memoirs of Alexander Campbell, 1897, Volume 2, page 559",
@@ -150412,6 +150474,11 @@
     ],
     [
      "/books/messiahship-scott-1859.pdf",
+     1,
+     "thomas campbell"
+    ],
+    [
+     "/books/lards-quarterly-v1-1863.pdf",
      1,
      "thomas campbell"
     ],
