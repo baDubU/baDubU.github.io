@@ -2616,15 +2616,22 @@ a.jn-person { color: var(--link); } a.jn-person:hover span:last-child { text-dec
 .who-faces .face img, [data-theme] .who-faces .face img, .who-faces .pp-mono { width: 80px; max-width: 80px; height: 100px; object-fit: cover; object-position: 50% 18%; font-size: 22px; }
 @media (min-width: 900px) { .jn-card { grid-template-columns: 1.3fr 1fr; align-items: start; } }
 
-/* GitHub demo only (tools/publish_demo.py): the DEMO label right of the search box, white with bold black letters
+/* The beta site only (tools/publish_beta.py): the BETA label left of the style menu, white with bold black letters
    in every style */
-.nav-demo { display: flex; align-items: center; padding: 6px 0 6px 8px; }
-a.demo-badge, a.demo-badge:link, a.demo-badge:visited, a.demo-badge:hover {
+.nav-beta { display: flex; align-items: center; padding: 6px 8px 6px 0; margin-left: auto; }
+@media (min-width: 861px) { .nav-beta + .nav-style { margin-left: 0; } }
+/* a shorter search box where the label would push it to a second row: small windows, and the Church Ledger's narrower bar */
+@media (min-width: 861px) and (max-width: 1060px) { .nav-search input { width: 110px; } }
+@media (min-width: 1281px) and (max-width: 1420px) {
+  [data-theme^="ledger"] .nav-search input { width: 110px; }
+  [data-theme^="ledger"] .nav-style select { max-width: 170px; }
+}
+a.beta-badge, a.beta-badge:link, a.beta-badge:visited, a.beta-badge:hover {
   display: inline-block !important; background: #fff !important; color: #000 !important;
   -webkit-text-fill-color: #000 !important; -webkit-background-clip: border-box !important; background-clip: border-box !important;
   font: 700 14px/1.2 Arial, Helvetica, sans-serif !important; letter-spacing: .08em !important; text-transform: none !important;
   padding: 6px 9px !important; border: 2px solid #000 !important; border-radius: 3px; text-decoration: none !important;
   text-shadow: none !important; white-space: nowrap; box-shadow: none !important; filter: none !important; opacity: 1 !important;
 }
-.nav-bar-mobile .mobile-search + .demo-badge { margin: 0 8px; }
-@media (max-width: 900px) { .nav-demo { padding: 8px 16px 0; } }
+.nav-bar-mobile .mobile-search + .beta-badge { margin: 0 8px; }
+@media (max-width: 860px) { .nav-beta { margin-left: 0; padding: 8px 16px 0; } }
