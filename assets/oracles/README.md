@@ -42,4 +42,5 @@ A picture it does not (yet) make is copied from `tools/oracles_base/` (made by
 | `gilt.webp` | new: gold leaf over the gilt lettering's gradients, mostly clear, 512px for 256 CSS px | generated |
 | `speckle.webp` | the rubbed edges' mask, 512px for 256 CSS px | the flaked-leather flecks of the spine edge in the owner's photo 07 (`planning/chatGPT_designs/Living Oracles/photos-1871-third-stereotyped/07-cover-corner-upper-left-full.jpg`) |
 | `stain-dark.webp`, `stain-light.webp` | the slight stains, as Oracles' | Oracles' generated stains; the light layer adds the real scuffs of the cartouche in photo 07 |
+| `band-*.webp` | trials A-E (`oraclesa` to `oraclese`, 2026-12-16): the ornaments above and below the page | `tools/oracles_bands.py`, from ChatGPT's art in `planning/chatGPT_designs/Living Oracles/chatgpt-bands-2026-12-16/` |
 | `leather.webp` | the seamless leather tile | Oracles' own (copied) |

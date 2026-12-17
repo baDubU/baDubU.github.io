@@ -795,7 +795,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -898,7 +913,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1169,8 +1185,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1181,8 +1201,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

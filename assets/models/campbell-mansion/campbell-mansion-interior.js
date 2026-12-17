@@ -1,7 +1,8 @@
 // The Alexander Campbell Mansion's rooms: wall finishes and furniture for three dates, used by campbell-mansion-model.js.
 //
 //   1866  Alexander Campbell's death (March 4, 1866), from Selina Campbell's Home Life and Reminiscences (1882), written in
-//         the house: the old parlor's wainscot, cornice and mantel "painted a sky-blue", the tall moon-dial clock in his
+//         the house: the old parlor white, its cornice, panels and mantel "a dark oak color" (sky-blue before; the date of the
+//         repainting, about 1840, is a GUESS), the tall moon-dial clock in his
 //         room, his bed facing the west window, "32 chairs" in the dining room (Bethany College). Only what a source
 //         names is shown; arrangements are GUESS.
 //   1979  The Historic American Buildings Survey photographs (Jack E. Boucher, August 1979): the old parlor (photo 7)
@@ -130,7 +131,7 @@ export function interiorMaterials(T) {
     inPlank: paint(0xffffff, T.plankPine, 0.8), inDamask: paint(0xffffff, T.damask, 0.85),
     inPlasterWhite: paint(0xf2eee4), inPlasterCream: paint(0xe9e0c9), inYellow: paint(0xe2bf62),
     inOchre: paint(0xc8a556), inLime: paint(0xeeeae0, T.rubble, 0.95), inLimeBrick: paint(0xf2eee6, T.brickPainted, 0.95),
-    inTeal: std({ color: 0x3aa3ad, roughness: 0.55 }), inSky: std({ color: 0x9cc2d6, roughness: 0.6 }),
+    inTeal: std({ color: 0x3aa3ad, roughness: 0.55 }), inOakPaint: std({ color: 0x5f3f25, roughness: 0.5 }),
     inBand: std({ color: 0x3a2a22, roughness: 0.5 }), inStencil: std({ map: T.stencil, roughness: 0.8 }),
     inTrim: std({ color: 0xf1ede2, roughness: 0.55 }), inCream: std({ color: 0xe8e0cc, roughness: 0.55 }),
     inMarble: std({ color: 0x3a3430, roughness: 0.3 }), inIron: std({ color: 0x27231f, roughness: 0.55, metalness: 0.5 }),
@@ -144,9 +145,10 @@ export function interiorMaterials(T) {
 // board ceiling (key) under the plaster one. A room missing from a date uses `base`.
 const FIN = {
   parlor: {        // Selina Campbell: "wainscoated and painted white; the cornice round the room, also the panel-work, below
-                   // the sur-base, with the mantel-piece, were painted a sky-blue". 1979: beaded boards, stencilled border,
+                   // the sur-base, with the mantel-piece, were painted a sky-blue"; faded, so "in place of the blue, a dark oak
+                   // color" (p. 48), undated: GUESS about 1840, so oak in 1866. 1979: beaded boards, stencilled border,
                    // board ceiling (HABS photo 7). Today: white boards, turquoise wainscot and mantel, a dark band (PHOTO)
-    1866: { wall: 'inBoardWhite', wain: [2.8, 'inSky', true], band: [0.45, 'inSky'], ceil: 'inBoardWhite' },
+    1866: { wall: 'inBoardWhite', wain: [2.8, 'inOakPaint', true], band: [0.45, 'inOakPaint'], ceil: 'inBoardWhite' },
     1979: { wall: 'inBoardCream', wain: [2.8, 'inCream', true], band: [0.4, 'inStencil'], ceil: 'inBoardWhite' },
     today: { wall: 'inBoardWhite', wain: [2.8, 'inTeal', true], band: [0.4, 'inBand'], ceil: 'inBoardWhite' },
   },
@@ -244,7 +246,7 @@ export function lineRooms(G, walls, rooms) {
 
 // ------------------------------------------------------------------ built-in fittings (every date)
 // The old parlor's glazed cupboard, in the recess north of the chimney (HABS photo 7; PHOTO), and its mantel (per date:
-// sky-blue 1866, white with a dark marble surround 1979, turquoise today): pilasters, a frieze with two lozenges.
+// dark oak color 1866, white with a dark marble surround 1979, turquoise today): pilasters, a frieze with two lozenges.
 export function fittings(G, D) {
   const g = G('fittings');
   {
@@ -302,7 +304,7 @@ export function furnish(G, D) {
   // --- the old parlor's mantel and firebox insert, per date
   for (const p of PERIODS) {
     const g = F(1, p);
-    mantel(g, { 1866: 'inSky', 1979: 'inTrim', today: 'inTeal' }[p], p === '1979' ? 'inMarble' : 'fuIron', 89.1, MF, 20.8, 28.1, -1);
+    mantel(g, { 1866: 'inOakPaint', 1979: 'inTrim', today: 'inTeal' }[p], p === '1979' ? 'inMarble' : 'fuIron', 89.1, MF, 20.8, 28.1, -1);
     // the arched cast-iron fireplace insert (HABS photo 7; PHOTO)
     g.addBuffer('inIron', new THREE.CircleGeometry(1.15, 18, 0, Math.PI).rotateY(-Math.PI / 2), new THREE.Matrix4().makeTranslation(89.05, MF + 2.0, 24.45));
     g.box('inIron', [89.03, MF, 23.3], [89.07, MF + 2.0, 25.6]);

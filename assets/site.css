@@ -324,7 +324,7 @@ main label { font-family: var(--font-ui); }
 .sx-results > li.sx-hit { display: flex; gap: 12px; padding: 12px 0; margin: 0; border-bottom: 1px dotted var(--rule); }
 .sx-results .sx-body { min-width: 0; flex: 1; overflow-wrap: anywhere; }
 .sx-results .sx-title { font-size: 1.08em; font-weight: 600; }
-.sx-results .sx-pic { width: 60px; height: 75px; object-fit: cover; border-radius: 3px; flex: none; background: var(--rule); }
+.sx-results .sx-pic { width: 60px; height: 75px; object-fit: cover; border-radius: 3px; flex: none; background: #cbc8c3; }
 .sx-results .sx-ex { margin: 4px 0 0; }
 .sx-results mark, mark.sx-mark { background: #f6e27a; color: #1a1a1a; padding: 0 1px; border-radius: 2px; }
 .sx-results .sx-pages, .sx-results .sx-subs { list-style: none; padding: 0; margin: 6px 0 0; }
@@ -625,7 +625,7 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 .tq-new:hover { color: var(--link-hover); }
 .tq-new:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tq-new { padding: 3px 0; }   /* a 24px-tall tap target in every style (it was 19-23px) */
-.q-links a:not(.q-permalink) { padding: 5px 0; }   /* Article · Wikipedia · Book: 24px-tall tap targets in every style (Old Standard TT is 15px tall at this size); inline padding keeps the line spacing (B-55) */
+.q-links a:not(.q-permalink) { padding: 5px 0; }   /* Bio · Wikipedia · Book: 24px-tall tap targets in every style (Old Standard TT is 15px tall at this size); inline padding keeps the line spacing (B-55) */
 .q-permalink { position: relative; display: inline-flex; vertical-align: -5px; padding: 4px; color: var(--muted); border-radius: 3px; }   /* 24x24 (B-55) */
 .q-permalink:hover, .q-permalink:focus-visible { color: var(--accent); background: var(--surface-2); }
 .q-permalink.copied::after { content: attr(data-msg); position: absolute; left: 50%; bottom: 125%; transform: translateX(-50%);
@@ -995,6 +995,17 @@ a.au-face:hover img { border-color: var(--accent); }
   .au-when { width: 2.9em; }
   .au-years .au-face-small { display: none; }               /* phones: year and title only; the name is in the line */
 }
+
+/* ---------- The whole list in plain links, for a reader without JavaScript (tools/plain_lists.py, 2026-12-16): the Library
+   and People. With JavaScript it is out of sight until library.js or people.js replaces it; if the list's data doesn't come
+   the script adds .plain-list-on, and if the script itself doesn't, the list shows by itself after 8 seconds */
+.plain-list ul { margin: 0 0 1.2em; padding-left: 1.2em; }
+.plain-list li { margin: 0 0 .35em; overflow-wrap: anywhere; }
+#pp-grid .plain-list ul { columns: 17em; column-gap: 2em; }
+@media (scripting: enabled) {
+  .plain-list:not(.plain-list-on) { height: 0; overflow: hidden; visibility: hidden; animation: plain-list-late 0s 8s forwards; }
+}
+@keyframes plain-list-late { to { height: auto; overflow: visible; visibility: visible; } }
 
 /* ---------- The Library (library.html, 2026-11-29; assets/library.js): the Audio & Video, Books and Lessons pages
    as one, in the Audio page's style (the au-* rules above). Two rows of the People page's chips: what, then how */
@@ -1958,7 +1969,8 @@ a.au-face:hover img { border-color: var(--accent); }
    3px padding), lit from the upper left like the binding (bright there, dark gilt at the lower right), a fine dark edge
    inside and out, and Oracles' pale glow round it */
 [data-theme^="oracles"] .face img, [data-theme^="oracles"] .place img, [data-theme^="oracles"] .place-blank {
-  background: conic-gradient(from 200deg, #fff0c4, #e6be7d 12%, #b29668 26%, #7e6642 42%, #6f5838 52%, #9a7a48 64%,
+  background: linear-gradient(#cbc8c3, #cbc8c3) content-box,   /* grey where the picture goes, until it loads; the gilt only in the 3px edge */
+    conic-gradient(from 200deg, #fff0c4, #e6be7d 12%, #b29668 26%, #7e6642 42%, #6f5838 52%, #9a7a48 64%,
     #d9b878 78%, #f6dfa2 90%, #fff0c4);
   box-shadow: inset 0 0 0 .6px rgba(40, 28, 14, .7), 0 0 0 1px #5e4a2e,
     0 0 calc(3 * var(--s)) calc(3 * var(--s)) rgba(255, 250, 232, .7);
@@ -2029,6 +2041,45 @@ a.au-face:hover img { border-color: var(--accent); }
   }
   [data-theme^="oracles"] main.wrap, [data-theme^="oracles"] main.wrap:has(.home-cols) { width: calc(100% - 50px); padding: 82px 0 82px; }
   [data-theme^="oracles"] main.wrap.mh-page { width: calc(100% - 50px); margin: 92px auto 82px; }
+}
+
+
+/* ---------- Living Oracles trials A-E (oraclesa to oraclese), 2026-12-16: Living Oracles (1) with
+   ornaments pressed into the empty leather between the inner frame and the page, above and below it. TRIAL: the owner
+   picks one, the rest go to archive/ (planning/STYLES.md). Every other rule is Living Oracles' own ([data-theme^="oracles"]).
+   The art is ChatGPT's, re-pressed by tools/oracles_bands.py (band-*.webp). Painted as the background of .lo-sides, so it
+   lies under the stains and the wear and never stretches with the plate. The bands are 121-191 mockup px from the
+   cover's top and 90-160 from its foot. The homepage has its title in the upper band, so only the lower one is used.
+   Phones (700px and less) show no ornaments. No hyphen in the names: the head script sends oracles-... to oracles. */
+[data-theme="oraclesa"], [data-theme="oraclesd"] {
+  --lo-band-l: url(/assets/oracles/band-spray-left.webp?v=41c553f104); --lo-band-r: url(/assets/oracles/band-spray-right.webp?v=fe80df9241);
+}
+[data-theme="oraclesa"], [data-theme="oraclesb"] {
+  --lo-band-top: url(/assets/oracles/band-fan-down.webp?v=6acc09cc06); --lo-band-foot: url(/assets/oracles/band-fan-up.webp?v=a2af698b81); --lo-band-h: 55;
+}
+[data-theme="oraclesc"] {
+  --lo-band-top: url(/assets/oracles/band-acanthus.webp?v=4258a689f3); --lo-band-foot: url(/assets/oracles/band-acanthus.webp?v=4258a689f3); --lo-band-h: 53;
+}
+[data-theme="oraclesd"] {
+  --lo-band-top: url(/assets/oracles/band-vine.webp?v=0ddd6db1a7); --lo-band-foot: url(/assets/oracles/band-vine.webp?v=0ddd6db1a7); --lo-band-h: 51;
+}
+[data-theme="oraclese"] {   /* the vine alone, the whole width of the band */
+  --lo-band-top: url(/assets/oracles/band-vine-long.webp?v=6f8711ca1b); --lo-band-foot: url(/assets/oracles/band-vine-long.webp?v=6f8711ca1b); --lo-band-h: 52;
+}
+@media (min-width: 701px) {
+  :is([data-theme="oraclesa"], [data-theme="oraclesb"], [data-theme="oraclesc"], [data-theme="oraclesd"], [data-theme="oraclese"]) .lo-sides {
+    --lo-band-tl: var(--lo-band-l, none); --lo-band-tr: var(--lo-band-r, none); --lo-band-tm: var(--lo-band-top);
+    background:
+      var(--lo-band-tl) calc(50% - 505 * var(--s)) calc(129 * var(--s)) / auto calc(54 * var(--s)) no-repeat,
+      var(--lo-band-tr) calc(50% + 505 * var(--s)) calc(129 * var(--s)) / auto calc(54 * var(--s)) no-repeat,
+      var(--lo-band-tm) 50% calc((156 - var(--lo-band-h) / 2) * var(--s)) / auto calc(var(--lo-band-h) * var(--s)) no-repeat,
+      var(--lo-band-l, none) calc(50% - 505 * var(--s)) calc(100% - 98 * var(--s)) / auto calc(54 * var(--s)) no-repeat,
+      var(--lo-band-r, none) calc(50% + 505 * var(--s)) calc(100% - 98 * var(--s)) / auto calc(54 * var(--s)) no-repeat,
+      var(--lo-band-foot) 50% calc(100% - (125 - var(--lo-band-h) / 2) * var(--s)) / auto calc(var(--lo-band-h) * var(--s)) no-repeat;
+  }
+  :is([data-theme="oraclesa"], [data-theme="oraclesb"], [data-theme="oraclesc"], [data-theme="oraclesd"], [data-theme="oraclese"]) body:has(.home-cols) .lo-sides {
+    --lo-band-tl: none; --lo-band-tr: none; --lo-band-tm: none;
+  }
 }
 
 
@@ -2452,7 +2503,9 @@ main > h1.nf-title { max-width: none; font-size: clamp(1.7rem, 4vw, 2.2rem); tex
 .jn-r-mid { stroke-width: 2; opacity: .9; } .jn-r-big { stroke-width: 3.4; opacity: .95; }
 .jn-lake { fill: color-mix(in srgb, #7fa6b8 34%, var(--surface-2)); stroke: var(--jn-water); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .jn-abroad { fill: color-mix(in srgb, var(--surface) 52%, var(--surface-2)); stroke: color-mix(in srgb, var(--muted) 62%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.jn-wing { font-family: var(--font-head); font-size: 1.5rem; margin: 26px 0 4px; } .jn-wing-note { margin: 0 0 12px; color: var(--muted); }
+/* the kind and its sentence on one line, "The Oregon Trail – Families bound for Oregon"; it wraps like a sentence on a phone (owner, 2026-12-16) */
+.jn-wing-head { margin: 26px 0 12px; } .jn-wing-head > * { display: inline; margin: 0; }
+.jn-wing { font-family: var(--font-head); font-size: 1.5rem; } .jn-wing-sep, .jn-wing-note { color: var(--muted); }
 .jn-seamless { stroke: color-mix(in srgb, var(--surface) 52%, var(--surface-2)); stroke-dasharray: none; }   /* no borders abroad: today's are not the ones they crossed */
 .jn-glyph { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: 1; stroke-linecap: round; }
 .jn-glyph { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--jn-g, 1)); }
@@ -2606,6 +2659,7 @@ a.jn-person { color: var(--link); } a.jn-person:hover span:last-child { text-dec
 @media print { .jn-notes::details-content { content-visibility: visible; block-size: auto; } .jn-controls, .jn-nav, .jn-log, .jn-zoom { display: none !important; } .jn-live .jn-stop, .jn-live .jn-chapter { display: block !important; } .jn-live .jn-left { position: static; } .jn-view { display: none; } .jn-live .jn-stop .jn-wide { display: block !important; } }
 /* the Journeys page */
 .jn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 1100px) { .jn-part { display: inline-block; } }   /* the second half of a title, after its colon: on a line of its own when both do not fit */
 .jn-card { display: grid; gap: 18px; } .jn-card h2 { font-size: 1.5rem; } .jn-card-map { display: block; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .jn-svg-small .jn-label { font-size: 13px; } .jn-svg-small .jn-words text { font-size: 9px; }
 .jn-faces { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 14px; } .jn-faces li { width: 92px; }   /* who went: named portraits */

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Rjo4usgW4ILdtq7SoSJFg6skNdVywju6+/wXEUcBXY=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6Rjo4usgW4ILdtq7SoSJFg6skNdVywju6+/wXEUcBXY=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Printing House, Bethany (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -262,11 +266,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
 <main class="content">
 
 <h1>The Printing House, Bethany</h1>
-<p class="lede cs-lede">For forty years Alexander Campbell was his own publisher, and the <cite>Millennial Harbinger</cite>
-went out from Bethany every month from 1830 to 1870. The site’s page shows the house at the end of the road south from the
-Bethany church building which “once served as the location where Alexander Campbell produced the Millennial Harbinger.”
-This model shows that house as it is photographed, and, as a reconstruction, as it might have looked as a printing
-office, with its presses and cases. Only the one photograph of it is known: the rest is labelled as a guess.</p>
+<p class="lede cs-lede">The <cite>Millennial Harbinger</cite> went out from Bethany every month from 1830 to 1870. This site’s page on the printing
+houses identifies the house at the end of the road south from the Bethany church building as a place where Alexander Campbell produced it. One
+photograph of the house is known, and no picture shows it in use as a printing office. The model shows it as photographed, and as it might have looked
+with presses and type cases, which is a guess.</p>
 
 <div class="cs-app" id="cs-app">
   <div class="cs-stage" id="cs-stage" data-mode="out">
@@ -338,10 +341,10 @@ office, with its presses and cases. Only the one photograph of it is known: the 
         <p class="cs-src">Robert Richardson, <cite>Memoirs of Alexander Campbell</cite>, vol. 2, pp. 50–51.</p></div></li>
       <li data-id="presses" data-pos="-1.5,6.5,-4.5" data-when="era=office" data-view="presses">
         <button type="button" class="cs-poi-go">Two iron hand presses</button>
-        <div class="cs-poi-text"><p>Richardson speaks of “presses.” The model gives the room two iron hand presses of the Washington
-        pattern, made in America from 1821 and the commonest press of the time. Each is shown between pulls: the carriage
-        run out toward the pressman, the parchment tympan raised and the frisket above it, the bar to the pressman’s
-        right. <span class="cs-guess">Which presses Campbell owned, and how many, is not recorded.</span></p>
+        <div class="cs-poi-text"><p>Richardson speaks of “presses,” <span class="cs-guess">without saying how many Campbell owned or of what
+        kind.</span> The model shows two iron hand presses of the Washington pattern, made in America from 1821 and the commonest press of the time.
+        Each is shown between pulls: the carriage
+        run out toward the pressman, the parchment tympan raised and the frisket above it, the bar to the pressman’s right.</p>
         <p class="cs-src">Richardson, <cite>Memoirs</cite>, vol. 2, p. 50.</p></div></li>
       <li data-id="cases" data-pos="-15.5,5,6.5" data-when="era=office" data-view="cases">
         <button type="button" class="cs-poi-go">The compositors’ frames</button>
@@ -400,8 +403,8 @@ office, with its presses and cases. Only the one photograph of it is known: the 
 <section class="cs-about">
   <h2>Historical Significance</h2>
   <p>Alexander Campbell reached his readers through the press. From a printing office on his own farm he issued the
-  <cite>Christian Baptist</cite> from 1823 to 1830, then the <cite>Millennial Harbinger</cite>, monthly from 1830 to 1870, along with his debates, his hymn book and his New Testament, <cite>The Living
-  Oracles</cite>. The post office he had set up at his house gave the village its name, Bethany, and the
+  <cite>Christian Baptist</cite> from 1823 to 1830, then the <cite>Millennial Harbinger</cite>, along with his debates, his hymn book and his New
+  Testament, <cite>The Living Oracles</cite>. The <cite>Harbinger</cite> outlived him: he died in 1866, and it ran until 1870. The post office he had set up at his house gave the village its name, Bethany, and the
   <cite>Harbinger</cite> carried that name across the country: the monthly was where the movement argued out its
   questions, reported its meetings and kept in touch.</p>
 
@@ -1242,7 +1245,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1345,7 +1363,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1616,8 +1635,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1628,8 +1651,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

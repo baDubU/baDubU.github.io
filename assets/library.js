@@ -473,6 +473,8 @@
     controls.hidden = false; render();
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }).catch(function () {
-    list.innerHTML = '<p>The Library\'s list could not be loaded. Try reloading the page.</p>';
+    var plain = list.querySelector('.plain-list');          // the build's plain list (tools/plain_lists.py), still there
+    if (plain) plain.classList.add('plain-list-on');
+    else list.innerHTML = '<p>The Library\'s list could not be loaded. Try reloading the page.</p>';
   });
 })();

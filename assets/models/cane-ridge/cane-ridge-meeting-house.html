@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PCEQFBK7BlUcosUebTdBMbH/a5OfxpVqhjakOrjUEh4=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PCEQFBK7BlUcosUebTdBMbH/a5OfxpVqhjakOrjUEh4=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cane Ridge Meeting House (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -415,7 +419,9 @@ the measured drawings the Historic American Buildings Survey made in 1934, and f
         <p class="cs-src">James R. Rogers, <cite>The Cane Ridge Meeting-House</cite> (1910), p. 56; Catharine C. Cleveland, <cite>The Great Revival in the West</cite> (1916), pp. 98–99; W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171. Which side of the house it stood on is a guess.</p></div></li>
       <li data-id="campfires" data-when="camp=on;shrine=off" data-pos="13,8.2,-100.5" data-view="out:34,12,-128:8,4,-96">
         <button type="button" class="cs-poi-go">Fires for light</button>
-        <div class="cs-poi-text"><p>At the Ohio meeting the light came from half a dozen raised platforms “set up on forks,” about five feet high, the timber covered with dirt, with fires built in the middle. At Cane Ridge there were camp-fires, with lamps and candles in the trees.</p>
+        <div class="cs-poi-text"><p>At Cane Ridge camp-fires lit the grounds at night, and lamps and candles hung in the trees. The raised platforms
+        shown here come from an account of a different meeting, in Warren County, Ohio. It had half a dozen of them “set up on forks,” about five feet
+        high, the timber covered with dirt, with fires built in the middle.</p>
         <p class="cs-src">W. C. Rogers, <cite>Recollections of Men of Faith</cite> (1889), pp. 170–171; Rogers (1910), p. 56. Their places here are a guess.</p></div></li>
       <li data-id="tents" data-when="camp=on;shrine=off" data-pos="-35,7.4,-83" data-view="out:-8,11,-112:-38,3,-80">
         <button type="button" class="cs-poi-go">Tents in streets</button>
@@ -539,7 +545,10 @@ the measured drawings the Historic American Buildings Survey made in 1934, and f
   <p>Adron Doran called Cane Ridge “the beginning point of the Restoration appeal.” Barton W. Stone came here to preach
   for the Presbyterians in 1796, and at his ordination in this house in 1798 he would accept the Westminster Confession
   only “so far as I see it consistent with the Word of God”: he had already decided that its doctrine of election and
-  predestination was not. The great revival of August 1801 gathered round the house. When the Synod of Kentucky put
+  predestination was not.</p>
+  <p>In August 1801 the crowds were far more than the house could hold. Families camped in tents set out in streets, and as many as seven ministers
+  preached at once in different parts of the grounds.</p>
+  <p>When the Synod of Kentucky put
   Stone and four other preachers out in 1803 for preaching against Calvinism, they met at Cane Ridge to form a
   presbytery of their own, the Springfield Presbytery, and the next year they dissolved it. The marker at the meeting
   house records: “Springfield Presbytery Dissolved And ‘Christian Church’ Launched June 28, 1804.” They called on all to
@@ -1447,7 +1456,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1550,7 +1574,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1821,8 +1846,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1833,8 +1862,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

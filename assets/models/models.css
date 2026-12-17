@@ -2,6 +2,10 @@
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }

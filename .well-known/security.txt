@@ -1,5 +1,5 @@
 # Found a problem with History of the Restoration Movement? Please tell the editor.
 Contact: https://www.therestorationmovement.com/contact.html
-Expires: 2027-11-11T00:00:00Z
+Expires: 2027-11-12T00:00:00Z
 Preferred-Languages: en
 Canonical: https://www.therestorationmovement.com/.well-known/security.txt

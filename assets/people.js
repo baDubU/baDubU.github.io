@@ -179,5 +179,9 @@
     if (na) na.textContent = all.length.toLocaleString(); if (nf) nf.textContent = faces.length.toLocaleString();
   }
   fetch('/data/people.json').then(function (r) { return r.json(); }).then(function (d) { people = d; counts(); render(); })
-    .catch(function () { grid.textContent = "Couldn't load the list. Please reload."; });
+    .catch(function () {
+      var plain = grid.querySelector('.plain-list');         // the build's plain list (tools/plain_lists.py), still there
+      if (plain) plain.classList.add('plain-list-on');
+      else grid.textContent = "Couldn't load the list. Please reload.";
+    });
 })();

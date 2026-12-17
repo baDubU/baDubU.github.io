@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s3W91Pqlqdeu02JSWpLYmRONqkgc92qxovgm7dHnBc0=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-s3W91Pqlqdeu02JSWpLYmRONqkgc92qxovgm7dHnBc0=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahorey Presbyterian Church, Ireland (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -263,7 +267,8 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
 
 <h1>Ahorey Church, Ireland</h1>
 <p class="lede cs-lede">Thomas Campbell preached in this country church near Rich Hill, County Armagh, from 1798 until he left for America in 1807. The stone walls are the old ones. The
-tower in front is his memorial, built in 1973. Choose “About 1900” to take the tower away and see the stone stair that once climbed to the gallery door.</p>
+tower in front is his memorial, built in 1973. Choose “About 1900” to take the tower away and see the stone stair that once climbed to the gallery
+door, as a photographer found it nearly a century after Campbell left.</p>
 
 <div class="cs-app" id="cs-app">
   <div class="cs-stage" id="cs-stage" data-mode="out">
@@ -305,12 +310,14 @@ tower in front is his memorial, built in 1973. Choose “About 1900” to take t
       <div class="cs-pane-body">
       <div class="cs-group cs-finishes cs-fx">
         <fieldset class="cs-seg" data-finish="time"><legend>Period</legend>
-          <button type="button" data-value="now" aria-pressed="true">Today</button>
+          <button type="button" data-value="now" aria-pressed="true">July 2011</button>
           <button type="button" data-value="old" aria-pressed="false">About 1900</button></fieldset>
         <fieldset class="cs-seg" data-finish="furniture"><legend>Furniture</legend>
           <button type="button" data-value="on" aria-pressed="true">Shown</button>
           <button type="button" data-value="off" aria-pressed="false">Hidden</button></fieldset>
-        <p class="cs-note">“Today” is July 2011. “About 1900” comes from one old picture of the outside. The inside is then a guess, apart from the place of the pulpit and the gallery’s outside door.</p>
+        <p class="cs-note">“July 2011” follows Scott Harp’s photographs of that month. “About 1900” follows one old picture of the outside; the inside
+        is then a guess, apart from the place of the pulpit and the gallery’s outside door. Neither shows the church as it was when Thomas Campbell
+        came in 1798.</p>
       </div>
       </div>
     </section>
@@ -347,7 +354,11 @@ tower in front is his memorial, built in 1973. Choose “About 1900” to take t
         <div class="cs-poi-text"><p>“To the glory of God and in memory of Alexander Campbell once a member of this Congregation and co-founder, with his Father and others, of the Christian Churches (Disciples) in America.” The World Convention of Churches of Christ gave it in 1961. The glass here is Scott Harp’s photograph. Its border and bars match the east window nearest the pulpit in another of the photographs, so that is where it is shown.</p><p class="cs-src">Scott Harp’s photographs of July 2011, on <a href="https://www.therestorationmovement.com/_international/ireland/ahorey.htm">the Ahorey page</a>.</p></div></li>
       <li data-id="news" data-pos="-2.16,4.16,10.4" data-view="out:-27,6,48:2,10,0">
         <button type="button" class="cs-poi-go">News of a brother’s death</button>
-        <div class="cs-poi-text"><p>One Lord’s Day Thomas Campbell “was just about to enter the meeting-house” when a messenger brought word of a brother’s death. Richardson tells how he bore it.</p><p class="cs-src">Robert Richardson, <a href="https://www.therestorationmovement.com/books/memoirs-of-alexander-campbell-richardson-1897.pdf#page=36"><cite>Memoirs of Alexander Campbell</cite></a>, vol. 1.</p></div></li>
+        <div class="cs-poi-text"><p>One Lord’s Day Thomas Campbell “was just about to enter the meeting-house” when a messenger came in haste from
+        Newry. His youngest brother, Enos, had been killed in the night by a fall into an open excavation in the street. Campbell went in and led the
+        whole service, sermon and all. Then he set out for Newry, where he found his father grieving “as David over Absalom.”</p><p
+        class="cs-src">Robert Richardson, <a href="https://www.therestorationmovement.com/books/memoirs-of-alexander-campbell-richardson-1897.pdf#page=36"><cite>Memoirs of Alexander
+        Campbell</cite></a>, vol. 1, pp. 44–45.</p></div></li>
       <li data-id="yardp" data-part="y_graves" data-pos="-30,3,10" data-view="yard">
         <button type="button" class="cs-poi-go">The churchyard</button>
         <div class="cs-poi-text"><p>“A country churchyard, neatly kept, surrounds the ancient structure.” The stones here stand only roughly as in the photographs, and no names are shown.</p><p class="cs-src">M. M. Davis, <a href="https://www.therestorationmovement.com/books/restoration-movement-davis-1913.pdf#page=89"><cite>The Restoration Movement</cite></a> (1913), p. 71. Scott Harp’s photographs of July 2011, on <a href="https://www.therestorationmovement.com/_international/ireland/ahorey.htm">the Ahorey page</a>.</p></div></li>
@@ -1229,7 +1240,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1332,7 +1358,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1603,8 +1630,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1615,8 +1646,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

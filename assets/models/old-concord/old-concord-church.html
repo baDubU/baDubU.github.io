@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zUPNGbIgosX7qrMsK7aVtlW6F5xmUkOswaw5/Kvud3g=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zUPNGbIgosX7qrMsK7aVtlW6F5xmUkOswaw5/Kvud3g=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Old Concord Church (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -348,7 +352,9 @@ church here is worked out from two photographs of its front; the log house is a 
         <div class="cs-poi-text"><p>A county history calls this “a large, commodious frame,” built at a cost of $12,000. Nothing else about the inside is recorded: the pews, pulpit, floor and ceiling are guesses.</p><p class="cs-src">History of Bourbon, Scott, Harrison and Nicholas Counties, quoted on the site’s page. The furnishings are a guess.</p></div></li>
       <li data-id="log" data-when="building=log" data-pos="-10,6,15.2" data-view="out:16,7,60:-4,6,8">
         <button type="button" class="cs-poi-go">The log house</button>
-        <div class="cs-poi-text"><p>“The meetinghouse was erected in 1793 on the lands of John Fowler.” The site’s page says that it was “similar to what was built at Cane Ridge.” Here it has Cane Ridge’s plan, about 49 by 30 feet, without the offsets or the gallery. It stood for sixty-seven years.</p><p class="cs-src">C. C. Ware, Barton Warren Stone, p. 69, and the site’s page. The form is a guess.</p></div></li>
+        <div class="cs-poi-text"><p>“The meetinghouse was erected in 1793 on the lands of John Fowler.” The site’s page says that it was “similar to what was built at Cane Ridge.” No
+        measurements of it are known. The model borrows its size, about 49 by 30 feet, from Cane Ridge, and leaves out the offsets and the gallery.
+        Even the spot where it stood is uncertain. The log house lasted sixty-seven years.</p><p class="cs-src">C. C. Ware, Barton Warren Stone, p. 69, and the site’s page. The form is a guess.</p></div></li>
       <li data-id="stone" data-when="building=log" data-pos="0,6,-11" data-view="in:0,4,0,2">
         <button type="button" class="cs-poi-go">Barton W. Stone</button>
         <div class="cs-poi-text"><p>Stone was ordained pastor of Concord and Cane Ridge on October 4, 1798. Asked whether he accepted the Presbyterian confession of faith, he answered, “I do as far as I can see it consistent with the Word of God.” The high stand under a window follows frontier custom; this one is a guess.</p><p class="cs-src">The site’s Barton W. Stone page. The stand is a guess.</p></div></li>
@@ -394,10 +400,10 @@ church here is worked out from two photographs of its front; the log house is a 
 
 <section class="cs-about">
   <h2>Historical Significance</h2>
-  <p>Concord was the other half of Barton W. Stone’s first charge. He was ordained over the two
-  congregations in 1798, and from them he went into the revival of 1801 and, in 1804, out of the Presbyterian church to be a
-  Christian only. A communion at Concord in June 1801 drew about 4,000 people, weeks before the far larger meeting at Cane Ridge.
-  The historical marker in Carlisle names the Presbyterian pastors who served here, John Rankin and Robert Finley
+  <p>In June 1801 about 4,000 people came to Concord for a communion. No house could hold them, and the Lord’s Supper was served in a tent in a
+  neighboring grove, weeks before the far larger meeting at Cane Ridge. Barton W. Stone had been pastor of both congregations since 1798. In 1804 he
+  left the Presbyterian church, to be a Christian only.</p>
+  <p>The historical marker in Carlisle names the Presbyterian pastors who served here, John Rankin and Robert Finley
   among them.</p>
   <p>The Christian Church took over the house in 1851, and in 1860 replaced the logs with a frame church that cost $12,000. It served
   for about a century. After a storm destroyed it, its members joined churches in Carlisle, and the wood closed
@@ -1255,7 +1261,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1358,7 +1379,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1629,8 +1651,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1641,8 +1667,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

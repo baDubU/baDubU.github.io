@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7XyC5rjV6JFLMMibHnKuLZTFEdHnw3YhwrPajuy+lIE=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7XyC5rjV6JFLMMibHnKuLZTFEdHnw3YhwrPajuy+lIE=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upper Spencer Meetinghouse (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -359,7 +363,9 @@ building were found: its shape here is worked out from five photographs, and mos
         <div class="cs-poi-text"><p>A low wing with its own door stands against the right side. The photographs show only its front and the near slope of its roof, so its depth is a guess. Its date is not recorded.</p><p class="cs-src">The site’s photographs (2011).</p></div></li>
       <li data-id="pulpit" data-pos="0,4.2,-16" data-view="in:0,-9.6,0,-8">
         <button type="button" class="cs-poi-go">“Raccoon” John Smith’s pulpit</button>
-        <div class="cs-poi-text"><p>The site’s page calls this the “Old Pulpit Lectern Used By ‘Raccoon’ John Smith Still Used Today.” Smith’s preaching for the church, from 1817 until 1832, was in the earlier house, so if he used it there it was carried up the hill to this one.</p><p class="cs-src">The site’s photograph and caption; the video of a talk given at the pulpit. Sizes judged against the speaker.</p></div></li>
+        <div class="cs-poi-text"><p>That Smith used it rests on the caption of the site’s photograph: “Old Pulpit Lectern Used By ‘Raccoon’ John Smith
+        Still Used Today.” He preached for this church from 1817 until 1832, in the earlier house. If he used it in those years, it was carried up the
+        hill to this one.</p><p class="cs-src">The site’s photograph and caption; the video of a talk given at the pulpit. Sizes judged against the speaker.</p></div></li>
       <li data-id="recess" data-pos="0,8,-21.9" data-view="in:0,0,0,3">
         <button type="button" class="cs-poi-go">The wall behind the pulpit</button>
         <div class="cs-poi-text"><p>In the video the wall behind the pulpit turns at two upright edges, read here as a shallow recess with slanting sides. A dark chair with a spindled back stands on each side.</p><p class="cs-src">The site’s video. The depth of the recess is a guess.</p></div></li>
@@ -401,8 +407,8 @@ building were found: its shape here is worked out from five photographs, and mos
   <h2>Historical Significance</h2>
   <p>The church at Spencer Creek was formed about 1800 by Moses Bledsoe and John Bice “on the basis of the Scriptures as the
   only creed of the Christian.” John Smith came to it in 1817 at Jeremiah Vardeman’s invitation, one of four Baptist
-  churches he began with in Montgomery County. It was here in March 1822 that he told his hearers he could no longer find
-  his way in the Calvinism he had been taught, and in time he led the church to take the Bible alone as its authority. He
+  churches he began with in Montgomery County. In March 1822, in the wooden meetinghouse across the creek, he told the church that he could no longer
+  find his way in the Calvinism he had been taught, and in time he led the church to take the Bible alone as its authority. He
   preached for it until 1832, when he and John Rogers were sent out together to unite the Reformers and Barton W. Stone’s
   Christians.</p>
   <p>This is not the house Smith preached in during those years. Scott Harp, speaking in the building, said that the church
@@ -1255,7 +1261,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1358,7 +1379,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1629,8 +1651,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1641,8 +1667,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

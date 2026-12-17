@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/85zWVdTX3dwu4c4eS1hvbrspbx0pO1lOc4/h0T1lI=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/85zWVdTX3dwu4c4eS1hvbrspbx0pO1lOc4/h0T1lI=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harman&#x27;s Blockhouse, Kentucky (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -263,10 +267,11 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
 
 <h1>Harman’s Blockhouse</h1>
 <p class="lede cs-lede">In the winter of 1787–88 about twenty-five Virginians built this log fort near the Big Sandy River in eastern Kentucky. Matthias
-Harman led them. With him were his wife’s brothers Henry Skaggs, the Long Hunter, and James Skaggs, who had helped to found one of the first
-Baptist churches in Kentucky. Within about a year it was burned. This is a reconstruction, from a description printed in 1910.</p>
+Harman led them. With him were his wife’s brothers Henry Skaggs, the Long Hunter, and James Skaggs, who by tradition had helped to found one of the
+first Baptist churches in Kentucky. The fort was burned in the winter of 1788–89, and a second blockhouse went up on the same spot about a year later.
+This is a reconstruction of the first, from a description printed in 1910.</p>
 
-<div class="cs-viewer" id="cs-viewer">
+<div class="cs-app" id="cs-app">
   <div class="cs-stage" id="cs-stage" data-mode="out">
     <canvas id="cs-canvas" tabindex="0" aria-label="3D model of Harman’s blockhouse. Use the buttons below it to move round and inside."></canvas>
     <div class="cs-hotspots" id="cs-hotspots"></div>
@@ -415,15 +420,35 @@ Baptist churches in Kentucky. Within about a year it was burned. This is a recon
 
 <section class="cs-about">
   <h2>Historical Significance</h2>
-  <p>No church is known to have met in this fort. It belongs here through the family that built it.</p>
+  <p>No church is known to have met in this fort. Its link to the Restoration Movement runs through Matthias Harman’s brother-in-law, James Skaggs. By
+  a tradition that the Baptist historian <a href="https://www.therestorationmovement.com/_states/kentucky/spencer,jh.htm">J. H. Spencer</a> set down, Skaggs helped <a
+  href="https://www.therestorationmovement.com/_states/alabama/lynn.htm">Benjamin Lynn</a> to constitute a church at South Fork of Nolin. Lynn later joined <a
+  href="https://www.therestorationmovement.com/_states/kentucky/stone.htm">Barton W. Stone</a>’s Christians.</p>
+  <p>About five years after that church began, Skaggs came to the Big Sandy with his brother Henry and their brother-in-law Matthias Harman.
+  William Elsey Connelley calls Harman’s Station “the first settlement made in Eastern Kentucky.”</p>
+  <p>It was here that Jennie Wiley, after about eleven months a captive, called across the river for help and was brought over to safety. The fort was besieged, given up
+  and burned, but settlers returned in the winter of 1789–90 and built again where it had stood. The settlement “was never again broken up,” Connelley wrote. In
+  Johnson County, where he places the fort, the Blockhouse Bottom Church of Christ has its name today.</p>
+  <h3>Why Blockhouses Mattered</h3>
+  <p>A blockhouse let families live where there was no army to guard them. A frontier fort was “not only a place of defence, but the residence of a small number of
+  families belonging to the neighborhood,” wrote the Virginia historian Lewis Preston Summers, who drew on Joseph Doddridge. The upper story stood out over the
+  lower one, so that no enemy could shelter against the wall. The walls were made bullet-proof, without “a shingle, nail, or spike of iron, because such things were
+  not to be had.” Large forts had a blockhouse at each corner. In some places “a single block-house, with a cabin or two, constituted the whole fort.”</p>
+  <p>Towns and churches grew up from such places. Lexington, Kentucky, began with a blockhouse, built about the first of April 1779. Fifty-three years later Stone’s
+  Christians and the Reformers united there, at the <a href="https://www.therestorationmovement.com/_states/kentucky/hillstreet.htm">Hill Street church</a>. At Columbia, on the Ohio River near Cincinnati,
+  the first settlers had to live for years “mostly in forts and block-houses.” The Baptists among them had no preacher, so “they set up a meeting among themselves,
+  which they conducted by turns.” In 1790 they became a church.</p>
+  <p>At least one later preacher knew that life at first hand. <a href="https://www.therestorationmovement.com/_states/indiana/martindale.htm">Elijah Martindale</a>, of the Restoration Movement in Indiana,
+  remembered settlers building one around his father’s cabin after the battle of Tippecanoe, and two or three families moving in. “We soon found this to be a
+  very unhappy way of living,” he wrote.</p>
   <h3>Harman, Skaggs and Lynn</h3>
   <p>Matthias Harman (about 1736–1832) married Lydia Skaggs. An old neighbor, William Ratliff, swore in 1836 that Lydia, “wife of Mathias Harman,” was a
   sister of Henry and James Skaggs, and the Harman family’s own genealogy names her too. Harman was therefore brother-in-law to <a
   href="https://www.therestorationmovement.com/_states/kentucky/skaggs,james.htm">Pastor James Skaggs, Jr.</a></p>
-  <p>In the summer of 1782, by the tradition that the Baptist historian <a href="https://www.therestorationmovement.com/_states/kentucky/spencer,jh.htm">J. H. Spencer</a> set down, Skaggs and <a
-  href="https://www.therestorationmovement.com/_states/alabama/lynn.htm">Benjamin Lynn</a> constituted the church at South Fork of Nolin (No-Lynn), in what is now LaRue County. Lynn baptized
-  seven people there, guarded to the water by armed men. “If this account be true,” Spencer wrote, “it is probable that these were the first persons baptized in
-  Kentucky.” Lynn later joined <a href="https://www.therestorationmovement.com/_states/kentucky/stone.htm">Barton W. Stone</a>’s Christians and gathered a Christian church at Huntsville, Alabama.</p>
+  <p>Spencer’s tradition puts the beginning of the South Fork church, at Nolin (No-Lynn) in what is now LaRue County, in the summer of 1782. Lynn
+  baptized
+  seven people there, guarded to the water by armed men. “If this account be true,” Spencer wrote, “it is probable that these were the first persons baptized
+  in Kentucky.” After he joined Stone’s Christians, Lynn gathered a Christian church at Huntsville, Alabama.</p>
   <p>The families were joined again by marriage. Nancy Skaggs, daughter of <a href="https://www.therestorationmovement.com/_states/kentucky/skaggs,henry.htm">Henry Skaggs</a> and niece of Lydia Harman,
   married Peter DeSpain. A family researcher wrote in 1967 that Peter was a brother of <a href="https://www.therestorationmovement.com/_states/alabama/despain,marshall.htm">Marshall DeSpain</a>, who married
   Lynn’s daughter <a href="https://www.therestorationmovement.com/_states/texas/despain,rachel.htm">Rachel</a>. Rachel’s grandsons <a href="https://www.therestorationmovement.com/_states/texas/addison_clark.html">Addison</a> and <a
@@ -485,7 +510,14 @@ Baptist churches in Kentucky. Within about a year it was burned. This is a recon
   <ul class="cs-sources">
     <li>William Elsey Connelley, <cite>The Founding of Harman’s Station</cite> (1910): the blockhouse, <a href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=97">pp. 67–68</a>; the Cherokee claim, <a
     href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=21">p. 9</a>; the fight, <a href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=36">pp. 28–31</a>; the settlers, p. 65; Mrs. Wiley’s escape, <a href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=106">pp. 73–76</a>; the stockade and the
-    burning, <a href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=111">p. 77</a>.</li>
+    burning, and the return, <a href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=111">p. 77</a>; the first settlement, <a
+    href="https://www.therestorationmovement.com/books/harmans-station-connelley-1910.pdf#page=98">p. 68</a>.</li>
+    <li>Lewis Preston Summers, <cite>History of Southwest Virginia</cite> (1903), <a href="https://www.therestorationmovement.com/books/history-of-southwest-virginia-summers-1903.pdf#page=113">p. 105</a>, after
+    Joseph Doddridge, on frontier forts.</li>
+    <li>Robert H. Bishop, <cite>An Outline of the History of the Church in the State of Kentucky</cite> (1824), <a
+    href="https://www.therestorationmovement.com/books/history-of-the-church-in-kentucky-bishop-1824.pdf#page=168">“Churches in Lexington”</a>; David Benedict, <cite>A General History of the Baptist
+    Denomination in America</cite>, vol. 2 (1813), <a href="https://www.therestorationmovement.com/books/general-history-baptists-benedict-v2-1813.pdf#page=263">p. 259</a>, on Columbia; <cite>Autobiography
+    of Elder Elijah Martindale</cite> (1892), <a href="https://www.therestorationmovement.com/books/autobiography-of-elijah-martindale-1892.pdf#page=18">pp. 2–3</a>.</li>
     <li>John Newton Harman, Sr., <cite>Harman Genealogy (Southern Branch)</cite> (Richmond, Virginia: W. C. Hill, 1925), pp. 135, 166, 243–244 and 268.</li>
     <li>J. H. Spencer, <cite>A History of Kentucky Baptists</cite> (1886), on South Fork church; quoted on the site’s <a href="https://www.therestorationmovement.com/_states/alabama/lynn.htm">Benjamin Lynn</a> page.</li>
     <li>William Ratliff, deposition, April 27, 1836, and John Hanks, quoted in “The 235 Year Correction: Mathias Harman and His First Settlement,” Pike County Historical
@@ -1297,7 +1329,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1400,7 +1447,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1671,8 +1719,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1683,8 +1735,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();

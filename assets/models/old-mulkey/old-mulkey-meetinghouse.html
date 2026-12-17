@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1U0eCo2Tv0XR+3nOLwIla4BewbXHqPyH9pqkOq0AtnQ=' 'sha256-Q22erEi0Px40o3a9b/o0NuxqX61ASaqVwPRnkigDFJU=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1U0eCo2Tv0XR+3nOLwIla4BewbXHqPyH9pqkOq0AtnQ=' 'sha256-ugjuOTns5XBH96PN42ASmlbw+0cpYlEDFZa+Dw+r3wA=' data:; style-src 'unsafe-inline'; font-src data:; img-src data: blob: https://www.therestorationmovement.com https://therestorationmovement.com; connect-src data: blob:; form-action 'none'; object-src 'none'; base-uri 'none'">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Old Mulkey Meetinghouse (3D model)</title>
@@ -230,6 +230,10 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
    for the same buttons and layout; this file adds what the larger models need. */
 /* more finish switches than the study's six: as many columns as fit, each at least 150 px */
 .cs-app .cs-finishes.cs-fx { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* a note among the switches runs the full width under them, not down one narrow column (B-179) */
+.cs-app .cs-finishes.cs-fx > .cs-note { grid-column: 1 / -1; }
+/* a switch worked only by the period buttons above it is marked hidden: keep it so (.cs-seg's display: grid showed it, B-178) */
+.cs-app .cs-seg[hidden] { display: none; }
 /* the measured drawings under the model */
 .cs-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 16px 0 6px; padding: 0; list-style: none; }
 .cs-sheets li { margin: 0; }
@@ -262,9 +266,9 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
 <main class="content">
 
 <h1>Old Mulkey Meetinghouse</h1>
-<p class="lede cs-lede">The Mill Creek Baptist Church built this log meetinghouse in 1804, “fifty feet long, thirty feet wide …
-with five windows and three doors,” in the shape of a cross with twelve corners. Here in 1809 John Mulkey led most of the
-congregation out of the Baptist fold. No measured drawings exist; the model is built from the church’s own description,
+<p class="lede cs-lede">The Mill Creek Baptist Church built this log meetinghouse in 1804, in the shape of a cross, with twelve corners and three
+doors. On November 18, 1809, about 150 of its members followed John Mulkey out of the west door, and out of the Baptist fold. About fifty left by the
+east door and stayed Baptists. No measured drawings were found; the model is built from the church’s own description,
 the National Register nomination and photographs.</p>
 
 <div class="cs-app" id="cs-app">
@@ -337,8 +341,8 @@ the National Register nomination and photographs.</p>
         <p class="cs-src">National Register nomination (1973); the site’s history of the meetinghouse.</p></div></li>
       <li data-id="westdoor" data-pos="-25.1,3.3,-3" data-view="out:-54,8,-12:-25,4,-3">
         <button type="button" class="cs-poi-go">“Follow me out the west door”</button>
-        <div class="cs-poi-text"><p>“Now all you who believe as I do, follow me out the west door.” It was Saturday morning, November
-        18, 1809, and the congregation of some two hundred had gathered here for the last time.</p>
+        <div class="cs-poi-text"><p>“Now all you who believe as I do, follow me out the west door.” It was Saturday morning, November 18, 1809, and
+        the two hundred or so members of Mill Creek had met here for the last time as one congregation.</p>
         <p><a href="https://www.therestorationmovement.com/quotes.html#BQ238">See this on the Quotes page</a></p>
         <p>The quarrel was over Calvinism. Mill Creek was a Baptist church that held, “with reservations,” the Calvinist
         Philadelphia Confession of Faith. Preaching on John 10 in the home of William Sims, Mulkey was “making a strong plea for
@@ -1291,7 +1295,22 @@ const hots = $$('#cs-poi li[data-pos]').map((li, i) => {
   };
   btn.addEventListener('click', () => open(true));
   h.go?.addEventListener('click', () => { showStage(); open(true); });
+  h.open = open;
   return h;
+});
+// <a data-poi="id"> anywhere in the page's words goes to that point of interest, as its button in the list does (Wilmeth's
+// "Stop that!", 2026-12-16). Its href is the page with ?poi=id, so it works as an ordinary link too.
+document.addEventListener('click', (e) => {
+  // a card's link to a section below the model: full screen is left first, or nothing would be seen to happen
+  const below = full.on() && e.target.closest?.('.cs-app a[href^="#"]');
+  if (below) { $('.cs-exit-full').click(); setTimeout(() => $(below.getAttribute('href'))?.scrollIntoView(), 400); return; }
+  const a = e.target.closest?.('a[data-poi]');
+  const h = a && !e.ctrlKey && !e.metaKey && !e.shiftKey && hots.find((x) => x.li.dataset.id === a.dataset.poi);
+  if (!h) return;
+  e.preventDefault();
+  showStage();
+  h.open(true);
+  canvas.focus({ preventScroll: true });
 });
 // The limits of the camera take in every view the page offers: a view whose aim lay outside orbit.box was pulled round to
 // the box's edge as it arrived, and what it was to show slid out of the picture (Horse Hollow's log heaps, 2026-12-14).
@@ -1394,7 +1413,8 @@ function hint() {
       swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
-  el.textContent = (how === 'mouse' && C.hint[mode]) || text[how];
+  const said = (how === 'mouse' && C.hint[mode]) || text[how];
+  el.textContent = doors.length ? said : said.replace(/ · [^·]*to step inside$/, '');   // outside only (Monmouth): no door to offer (B-179)
   stage.classList.toggle('cs-touch', touchOnly);
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
@@ -1665,8 +1685,12 @@ for (const k of FINISHES) {
 }
 setToggle('cut', q.get('cut') === '1');
 setToggle('labels', q.get('labels') !== '0');
-const startView = parseView(q.get('view')) || namedView('outside');
+// ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
+const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
+if (poi && !q.get('view')) showIn(poi);
+const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
+else if (poi) viewName = null;
 if (startView.mode === 'in') {
   const d = nearestDoor(startView.pos, true, startView.pos.y);
   if (d) setDoor(d, d.open);
@@ -1677,8 +1701,7 @@ if (startView.mode === 'in') {
 }
 if (startView.cut) setToggle('cut', true);
 if (q.get('door') === 'open') for (const d of doors) setDoor(d, d.open);
-const poi = q.get('poi');
-if (poi) { const h = hots.find((x) => x.li.dataset.id === poi); if (h) showCard(h); }
+if (poi) showCard(poi);
 if (KEEP) addContactShadow();
 if (KEEP && QUALITY === 'high') upgrader.all();
 resize();
