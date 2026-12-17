@@ -342,7 +342,10 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 /* ---------- footer */
 .site-footer { background: var(--nav-bg); color: var(--nav-ink); font: 13px var(--font-ui); padding: 6px 0; opacity: .95; }
 .site-footer p { margin: 0; text-align: center; }
-.build-mark { cursor: help; opacity: .7; margin-left: .15em; font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", serif; }
+.build-mark { cursor: help; opacity: .7; margin-left: .15em; }
+/* an open book drawn in the footer's ink: the book character (U+1F56E) it replaced showed as an empty box on iPhones,
+   which have no font with it (2026-12-17) */
+.bm-book { display: inline-block; vertical-align: -2px; }
 .build-mark:hover, .build-mark:focus { opacity: 1; }
 .build-mark { position: relative; display: inline-block; }
 .build-mark::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
@@ -493,6 +496,10 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
   align-content: start; padding-top: 12px;
   visibility: hidden; opacity: 0; transition: opacity .5s ease, visibility 0s linear .5s; }
 .slide[data-active] { visibility: visible; opacity: 1; transition: opacity .5s ease; }
+/* phones: the box fits the slide showing instead (owner, 2026-12-17: "That rule doesn't have to apply on mobile"). The
+   portrait slides run three across and downward there, about 1000px tall, which would leave the other slides ~600px
+   of empty space; only the closing words and the footer sit below it */
+@media (max-width: 700px) { .slide:not([data-active]) { display: none; } }
 .slide-media { height: 260px; }
 @media (prefers-reduced-motion: reduce) { .slide, .slide[data-active] { transition: none; } }
 .slide-media { display: flex; justify-content: center; align-items: center; min-height: 180px; background: var(--surface-2); border-radius: var(--radius); padding: 10px; }
@@ -793,6 +800,11 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
     margin-right: -20px; padding-right: 20px; }
   .face-list li { flex: 0 0 82px; scroll-snap-align: start; }
   .face-name, .face-dates { font-size: 14px; }   /* phones: the 82px portraits */
+  /* the homepage slideshow's portrait slides wrap three across and run downward, as on the People page (owner,
+     2026-12-17): the swiping row cut the last portrait in half at the screen's edge and left half the box empty */
+  .slide-faces .face-list, [data-theme] .slide-faces .face-list { display: grid; grid-template-columns: repeat(3, 1fr);
+    overflow: visible; margin-right: 0; padding-right: 0; gap: 14px 8px; }
+  .slide-faces .face-list li, [data-theme] .slide-faces .face-list li { flex: none; }
 }
 
 /* ---------- People page (people.html): browse everyone by portrait */
@@ -1844,6 +1856,7 @@ a.au-face:hover img { border-color: var(--accent); }
   [data-theme^="oracles"] .home-cols { gap: 14px; }
   [data-theme^="oracles"] .tq-text { max-width: none; }
   [data-theme^="oracles"] .face img { max-width: 78px; }
+  [data-theme^="oracles"] .pp-mono { max-width: 78px; }   /* initials (no portrait known) the size of the portraits beside them (2026-12-17) */
   [data-theme^="oracles"] .face-list { gap: 10px 12px; }
   [data-theme^="oracles"] .face-list li { flex-basis: 88px; }
   [data-theme^="oracles"] main.wrap.mh-page { width: calc(100% - 30px); margin: 52px auto 54px; padding: 16px 16px 24px; }
@@ -2689,3 +2702,5 @@ a.beta-badge, a.beta-badge:link, a.beta-badge:visited, a.beta-badge:hover {
 }
 .nav-bar-mobile .mobile-search + .beta-badge { margin: 0 8px; }
 @media (max-width: 860px) { .nav-beta { margin-left: 0; padding: 8px 16px 0; } }
+/* phones: the phone bar already shows the label, so the open menu doesn't repeat it (2026-12-17) */
+@media (max-width: 860px) { body:has(.nav-bar-mobile .beta-badge) .nav-beta { display: none; } }

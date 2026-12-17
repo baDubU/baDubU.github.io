@@ -86,7 +86,8 @@
     if (more) { var link = slides[k].querySelector('.slide-more-row a'); more.innerHTML = link ? link.outerHTML : ''; }
     title.textContent = slides[k].getAttribute('data-title') || '';
   }
-  // The box keeps one size on every slide (owner, 2026-12-14): the slides are stacked in one grid cell (site.css), and
+  // The box keeps one size on every slide (owner, 2026-12-14; on computers only since 2026-12-17, phones fit each slide):
+  // the slides are stacked in one grid cell (site.css), and
   // the heading is held at the height of its tallest title (some titles wrap to two lines), measured again on resize.
   var titles = box.querySelector('.curated-titles');
   function fitHead() {
