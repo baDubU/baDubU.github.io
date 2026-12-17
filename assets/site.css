@@ -574,6 +574,9 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 .tq-recorded { display: block; color: var(--muted); }
 /* held back until site.js has put in the random quote (see the inline script after the panel) */
 .tq-wait .tq-body, .tq-wait .tq-faces { visibility: hidden; }
+/* Refresh (I-191): the quote and its portraits fade out and the next fade in (site.js); none under reduced motion */
+@media (prefers-reduced-motion: no-preference) { .tq-body, .tq-faces { transition: opacity .15s ease; } }
+.tq-fading .tq-body, .tq-fading .tq-faces { opacity: 0; }
 @media (max-width: 560px) {
   .tq-faces { top: -22px; right: 12px; }
   .tq-speaker img, .tq-speaker .tq-init { width: 50px; height: 50px; }

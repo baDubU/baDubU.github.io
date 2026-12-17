@@ -137,7 +137,10 @@
 })();
 
 // Today's Quote ("Words Fitly Spoken"): a quote at random on each page load, like the column pairs, never the same one
-// twice running in a tab. Its "Refresh" button reloads the whole page, so the columns and the rest change with it.
+// twice running in a tab. Its "Refresh" button (I-191, 2026-12-17, owner's pick: option 2) no longer reloads the page:
+// it fades in another quote, the box growing or shrinking smoothly to fit it (always shown in full), and sends the
+// "trm-refresh" event, on which the epigraph, the engraving and the margin columns are picked again too: what a reload
+// changed, without the flash or the jump to the top. One quote at a time, at random: no going back or through the list.
 // The list is data/quotes.json (written by the build from planning/quotes/bank/). The quote written into the page (for
 // visitors without JavaScript) is held back by .tq-wait until the random one is in, so it doesn't flash up first.
 (function () {
@@ -153,7 +156,7 @@
     if (d.w) links.push('<a href="' + esc(d.w) + '" rel="noopener">Wikipedia</a>');
     if (d.b) links.push('<a href="' + esc(d.b) + '">Book</a>');
     links.push(permalink);
-    links.push('<button type="button" class="tq-new" title="Reload the page for another quote">Refresh</button>');   // Bio · Book · Quotes · Refresh
+    links.push('<button type="button" class="tq-new" title="Another quote">Refresh</button>');   // Bio · Book · Quotes · Refresh
     var src = d.src ? ', <cite>' + esc(d.src) + '</cite>' : '';
     body.innerHTML = '<blockquote class="tq-text"><p>' + esc(d.q) + '</p></blockquote>' +
       '<p class="tq-attrib">— ' + esc(d.s) + (d.y ? ' (' + esc(d.y) + ')' : '') +
@@ -179,18 +182,76 @@
     return '<' + tag + (url ? ' href="' + esc(url) + '"' : '') + ' class="tq-face ' + cls + '" title="' + esc(name) +
       '" aria-label="' + esc(name) + '">' + inner + '</' + tag + '>';
   }
-  box.addEventListener('click', function (e) {
-    if (e.target.closest('.tq-new')) location.reload();
-  });
-  fetch('/data/quotes.json').then(function (r) { return r.json(); }).then(function (list) {
-    if (!list.length) return;
+  var quotes = null, busy = false;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pick(list) {
     var last = null, d;
     try { last = sessionStorage.getItem(KEY); } catch (e) {}
     do { d = list[Math.floor(Math.random() * list.length)]; } while (list.length > 1 && d.i === last);
-    show(d);
+    return d;
+  }
+  // Refresh: the old quote fades out (0.15 s), the new one is drawn and the box's height moves from the old size to the
+  // new (0.3 s) as it fades in. Under reduced motion it is simply swapped. The button keeps the focus, and the new quote
+  // is read out by screen readers (aria-live, set only now, so the first quote isn't announced on load).
+  function refresh() {
+    if (busy) return;
+    var had = document.activeElement && document.activeElement.classList.contains('tq-new');
+    var d = pick(quotes);
+    body.setAttribute('aria-live', 'polite');
+    function draw() {
+      show(d);
+      if (had) { var b = body.querySelector('.tq-new'); if (b) b.focus({ preventScroll: true }); }
+      document.dispatchEvent(new Event('trm-refresh'));
+    }
+    function reveal() {   // keep the top of the box on screen when the quote was long and the page was scrolled
+      var top = box.getBoundingClientRect().top;
+      if (top < 0) window.scrollBy({ top: top - 12, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    if (reduce) { draw(); reveal(); return; }
+    busy = true;
+    var h0 = body.offsetHeight;
+    box.classList.add('tq-fading');
+    setTimeout(function () {
+      body.style.height = h0 + 'px'; body.style.overflow = 'hidden';
+      draw();
+      body.style.height = 'auto';
+      var h1 = body.offsetHeight;   // the new quote's own height
+      body.style.height = h0 + 'px';
+      void body.offsetHeight;   // start the move from the old height
+      body.style.transition = 'height .3s ease';
+      body.style.height = h1 + 'px';
+      box.classList.remove('tq-fading');
+      setTimeout(function () {
+        body.style.height = body.style.overflow = body.style.transition = '';
+        busy = false;
+        reveal();
+      }, 320);
+    }, 150);
+  }
+  box.addEventListener('click', function (e) {
+    if (!e.target.closest('.tq-new')) return;
+    if (quotes) refresh(); else location.reload();   // the list didn't load: a reload still brings another quote
+  });
+  fetch('/data/quotes.json').then(function (r) { return r.json(); }).then(function (list) {
+    if (!list.length) return;
+    quotes = list;
+    show(pick(list));
   }).catch(function () { /* keep the quote written into the page */ })
     .then(function () { box.classList.remove('tq-wait'); });
 })();
+
+// Refresh also picks a new Harbinger epigraph (the first is drawn by the small script after it, from the same list,
+// so it never flashes up; tools/home_page.py), never the one just shown
+document.addEventListener('trm-refresh', function () {
+  var b = document.querySelector('.mh-epigraph'), d = document.getElementById('mh-scripture'), k = 'trm-mh-scripture', p = -1, i, l;
+  if (!b || !d) return;
+  try { l = JSON.parse(d.textContent); } catch (e) { return; }
+  if (!l.length) return;
+  try { var s = sessionStorage.getItem(k); if (s !== null) p = +s; } catch (e) {}
+  do { i = Math.floor(Math.random() * l.length); } while (l.length > 1 && i === p);
+  b.innerHTML = l[i];
+  try { sessionStorage.setItem(k, String(i)); } catch (e) {}
+});
 
 // Copy-link icon on the quotes page: copies the quote's full link and says "Link copied".
 // On the homepage (Today's Quote) a "Quotes" text link opens the quote on the quotes page instead.
@@ -214,11 +275,22 @@ document.addEventListener('click', function (e) {
   var img = box.querySelector('img'), scenes;
   try { scenes = JSON.parse(box.getAttribute('data-scenes')); } catch (e) { return; }
   if (!img || !scenes.length) return;
-  var pick = scenes[Math.floor(Math.random() * scenes.length)];
+  var n = Math.floor(Math.random() * scenes.length);
   var root = document.documentElement;
-  function draw() { img.src = '/assets/engravings/' + pick[{ reading: 0, field: 1, lamplight: 2, sage: 0, pewter: 0, linen: 0, study: 2, creath: 0, moonlight: 2, colonnade: 0 }[root.dataset.theme] || 0]; }
+  function src() { return '/assets/engravings/' + scenes[n][{ reading: 0, field: 1, lamplight: 2, sage: 0, pewter: 0, linen: 0, study: 2, creath: 0, moonlight: 2, colonnade: 0 }[root.dataset.theme] || 0]; }
+  function draw() { img.src = src(); }
   draw();
   new MutationObserver(draw).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  // Refresh (Today's Quote): another scene, swapped in once it has loaded so the plate is never empty
+  document.addEventListener('trm-refresh', function () {
+    if (scenes.length < 2) return;
+    var m;
+    do { m = Math.floor(Math.random() * scenes.length); } while (m === n);
+    n = m;
+    var next = new Image(), url = src();
+    next.onload = function () { if (src() === url) img.src = url; };
+    next.src = url;
+  });
 })();
 
 // Column styles: a column in each page margin, a pair chosen at random on each page load (never the same pair twice
@@ -246,6 +318,19 @@ document.addEventListener('click', function (e) {
     if (cols) cols.forEach(function (img) { img.remove(); });
     cols = null; shown = null;
   }
+  // Refresh (Today's Quote): another pair; the old pair stays until the new one has loaded, so the margins never go empty
+  document.addEventListener('trm-refresh', function () {
+    var set = SETS[shown];
+    if (!cols || !set || !lists[set.list]) return;
+    var old = cols, left = 2;
+    cols = null;
+    show(shown, lists[set.list]);
+    if (!cols) { cols = old; return; }
+    cols.forEach(function (img) {
+      var done = function () { if (--left === 0) old.forEach(function (o) { o.remove(); }); };
+      if (img.complete) done(); else { img.addEventListener('load', done); img.addEventListener('error', done); }
+    });
+  });
   function show(theme, list) {
     var set = SETS[theme];
     if (set.minInk) list = list.filter(function (p) { return typeof p.ink !== 'number' || p.ink >= set.minInk; });
