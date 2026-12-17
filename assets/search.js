@@ -563,6 +563,40 @@
     return li;
   }
 
+  // The words shown under a page's title (B-172). The page's other names ("Also listed as", hidden at its end by
+  // build_search.py) weigh five times as much as its text, so Pagefind took its excerpt from them and the page's foot.
+  // A person's own page, found by name, shows the opening of the biography; any other page whose excerpt fell on
+  // that end shows the place in its text with the most matches, or its opening when there is none.
+  function pageExcerpt(d) {
+    var ex = d.excerpt || '', raw = d.raw_content || '';
+    // the person's own name, or part of it (the last name alone)
+    var names = String((d.meta && d.meta.aka) || '').split(/[^A-Za-zÀ-ÿ0-9]+/).map(norm);
+    var own = isName(d, norm(st.q)) || (names.length > 1 && st.q.split(/[^A-Za-zÀ-ÿ0-9]+/).map(norm).filter(Boolean).every(function (w) { return names.indexOf(w) >= 0; }));
+    if (!raw || raw.indexOf('\u200B') >= 0 || (!own && !/Also listed as:|History Index Page/.test(ex.replace(/<\/?mark>/g, '')))) return ex;
+    var SIZE = 28, all = raw.split(/[^\S\uFEFF]+/), hits = {};
+    var count = function (s) { return s.split(/[^\S\uFEFF]+/).length - 1; };
+    var tail = raw.lastIndexOf('Also listed as:'), body = tail < 0 ? raw : raw.slice(0, tail);
+    body = body.replace(/(?:\s*(?:History Home|History Index Page)\.?)+\s*$/, ' ');
+    var end = count(body.replace(/\s*$/, ' ')), card = /^[\s\S]{0,400}?\sGPS\s+/.exec(body);
+    // the top of a biography: the name and dates again, and the "Visit the grave" card
+    var top = card ? count(card[0]) : 0;
+    if (!card) { var dates = /^[\s\S]{0,120}?\b1\d{3}\s*[-–—]\s*(?:1|2)\d{3}\.?\s+/.exec(body); top = dates ? count(dates[0]) : 0; }
+    if (end - top < 8) top = 0;
+    if (end < 8) return ex;
+    (d.locations || []).forEach(function (l) { if (l < end) hits[l] = norm(all[l]); });
+    var start = top, best = 0;
+    if (!own) Object.keys(hits).map(Number).sort(function (a, b) { return a - b; }).forEach(function (l) {
+      if (l < top) return;
+      var got = 0, seen = {};      // different words count for more than one word many times
+      for (var i = l; i < l + SIZE - 6; i++) if (hits[i]) { got += seen[hits[i]] ? 1 : 10; seen[hits[i]] = 1; }
+      if (got > best) { best = got; start = Math.max(top, l - 6); }
+    });
+    var stop = Math.min(end, start + SIZE);
+    return (start > top ? '… ' : '') + all.slice(start, stop).map(function (w, i) {
+      return hits[start + i] ? '<mark>' + w + '</mark>' : w;
+    }).join(' ') + (stop < end ? ' …' : '');
+  }
+
   function pageItem(d, tagged) {
     if (d.meta && d.meta.link) return obitItem(d);
     if (d.meta && d.meta.media) return mediaItem(d, tagged || st.show === 'all');
@@ -577,7 +611,7 @@
       '<div class="sx-body">' + (tag ? '<span class="sx-tag">' + esc(tag) + '</span>' : '') +
       '<a class="sx-title" href="' + esc(d.url) + '">' + esc(m.title || d.url) + '</a>' +
       (meta ? '<div class="meta">' + esc(meta) + '</div>' : '') +
-      (st.q && d.excerpt ? '<p class="sx-ex">' + d.excerpt + '</p>' : '') +
+      (st.q && d.excerpt ? '<p class="sx-ex">' + pageExcerpt(d) + '</p>' : '') +
       (subs.length ? '<ul class="sx-subs">' + subs.map(function (s) {
         return '<li><a href="' + esc(s.url) + '">' + esc(s.title) + '</a></li>';
       }).join('') + '</ul>' : '') + '</div>';

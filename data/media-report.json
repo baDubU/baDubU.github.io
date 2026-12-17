@@ -1,8 +1,8 @@
 {
- "recordings": 307,
- "audio": 296,
+ "recordings": 322,
+ "audio": 311,
  "video": 11,
- "bios_with_list": 60,
+ "bios_with_list": 66,
  "pairs": [
   {
    "page": "/_international/scotland/ewing01.htm",
@@ -42,6 +42,14 @@
    "file": "https://www.therestorationmovement.com/audio/VPB-Giving.mp3",
    "role": "speaker",
    "title": "Giving , Gospel Meeting at Forest Park church of Christ, Georgia (1999) (39:58 min.)",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/alabama/cates02.html",
+   "person": "Curtis Anthony Cates",
+   "file": "/audio/CAC-GodsHusbandry-1980.mp3",
+   "role": "speaker",
+   "title": "The Church: God's Husbandry (30:07 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
    "already_on_page": false
   },
   {
@@ -701,6 +709,14 @@
    "already_on_page": false
   },
   {
+   "page": "/_states/alabama/stout.htm",
+   "person": "Ralph Dare Stout",
+   "file": "/audio/RS-NotADenomination-1980.mp3",
+   "role": "speaker",
+   "title": "The Church: Not a Denomination (35:21 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
+   "already_on_page": false
+  },
+  {
    "page": "/_states/arkansas/allen,jimmy.htm",
    "person": "Jimmy R. Allen",
    "file": "/audio/JRA-FireInMyBones-1998Lipscomb.mp3",
@@ -826,6 +842,14 @@
    "file": "https://www.therestorationmovement.com/video/04LexingtonCemetery.mp4",
    "role": "about",
    "title": "Lexington Cemetery, Lexington, Kentucky - A Tour",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/kentucky/claiborne.html",
+   "person": "Winford Claiborne",
+   "file": "/audio/WC-ChurchAndItsEstablishment-1980.mp3",
+   "role": "speaker",
+   "title": "The Church and Its Establishment (34:13 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
    "already_on_page": false
   },
   {
@@ -1045,6 +1069,14 @@
    "already_on_page": false
   },
   {
+   "page": "/_states/missouri/warren.html",
+   "person": "Lindsey Davis Warren",
+   "file": "/audio/LW-ConcernForTheFaithful-1980.mp3",
+   "role": "speaker",
+   "title": "The Church and Its Concern for the Faithful (34:02 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
+   "already_on_page": false
+  },
+  {
    "page": "/_states/ohio/garfield.htm",
    "person": "James Abram Garfield",
    "file": "https://www.therestorationmovement.com/audio/JR-GarfieldGano.mp3",
@@ -1203,6 +1235,14 @@
    "role": "speaker",
    "title": "I Want Jesus To Walk With Me",
    "already_on_page": true
+  },
+  {
+   "page": "/_states/tennessee/estes.htm",
+   "person": "Emerson Jewel Estes",
+   "file": "/audio/EE-ConcernForTheLost-1980.mp3",
+   "role": "speaker",
+   "title": "The Church and Its Concern for the Lost (37:06 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
+   "already_on_page": false
   },
   {
    "page": "/_states/tennessee/fanning,tolbert.htm",
@@ -1602,6 +1642,14 @@
    "file": "https://www.therestorationmovement.com/audio/NBH-1965-FuneralOfNBHardeman.mp3",
    "role": "about",
    "title": "Funeral Service of N. B. Hardeman , 11.08.1965, Highland Street c/C, Memphis TN. Singing by Paul Brown, Prayers by Stoy Pate & W.B. West; Speakers: Dorsey Hardeman , Marvin Powell , B.C. Goodpasture , (56:56 min)",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/tennessee/west.htm",
+   "person": "W. B. West, Jr.",
+   "file": "/audio/WBW-WorshipOfGod-1980.mp3",
+   "role": "speaker",
+   "title": "The Church and the Worship of God (27:26 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
    "already_on_page": false
   },
   {
@@ -2135,6 +2183,14 @@
   {
    "page": "/_states/texas/connally.htm",
    "person": "Andrew M. Connally",
+   "file": "/audio/AC-GreatCommission-1980.mp3",
+   "role": "speaker",
+   "title": "The Church and the Great Commission (37:55 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/texas/connally.htm",
+   "person": "Andrew M. Connally",
    "file": "https://www.therestorationmovement.com/audio/AC-WillGodBlessAmerica-FHC-2-1976.mp3",
    "role": "speaker",
    "title": "Will God Bless America - 1976 Freed-Hardeman College Lectures (33:24 min)",
@@ -2162,6 +2218,22 @@
    "file": "https://www.therestorationmovement.com/audio/FHLectures/1967_OpenForum/1967_04_Thursday_01.mp3",
    "role": "about",
    "title": "Freed-Hardeman College Lectures, Open Forum with Guy N. Woods & Gus Nichols: 1967, Thursday 01",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/texas/malone,a.htm",
+   "person": "Avon Lee Malone",
+   "file": "/audio/AM-Restoration-2002.mp3",
+   "role": "speaker",
+   "title": "Restoration (35:28 min.; August 4, 2002, Smithfield worship services)",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/texas/malone,a.htm",
+   "person": "Avon Lee Malone",
+   "file": "/audio/AM-WhatWasTheRestorationMovement-1999.mp3",
+   "role": "speaker",
+   "title": "What Was the Restoration Movement and Why Did It Happen? (50:15 min.; 1999, Fort Worth Lectures)",
    "already_on_page": false
   },
   {
@@ -2242,6 +2314,14 @@
    "file": "https://www.therestorationmovement.com/audio/FHLectures/1967_OpenForum/1967_04_Thursday_01.mp3",
    "role": "about",
    "title": "Freed-Hardeman College Lectures, Open Forum with Guy N. Woods & Gus Nichols: 1967, Thursday 01",
+   "already_on_page": false
+  },
+  {
+   "page": "/_states/texas/warren,_tb.htm",
+   "person": "Thomas Bratton Warren Ph.D.",
+   "file": "/audio/TBW-ArmyOfChrist-1980.mp3",
+   "role": "speaker",
+   "title": "The Church: The Army of Christ (45:13 min.; 1980, Spiritual Sword Lectureship, Getwell Church of Christ, Memphis, Tennessee)",
    "already_on_page": false
   },
   {
@@ -2396,9 +2476,11 @@
   "https://www.therestorationmovement.com/audio/2023-FHU-FOTR-kilpatrick.mp3",
   "https://www.therestorationmovement.com/audio/AH-AGreatChallenge.mp3",
   "https://www.therestorationmovement.com/audio/BD-DoAllInTheNameOfTheLord.mp3",
+  "/audio/BD-NecessityOfGodlyLiving-1982.mp3",
   "https://www.therestorationmovement.com/audio/BD-WomensRoleInTheChurch.mp3",
   "https://www.therestorationmovement.com/audio/BL-EstablishingBiblicalAuthority.mp3",
   "https://www.therestorationmovement.com/audio/CH-LeadingGodsPeopleinTimesLikeThese.mp3",
+  "/audio/DM-ResurrectionOfJesus-1980.mp3",
   "https://www.therestorationmovement.com/audio/DT-FORM-CTS-BradBrumley.mp3",
   "https://www.therestorationmovement.com/audio/DW-AsPreachers-PreachWithAuthority.mp3",
   "https://www.therestorationmovement.com/audio/ED-HistoryOfRMInNewOrleans.mp3",
@@ -2431,11 +2513,13 @@
   "https://www.therestorationmovement.com/audio/GS-HowRomanCatholicismHasInfluencedUs.mp3",
   "https://www.therestorationmovement.com/audio/GS-WhyIChangedReligions.mp3",
   "https://www.therestorationmovement.com/audio/GT-RestorationFuture.mp3",
+  "/audio/GWC-ConcernForTheWayward-1980.mp3",
   "https://www.therestorationmovement.com/audio/JL-IsTheBibleInspiredAndAuthoritative.mp3",
   "https://www.therestorationmovement.com/audio/JM-1-Jim%20Massey-Discouragement.mp3",
   "https://www.therestorationmovement.com/audio/JNM-Galatians.mp3",
   "/audio/KCM-GodsResponseToTheCross-1975.mp3",
   "https://www.therestorationmovement.com/audio/MS-PreachTheWord.mp3",
+  "/audio/RAT-ChurchSeenByTheProphets-1980.mp3",
   "https://www.therestorationmovement.com/audio/RD-MatthewVsLiberalism.mp3",
   "https://www.therestorationmovement.com/audio/RJT-Hymnology01.mp3",
   "https://www.therestorationmovement.com/audio/RTH-FromGethsemaneToCalvary.mp3",
@@ -2451,7 +2535,8 @@
   "https://www.therestorationmovement.com/audio/TH-WorshipStylesOfThe90s-Preaching.mp3",
   "https://www.therestorationmovement.com/audio/TJG-few,jr01.mp3",
   "https://www.therestorationmovement.com/audio/TJG-few,jr02.mp3",
-  "https://www.therestorationmovement.com/audio/WW-HealingOfTheWoundsInTheChurch.mp3"
+  "https://www.therestorationmovement.com/audio/WW-HealingOfTheWoundsInTheChurch.mp3",
+  "/audio/WW-SelfDiscipline-1980.mp3"
  ],
  "problems": []
 }

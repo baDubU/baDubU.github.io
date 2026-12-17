@@ -2649,7 +2649,7 @@ a.jn-person { color: var(--link); } a.jn-person:hover span:last-child { text-dec
 @media (max-width: 600px) {
   .panel.jn-mapbox { padding: 4px; } .jn-live .jn-svg { aspect-ratio: 1 / 1; }
   .jn-controls .pp-filters label { flex: 1 1 100%; } .jn-controls .pp-filters select { flex: 1; width: 100%; }
-  .jn-svg-small .jn-words { display: none; }                       /* the card's map is too small for them */
+  .jn-svg-small .jn-words, .jn-svg-small .jn-marks { display: none; } .jn-svg-small .jn-marks-phone { display: inline; }   /* the card's map is too small for them: the stops' names only, drawn larger (B-167) */
   .jn-twice { display: none !important; } .jn-pic:not(.jn-wide) { float: none; width: min(230px, 70%); margin: 4px auto 14px; }
   .jn-zoom button { min-height: 40px; } .panel.jn-stop h2 { font-size: 1.4rem; }
   .jn-nav button { flex: 1 1 0; padding: 9px 12px; font-size: 15px; }
@@ -2661,7 +2661,7 @@ a.jn-person { color: var(--link); } a.jn-person:hover span:last-child { text-dec
 .jn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 @media (min-width: 1100px) { .jn-part { display: inline-block; } }   /* the second half of a title, after its colon: on a line of its own when both do not fit */
 .jn-card { display: grid; gap: 18px; } .jn-card h2 { font-size: 1.5rem; } .jn-card-map { display: block; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
-.jn-svg-small .jn-label { font-size: 13px; } .jn-svg-small .jn-words text { font-size: 9px; }
+.jn-svg-small .jn-label { font-size: 13px; } .jn-svg-small .jn-words text { font-size: 12.5px; } .jn-marks-phone { display: none; }
 .jn-faces { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 14px; } .jn-faces li { width: 92px; }   /* who went: named portraits */
 .jn-faces .face img, [data-theme] .jn-faces .face img, .jn-faces .pp-mono { width: 72px; max-width: 72px; } .jn-faces .pp-mono { font-size: 1.3rem; margin: 0 auto; } .jn-faces .face-name { font-size: 14px; }   /* no portrait known: initials (Lynn) */
 /* Who was there: a row of faces under an article's title (I-170); initials where no portrait is known */
