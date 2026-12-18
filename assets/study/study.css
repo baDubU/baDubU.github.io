@@ -106,6 +106,18 @@ html.cs-full-lock, html.cs-full-lock body { overflow: hidden; }
 .cs-app.cs-full .cs-pane { padding: 8px 14px; }
 .cs-exit-full { display: none; }
 .cs-app.cs-full .cs-exit-full { display: block; position: absolute; top: 8px; right: 8px; z-index: 2; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+/* touch screens (shareTouch and fullScreen in models/kit.js, 2026-12-17): on the page one finger scrolls past the model,
+   so full screen, where one finger turns it, gets a button in the model's corner too; and a one-finger drag over the
+   model says, for a moment, that two fingers turn it */
+.cs-open-full { display: none; }
+@media (pointer: coarse) {
+  .cs-app:not(.cs-full) .cs-open-full { display: block; position: absolute; top: 8px; right: 8px; z-index: 2; box-shadow: 0 1px 5px rgba(0, 0, 0, .35); }
+}
+.cs-touch-note { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; padding: 20px; pointer-events: none;
+  background: rgba(24, 21, 18, .42); color: #fff; font: 600 18px var(--font-ui); text-align: center; text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  opacity: 0; transition: opacity .25s; }
+.cs-touch-note.cs-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .cs-touch-note { transition: none; } }
 
 /* about the model */
 .cs-about { max-width: 860px; }

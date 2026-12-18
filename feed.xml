@@ -5,8 +5,22 @@
 <link rel="self" type="application/atom+xml" href="https://www.therestorationmovement.com/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/"/>
 <id>https://www.therestorationmovement.com/feed.xml</id>
-<updated>2026-12-16T00:00:00Z</updated>
+<updated>2026-12-17T00:00:00Z</updated>
 <author><name>History of the Restoration Movement</name><uri>https://www.therestorationmovement.com/</uri></author>
+<entry>
+<title>Dr. Marcus Whitman (1802–1847)</title>
+<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/washington/whitman,marcus.htm"/>
+<id>tag:www.therestorationmovement.com,2026-12-17:/_states/washington/whitman,marcus.htm</id>
+<updated>2026-12-17T00:00:00Z</updated>
+<summary>updated (remodel): his early life, the 1836 wagon, his daughter, the Sager children, the winter ride, a description of him by one who met him, and the grave, with six old pictures (12/17/2026); earlier (12/13/2026): Dr. Marcus Whitman, Presbyterian missionary and physician, who crossed the plains with the emigrants of 1843</summary>
+</entry>
+<entry>
+<title>Moses Easterly Lard (1818–1880)</title>
+<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/missouri/melard.htm"/>
+<id>tag:www.therestorationmovement.com,2026-12-17:/_states/missouri/melard.htm</id>
+<updated>2026-12-17T00:00:00Z</updated>
+<summary>updated (remodel): a full-size steel engraving of Moses E. Lard, with his signature, from The Living Pulpit (1868) heads the page; the older pictures moved down to Other Portraits (12/17/2026); earlier (12/16/2026): Moses E. Lard in his own words, from Lard's Quarterly, and in those of men who knew him: his boyhood, his first meeting and the Brunswick debate</summary>
+</entry>
 <entry>
 <title>Jordan Owen (1793–1876)</title>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/kentucky/owen,jordan.htm"/>
@@ -83,13 +97,6 @@
 <id>tag:www.therestorationmovement.com,2026-12-16:/_states/oregon/mcbride,jr.htm</id>
 <updated>2026-12-16T00:00:00Z</updated>
 <summary>updated (remodel): Mathew Brady's photograph of him, about 1860-1865 (National Archives); earlier (12/2/2026): John Rogers McBride, diarist of the 1846 migration, first Republican elected in Oregon and congressman: from Jerry Rushford, Christians on the Oregon Trail</summary>
-</entry>
-<entry>
-<title>Moses Easterly Lard (1818–1880)</title>
-<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/missouri/melard.htm"/>
-<id>tag:www.therestorationmovement.com,2026-12-16:/_states/missouri/melard.htm</id>
-<updated>2026-12-16T00:00:00Z</updated>
-<summary>updated (remodel): Moses E. Lard in his own words, from Lard's Quarterly, and in those of men who knew him: his boyhood, his first meeting and the Brunswick debate</summary>
 </entry>
 <entry>
 <title>The First Meetings Of The Church In St. Louis</title>
@@ -349,12 +356,5 @@
 <id>tag:www.therestorationmovement.com,2026-12-14:/_states/kentucky/morton,william.htm</id>
 <updated>2026-12-14T00:00:00Z</updated>
 <summary>William Morton, one of the first Baptist preachers in Kentucky to join the Reformers: his letter of 1840, his mother's obituary and his own in the Millennial Harbinger, and the convention of 1849</summary>
-</entry>
-<entry>
-<title>Henry Skaggs (c.1724–c.1810)</title>
-<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/kentucky/skaggs,henry.htm"/>
-<id>tag:www.therestorationmovement.com,2026-12-14:/_states/kentucky/skaggs,henry.htm</id>
-<updated>2026-12-14T00:00:00Z</updated>
-<summary>Henry Skaggs, the Long Hunter, brother of Pastor James Skaggs, Jr.: his will of 1809, Draper's and John Barbee's accounts of him, and how his family and Benjamin Lynn's were joined through the DeSpains</summary>
 </entry>
 </feed>

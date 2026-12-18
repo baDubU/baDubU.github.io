@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeTextures, qualityTier, makeUpgrader, sceneMaterials, textureMemory, breakTiling } from './textures.js';
-import { makeTrees, horizonWoods, skyDome, skyEnvironment, contactShadow, fullScreen } from './kit.js';
+import { makeTrees, horizonWoods, skyDome, skyEnvironment, contactShadow, fullScreen, shareTouch } from './kit.js';
 import { accelerate } from './bvh.js';
 import { stlBlob as stlFile, glbBlob as glbFile } from './export.js';
 import { CONFIG as C0, build } from 'model';
@@ -527,7 +527,9 @@ canvas.addEventListener('pointermove', (e) => {
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
     if (down) down.moved += Math.abs(dx) + Math.abs(dy);
-    if (down && down.moved > 6 && pointers.size === 1 && !flight) leftView();
+    // a finger on the page only scrolls it; two fingers turn the model there (shareTouch in kit.js)
+    const turns = pointers.size === 1 ? !(e.pointerType === 'touch' && touch.shared()) : mode === 'out';
+    if (down && down.moved > 6 && turns && !flight) leftView();
     if (mode === 'in' && !flight) {
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -910,7 +912,7 @@ function hint() {
       keys: 'Arrow keys or W A S D to walk and turn · Page Up and Page Down to look up and down · Esc to step out' },
     out: { mouse: 'Drag to turn · Scroll or pinch to zoom · Right-drag to move · Click a door to step inside',
       touch: 'Drag to turn · Pinch to zoom · Drag with two fingers to move · Tap a door to step inside',
-      swipe: 'Drag sideways to turn · Pinch to zoom · Tap a door to step inside',
+      swipe: 'Two fingers to turn and zoom · One finger scrolls the page · Tap a door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'];
   const said = (how === 'mouse' && C.hint[mode]) || text[how];
@@ -920,10 +922,11 @@ function hint() {
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
 canvas.addEventListener('blur', () => { keyFocus = false; hint(); });
 canvas.addEventListener('pointerdown', () => { if (keyFocus) { keyFocus = false; hint(); } });
-// Touch on the page: outside the building a finger dragged up or down over the model scrolls the page (the browser
-// takes that drag), and one that starts sideways turns the model; in full screen, or inside the building, every drag
-// moves the camera. (OrbitControls sets 'none' when it is made; this runs after, on every change of mode.)
-function syncTouch() { canvas.style.touchAction = full.on() || mode === 'in' ? 'none' : 'pan-y'; }
+// Touch on the page: outside the building one finger scrolls the page and two fingers turn and zoom the model; in full
+// screen, or inside the building, every drag moves the camera (shareTouch in kit.js, 2026-12-17; before, a drag up or
+// down scrolled and a sideways one turned, and a pinch did both at once). Runs on every change of mode.
+const touch = shareTouch(canvas, controls, stage, () => mode === 'out' && !full.on());
+function syncTouch() { touch.sync(); }
 const full = fullScreen(app, stage, { button: $('#cs-full'), onChange: () => { syncTouch(); hint(); needs = true; } });
 $('#cs-link')?.addEventListener('click', async (e) => {
   const u = new URL(location.href);

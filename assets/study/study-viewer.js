@@ -7,7 +7,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { makeTextures } from './study-textures.js';
 import { qualityTier, makeUpgrader, sceneMaterials, textureMemory, breakTiling } from '../models/textures.js';
-import { treeMeshes, horizonWoods, skyDome, skyEnvironment, contactShadow, fullScreen } from '../models/kit.js';
+import { treeMeshes, horizonWoods, skyDome, skyEnvironment, contactShadow, fullScreen, shareTouch } from '../models/kit.js';
 import { stlBlob as stlFile, glbBlob as glbFile } from '../models/export.js';
 import { buildStudy, canStand, D } from './study-model.js';
 
@@ -351,7 +351,9 @@ canvas.addEventListener('pointermove', (e) => {
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
     p.x = e.clientX; p.y = e.clientY;
     if (down) down.moved += Math.abs(dx) + Math.abs(dy);
-    if (down && down.moved > 6 && pointers.size === 1 && !flight) leftView();
+    // a finger on the page only scrolls it; two fingers turn the model there (shareTouch in kit.js)
+    const turns = pointers.size === 1 ? !(e.pointerType === 'touch' && touch.shared()) : mode === 'out';
+    if (down && down.moved > 6 && turns && !flight) leftView();
     if (mode === 'in' && !flight) {
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -634,16 +636,17 @@ function hint() {
       keys: 'Arrow keys or W A S D to walk and turn · Page Up and Page Down to look up and down · Esc to step out' },
     out: { mouse: 'Drag to turn · Scroll or pinch to zoom · Right-drag to move · Click the door to step inside',
       touch: 'Drag to turn · Pinch to zoom · Drag with two fingers to move · Tap the door to step inside',
-      swipe: 'Drag sideways to turn · Pinch to zoom · Tap the door to step inside',
+      swipe: 'Two fingers to turn and zoom · One finger scrolls the page · Tap the door to step inside',
       keys: 'Arrow keys to turn and tilt · + and − to zoom · Enter to step inside' },
   }[mode === 'in' ? 'in' : 'out'][how];
 }
 canvas.addEventListener('focus', () => { keyFocus = canvas.matches(':focus-visible'); hint(); });
 canvas.addEventListener('blur', () => { keyFocus = false; hint(); });
 canvas.addEventListener('pointerdown', () => { if (keyFocus) { keyFocus = false; hint(); } });
-// Touch on the page: a drag up or down over the model scrolls the page outside, and one that starts sideways turns
-// the model; in full screen, or inside, every drag moves the camera. (As in tools/demo_assets/models/viewer.js.)
-function syncTouch() { canvas.style.touchAction = full.on() || mode === 'in' ? 'none' : 'pan-y'; }
+// Touch on the page: outside one finger scrolls the page and two fingers turn and zoom the model; in full screen, or
+// inside, every drag moves the camera (shareTouch in kit.js, 2026-12-17; as in tools/demo_assets/models/viewer.js).
+const touch = shareTouch(canvas, controls, stage, () => mode === 'out' && !full.on());
+function syncTouch() { touch.sync(); }
 const full = fullScreen(app, stage, { button: $('#cs-full'), onChange: () => { syncTouch(); hint(); needs = true; } });
 $('#cs-link')?.addEventListener('click', async (e) => {
   const u = new URL(location.href);

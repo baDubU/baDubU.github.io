@@ -9,6 +9,7 @@ Edited by Scott Harp. Biographies of preachers and church leaders (most with pho
 - [People](https://www.therestorationmovement.com/people.html): Browse the people of the Restoration Movement by portrait, name, state or era.
 - [Locations and Events](https://www.therestorationmovement.com/locations-events.html): Browse the meetinghouses, historic sites, schools, cemeteries and events of the Restoration Movement by picture or as one list by state and country, with their 3D models.
 - [Journeys](https://www.therestorationmovement.com/journeys/index.html): Interactive maps that follow the journeys of the Restoration Movement, stop by stop.
+- [3D Models](https://www.therestorationmovement.com/locations-events.html?set=model)
 - [Women of the RM](https://www.therestorationmovement.com/people.html?set=women)
 - [Song Writers of the RM](https://www.therestorationmovement.com/people.html?set=songwriters)
 - [Schools of the RM](https://www.therestorationmovement.com/schools.htm): Education has always been the determination of man's potential in life. The knowledge of God and His will has been man's greatest challenge.
@@ -32,7 +33,6 @@ Edited by Scott Harp. Biographies of preachers and church leaders (most with pho
 
 ## Extras
 
-- [3D Models](https://www.therestorationmovement.com/locations-events.html?set=model)
 - [Website Themes](https://www.therestorationmovement.com/themes.html): An exhibit of the books, journal and church ledger behind the site’s themes: an 1871 Living Oracles, the 1872 Creath memoir, an 1849 Millennial Harbinger and a 1930s account book.
 - [The Era of Christian Reform (1878)](https://www.therestorationmovement.com/era-of-christian-reform.html): Interactive 1878 lithograph of the leaders of the Restoration Movement: point to a face to see who it is.
 - [Master Index](https://www.therestorationmovement.com/masterindex.htm): An A–Z index of every page on History of the Restoration Movement: biographies, cemeteries, articles, books and journals.

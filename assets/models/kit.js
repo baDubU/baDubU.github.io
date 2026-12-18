@@ -1049,7 +1049,13 @@ export function fullScreen(app, stage, { button, onChange = () => {} } = {}) {
   exit.type = 'button';
   exit.className = 'cs-exit-full';
   exit.textContent = 'Exit full screen';
-  stage.append(exit);
+  // on a touch screen, a second way in, in the model's own corner (study.css shows it there only), since full screen
+  // is where one finger turns the model (shareTouch below; 2026-12-17)
+  const open = document.createElement('button');
+  open.type = 'button';
+  open.className = 'cs-open-full';
+  open.textContent = 'Full screen';
+  stage.append(exit, open);
   const on = () => fake || document.fullscreenElement === app;
   function sync() {
     app.classList.toggle('cs-full', on());
@@ -1067,7 +1073,49 @@ export function fullScreen(app, stage, { button, onChange = () => {} } = {}) {
   }
   button?.addEventListener('click', toggle);
   exit.addEventListener('click', toggle);
+  open.addEventListener('click', toggle);
   document.addEventListener('fullscreenchange', sync);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && fake && !e.defaultPrevented) setFake(false); });
   return { on };
+}
+
+// ------------------------------------------------------------------ viewer page: touch, shared with the page
+// Outside the building and not in full screen, the model shares a touch screen with the page it sits in (owner,
+// 2026-12-17: a pinch zoomed the model and scrolled the page at once). As on a map in a page: one finger always
+// scrolls the page, two fingers belong to the model (pinch to zoom, drag to turn and tilt), a tap still opens a door,
+// and a one-finger drag over the model says "Use two fingers to turn the model" for a moment. In full screen, or
+// inside, every finger moves the camera (one turns, two zoom and move). shared(): whether the page has the model now.
+// Returns { sync(): call on every change of mode or full screen, shared }.
+export function shareTouch(canvas, controls, stage, shared) {
+  const note = document.createElement('div');
+  note.className = 'cs-touch-note';
+  note.setAttribute('aria-hidden', 'true');           // the hint line under the model says the same in words
+  note.textContent = 'Use two fingers to turn the model';
+  stage.append(note);
+  let start = null, timer = 0;
+  function show(v) {
+    clearTimeout(timer);
+    note.classList.toggle('cs-on', v);
+    if (v) timer = setTimeout(() => note.classList.remove('cs-on'), 1600);
+  }
+  function sync() {
+    const on = shared();
+    canvas.style.touchAction = on ? 'pan-x pan-y' : 'none';   // one finger scrolls; the page itself never zooms here
+    controls.touches.ONE = on ? null : THREE.TOUCH.ROTATE;
+    controls.touches.TWO = on ? THREE.TOUCH.DOLLY_ROTATE : THREE.TOUCH.DOLLY_PAN;
+    if (!on) show(false);
+  }
+  // Pointer events cannot stop a scroll: the second finger's touch events do (not passive, so preventDefault holds)
+  const claim = (e) => {
+    if (!shared()) return;
+    if (e.touches.length > 1) { if (e.cancelable) e.preventDefault(); start = null; show(false); return; }
+    const t = e.touches[0];
+    if (e.type === 'touchstart') start = { x: t.clientX, y: t.clientY };
+    else if (start && Math.hypot(t.clientX - start.x, t.clientY - start.y) > 12) { start = null; show(true); }
+  };
+  canvas.addEventListener('touchstart', claim, { passive: false });
+  canvas.addEventListener('touchmove', claim, { passive: false });
+  canvas.addEventListener('touchend', (e) => { if (!e.touches.length) start = null; });
+  canvas.addEventListener('gesturestart', (e) => { if (shared()) e.preventDefault(); });   // Safari's own page zoom
+  return { sync, shared };
 }

@@ -16,8 +16,17 @@
   }
   msg.addEventListener('input', updateCount); updateCount();
 
+  // A bug report needs no Facebook link: the field is hidden (and emptied) while Bug Report is the topic.
+  var topic = document.getElementById('c-topic'), fbField = document.getElementById('c-fb-field');
+  function updateTopic() {
+    var bug = topic.value === 'Bug Report';
+    fbField.hidden = bug;
+    if (bug) { form.facebook.value = ''; mark(form.facebook, false); }
+  }
+
   function show(text, kind) { status.textContent = text; status.className = 'form-status ' + (kind || ''); }
   function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+  if (topic && fbField) { topic.addEventListener('change', updateTopic); updateTopic(); }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -39,7 +48,7 @@
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().catch(function () { return { ok: false, errors: ['Unexpected response.'] }; }); })
       .then(function (res) {
-        if (res.ok) { form.reset(); updateCount(); opened = performance.now(); show(res.message, 'ok'); }
+        if (res.ok) { form.reset(); updateCount(); updateTopic(); opened = performance.now(); show(res.message, 'ok'); }
         else show((res.errors || ['Something went wrong.']).join(' '), 'error');
       })
       .catch(function () { show('Could not send right now. Please try again later.', 'error'); })
