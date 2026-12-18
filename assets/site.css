@@ -504,6 +504,9 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 @media (prefers-reduced-motion: reduce) { .slide, .slide[data-active] { transition: none; } }
 .slide-media { display: flex; justify-content: center; align-items: center; min-height: 180px; background: var(--surface-2); border-radius: var(--radius); padding: 10px; }
 .slide-media img { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; border-radius: 2px; }
+/* B-190: Safari on iPhone ignored the 100% above and drew the Sage of Jasper cover at full size over the slide's words;
+   a fixed cap (the box's height less its 10px padding top and bottom) holds it in every browser */
+.slide-media > img { max-height: 240px; min-height: 0; min-width: 0; height: auto; }
 .slide-ornament { font-size: 72px; color: var(--accent); opacity: .55; }
 /* Looking For slide: empty portrait oval (inline SVG, coloured by the style's tokens) */
 .slide-pw svg { height: 100%; width: auto; max-width: 100%; }
@@ -545,6 +548,7 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 @media (max-width: 700px) {
   .slide { grid-template-columns: 1fr; gap: 12px; }
   .slide-media { height: 200px; }
+  .slide-media > img { max-height: 180px; }
 }
 /* a slide's columns may be narrower than their content: without this the 14-portrait row on the faces slides
    widened the whole homepage on phones (B-44) instead of scrolling sideways inside its own row */
