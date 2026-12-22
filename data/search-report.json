@@ -159,12 +159,11 @@
   "/masterindex.htm",
   "/recent.htm"
  ],
- "pages_indexed": 2582,
+ "pages_indexed": 2583,
  "obituaries": 11673,
  "pdf_parts_indexed": 12477,
- "pdf_index_parts": 5,
- "pages": 2582,
+ "pages": 2583,
  "pdf_parts": 12477,
- "words": 24192,
- "seconds": 106
+ "words": 24200,
+ "seconds": 31
 }

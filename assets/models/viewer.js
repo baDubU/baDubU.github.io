@@ -683,6 +683,7 @@ function setFinish(name, value) {
   $$(`[data-finish="${name}"] [data-value]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
   syncPresets();
   refreshHots();
+  if (name === 'year') syncYears();
   needs = true;
 }
 function presetValues(btn) {
@@ -832,12 +833,37 @@ if (C.trees) {
     .filter((v) => v && v.mode === 'out').map((v) => [v.pos, v.target]);
   scene.add(makeTrees({ ground: model.groundAt || groundY, ...C.trees, clear, detail: QUALITY === 'high' ? 2 : 1 }));
 }
+// ------------------------------------------------------------------ the years (AddRan College, 2026-12-22)
+// A page with a switch named "year" (data-finish="year", its buttons in order of time, each <b>year</b> <span>name</span>) also has under the
+// picture one text for each year (data-year-text). On a year's button, data-empty: nothing of the building stands in it, so there is nothing to print;
+// data-poi: a year of one event, whose place is marked and its card opened.
+const yearBtns = $$('[data-finish="year"] [data-value]');
+function syncYears() {
+  const b = yearBtns.find((x) => x.dataset.value === state.year);
+  if (!b) return;
+  $$('[data-year-text]').forEach((e) => { e.hidden = e.dataset.yearText !== state.year; });
+  const row = b.parentElement;                       // on a phone the years run off to the side: the one shown is brought into sight
+  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
+  const stl = $('#cs-stl');
+  if (stl) { stl.disabled = 'empty' in b.dataset; stl.title = stl.disabled ? 'There is nothing to print for this year' : ''; }
+  const h = hots.find((x) => x.btn.classList.contains('active'));
+  if (h && !h.on) closeCard();
+}
+// data-view-name: a year seen from a view of its own (AddRan's field about 2000); the next year chosen goes back to the opening view
+let yearView = null;
+yearBtns.forEach((b) => b.addEventListener('click', () => setTimeout(() => {
+  const g = b.dataset.viewName || null;
+  if (g !== yearView) { viewName = g || 'outside'; syncGo(); flyTo(namedView(viewName)); }
+  yearView = g;
+})));
+yearBtns.forEach((b) => b.dataset.poi && b.addEventListener('click', () => setTimeout(() => { const h = hots.find((x) => x.li.dataset.id === b.dataset.poi); if (h) showCard(h); })));
 // A marker shows only while the parts it names are shown and its data-when condition ("name=value") holds.
+const holds = (when) => !when || when.split(';').every((kv) => { const [k, v] = kv.split('=').map((s) => s.trim()); return v.split('|').includes(String(state[k])); });
 function refreshHots() {
+  $$('[data-go][data-when]').forEach((b) => { b.disabled = !holds(b.dataset.when); });      // a view of something not there in this year
   for (const h of hots) {
     const partsOk = h.parts.every((n) => !P[n] || shown(P[n]));
-    const whenOk = !h.when || h.when.split(';').every((kv) => { const [k, v] = kv.split('=').map((s) => s.trim()); return v.split('|').includes(String(state[k])); });
-    h.on = partsOk && whenOk;
+    h.on = partsOk && holds(h.when);
   }
 }
 // A point of the list that belongs to another period or finish (the camp meeting, a stove of the 1880s) is shown in it:
@@ -1191,7 +1217,7 @@ setToggle('labels', q.get('labels') !== '0');
 // ?poi=id opens the page at that point of interest: its card, and (with no view of its own in the address) its view
 const poi = hots.find((x) => x.li.dataset.id === q.get('poi'));
 if (poi && !q.get('view')) showIn(poi);
-const startView = parseView(q.get('view')) || poi?.view || namedView('outside');
+const startView = parseView(q.get('view')) || poi?.view || namedView(yearBtns.find((b) => b.dataset.value === state.year)?.dataset.viewName || 'outside');
 if (q.get('view')) viewName = VIEWS[q.get('view')] ? q.get('view') : null;
 else if (poi) viewName = null;
 if (startView.mode === 'in') {

@@ -38,18 +38,33 @@
   });
 })();
 
-// "Visit the grave" button on bios (details.visit-corner): closes on a click elsewhere or Esc, and opens for printing
-// so the burial details are on paper.
+// The grave card on bios: the "Visit the grave" button (details.visit-corner), or the Gravesite in "On This Site"
+// (details.bi-grave, tools/bio_icons.py). Closes on a click elsewhere or Esc, and opens for printing so the burial
+// details are on paper.
 (function () {
-  var d = document.querySelector('.visit-corner');
+  var d = document.querySelector('.visit-corner, .bi-grave');
   if (!d) return;
   document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); }
+    if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); e.preventDefault(); }
   });
   var was = false;
   window.addEventListener('beforeprint', function () { was = d.open; d.open = true; });
   window.addEventListener('afterprint', function () { d.open = was; });
+})();
+
+// "On This Site" on bios (nav.bio-icons, tools/bio_icons.py): on phones one button, "On This Site (8)", opens the list
+// (site.css); it closes on a click elsewhere or Esc. Without this script the list simply shows.
+(function () {
+  var nav = document.querySelector('.bio-icons'), btn = nav && nav.querySelector('.bi-toggle');
+  if (!btn) return;
+  nav.classList.add('bi-js'); btn.hidden = false;
+  function set(open) { nav.classList.toggle('bi-open', open); btn.setAttribute('aria-expanded', String(open)); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('bi-open')); });
+  document.addEventListener('click', function (e) { if (nav.classList.contains('bi-open') && !nav.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) {   // an open grave card closes first (above)
+    if (e.key === 'Escape' && !e.defaultPrevented && nav.classList.contains('bi-open')) { set(false); btn.focus(); }
+  });
 })();
 
 // Curated Content row: Back/Next, loops, auto-advances every 15 s.

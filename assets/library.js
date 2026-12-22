@@ -6,7 +6,9 @@
 // lessons/index.htm) arrive here with their kind. Drawn in the Audio page's style (au-* classes in site.css).
 // ?person=<biography address> (C-12, 2026-12-02) shows only that person's card: the standard "Hear <Name>: Audio And
 // Video In The Library" line at the foot of a biography links here (procedures/biography-rules.md). The card ids
-// (p63 ...) are renumbered by each build, so a biography links by its own address instead.
+// (p63 ...) are renumbered by each build, so a biography links by its own address instead. With &role=by only what the
+// person wrote, with &role=about only what others wrote about the person, recordings left out (the Writings and Books
+// About of a biography's "On This Site", tools/bio_icons.py, 2026-12-22).
 // Journals (2026-12-12): one row per journal, which opens to its issues by year; under the Journals button the five are
 // one plain list, so the Show by buttons are hidden there. In the other lists a journal stands with its editors.
 (function () {
@@ -18,6 +20,7 @@
   var intros = Array.prototype.slice.call(document.querySelectorAll('.lb-intro'));
   var D = null, P = {}, kind = 'all', view = 'person';
   var only = null, onlyParam = '', onlyNote = null;   // ?person=: the ids of that biography's card(s)
+  var role = '';                                       // &role=by or about (with ?person=)
   var KINDS = ['all', 'audio', 'video', 'book', 'article', 'journal', 'lesson'], VIEWS = ['person', 'year', 'subject', 'alpha'];
   var KIND_NAME = { audio: 'Audio', video: 'Video', book: 'Book', article: 'Article', journal: 'Journal', lesson: 'Lesson' };
 
@@ -69,7 +72,7 @@
   function byText(r) {
     var names = r.bl.map(function (b) { return b[1] ? '<a href="' + esc(b[1]) + '">' + esc(b[0]) + '</a>' : esc(b[0]); });
     if (names.length > 2) names = [names.slice(0, -1).join(', '), names[names.length - 1]];   // a journal's editors
-    return names.length ? (r.js ? 'edited by ' : 'by ') + names.join(' and ') : '';
+    return names.length ? (r.js || r.ed ? 'edited by ' : 'by ') + names.join(' and ') : '';
   }
   function seeAlso(r) {
     return r.sa && r.sa.length ? '<span class="au-note">See also ' + r.sa.map(function (s) { return '<a href="' + esc(s[1]) + '">' + esc(s[0]) + '</a>'; }).join(', ') + '</span>' : '';
@@ -197,12 +200,21 @@
   var KIND_HEAD = ['Books and documents', 'Journals', 'Articles', 'Lessons', 'Recordings'];
   function kOrder(r) { return Math.min.apply(null, r.k.map(function (k) { return KIND_ORDER[k]; })); }
   function count(n, one, many) { return n ? n + ' ' + (n === 1 ? one : many) : ''; }
+  // an item on person id's card: by or about the person; with &role=, only what the person wrote (by) or what is about
+  // the person (about), and no recordings, which the biography lists itself (tools/bio_icons.py counts the same way)
+  function mineFor(r, id) {
+    var au = r.au || [];
+    if (role && (r.k.indexOf('audio') >= 0 || r.k.indexOf('video') >= 0)) return false;
+    if (role === 'by') return au.indexOf(id) >= 0;
+    if (role === 'about') return r.s.indexOf(id) >= 0 && au.indexOf(id) < 0;
+    return r.s.indexOf(id) >= 0 || r.ps === id;
+  }
   function renderPeople(items) {
     var html = [], groups = [], cur = null, open = false, cardN = 0;
     // people A–Z, then the cards that are not one person's (a book's group, the Open Forum) at the end
     D.people.slice().sort(function (a, b) { return a.g - b.g || a.k.localeCompare(b.k); }).forEach(function (p) {
       if (only && only.indexOf(p.id) < 0) return;
-      var mine = items.filter(function (r) { return r.s.indexOf(p.id) >= 0 || r.ps === p.id; });
+      var mine = items.filter(function (r) { return mineFor(r, p.id); });
       if (!mine.length) return;
       mine.sort(function (a, b) { return kOrder(a) - kOrder(b) || (kOrder(a) === 0 ? (a.y || 9999) - (b.y || 9999) : 0) || a.o - b.o; });
       var g = p.g ? '…' : p.k.charAt(0).toUpperCase();
@@ -291,8 +303,9 @@
   var sortCol = 'title', sortDir = 1;
   function personLink(id) { var p = P[id]; return p.p ? '<a href="' + esc(p.p) + '">' + esc(p.n) + '</a>' : esc(p.n); }
   function heard(r) { return r.k.indexOf('audio') >= 0 || r.k.indexOf('video') >= 0; }
-  // who wrote it ("by …"); for a recording with no "by", who speaks on it (null: use the "by" line)
-  function byIds(r) { return r.bl && r.bl.length ? null : heard(r) ? r.s : []; }
+  // who wrote it ("by …"); for a recording with no "by", who speaks on it (null: use the "by" line). r.ab: the person
+  // it is listed under is not the speaker (a funeral), so only r.au is
+  function byIds(r) { return r.bl && r.bl.length ? null : r.ab ? r.au : heard(r) ? r.s : []; }
   function byCell(r) {
     var ids = byIds(r);
     return ids === null ? byText(r).replace(/^(edited )?by /, '') : ids.map(personLink).join(' and ');
@@ -303,7 +316,7 @@
     return ids === null ? r.bl.map(function (b) { return lastFirst(b[0]); }).join(' ') : ids.map(function (id) { return P[id].k; }).join(' ');
   }
   // whom it is about: the people it names who are not its author or speaker
-  function aboutIds(r) { var by = byIds(r) || r.au; return r.s.filter(function (id) { return by.indexOf(id) < 0; }); }
+  function aboutIds(r) { if (r.ab === 2) return []; var by = byIds(r) || r.au; return r.s.filter(function (id) { return by.indexOf(id) < 0; }); }
   function pages(r) { var m = /([\d,]+) pages/.exec(r.sz || ''); return m ? +m[1].replace(/,/g, '') : 0; }
   function secs(d) {                                  // "31:06", "1:02:10" or "43 min"
     var m = /^(\d+) min/.exec(d || ''); if (m) return +m[1] * 60;
@@ -391,9 +404,10 @@
     if (term) params.set('q', term);
     if (view === 'alpha' && !journals && (sortCol !== 'title' || sortDir < 0)) params.set('sort', (sortDir < 0 ? '-' : '') + sortCol);
     if (only) params.set('person', onlyParam);
+    if (only && role) params.set('role', role);
     var qs = params.toString(); history.replaceState(null, '', qs ? '?' + qs + location.hash : location.pathname + location.hash);
     var items = D.items.filter(function (r) {
-      return matches(r, term) && (!only || only.some(function (id) { return r.s.indexOf(id) >= 0 || r.ps === id; }));
+      return matches(r, term) && (!only || only.some(function (id) { return mineFor(r, id); }));
     });
     var out = journals ? renderJournals(items) : view === 'year' ? renderYears(items) : view === 'subject' ? renderSubjects(items) : view === 'alpha' ? renderAlpha(items) : renderPeople(items);
     var outside = D.outside.filter(function (o) { return kind === 'all' || (o.k === 'book' ? kind === 'book' : kind === 'audio' || kind === 'video'); });
@@ -457,14 +471,16 @@
     if (!onlyNote) { onlyNote = document.createElement('p'); onlyNote.className = 'lb-only'; list.parentNode.insertBefore(onlyNote, list); }
     onlyNote.hidden = !ids;
     if (ids) {
-      onlyNote.innerHTML = 'Showing only ' + ids.map(function (id) { return pName(P[id]); }).join(' and ') +
+      onlyNote.innerHTML = 'Showing only ' + (role === 'by' ? 'the writings of ' : role === 'about' ? 'the books and articles about ' : '') +
+        ids.map(function (id) { return pName(P[id]); }).join(' and ') +
         '. <button type="button" class="lb-all">Show the whole Library</button>';
-      onlyNote.querySelector('button').addEventListener('click', function () { showOnly(null); render(); });
+      onlyNote.querySelector('button').addEventListener('click', function () { role = ''; showOnly(null); render(); });
     }
   }
   fetch('/data/library.json').then(function (r) { return r.json(); }).then(function (d) {
     D = d; d.people.forEach(function (p) { P[p.id] = p; });
     onlyParam = p0.get('person') || '';
+    role = /^(by|about)$/.test(p0.get('role') || '') ? p0.get('role') : '';
     if (onlyParam) {
       var want = pageKey(onlyParam);
       var ids = d.people.filter(function (p) { return !p.g && p.p && pageKey(p.p) === want; }).map(function (p) { return p.id; });

@@ -104,7 +104,7 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 /* Reading measure: running text fills the page frame, left-aligned (owner's choice, 2026-11-17; was a centered
    36em column of ~70–75 characters). Set --measure to a length (e.g. 36em) to bring the column back. */
 :root { --measure: none; }
-:root:not([data-theme="harbinger"]) .content :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, .h3, .h4, .p-pageheader):not(.center):not(.right):not(:is(.visit-card, .nearby, .media-list, .bio-quotes) *) {
+:root:not([data-theme="harbinger"]) .content :is(p, ul, ol, dl, blockquote, h1, h2, h3, h4, .h3, .h4, .p-pageheader):not(.center):not(.right):not(:is(.visit-card, .nearby, .media-list, .bio-quotes, .bio-icons) *) {
   max-width: var(--measure); margin-left: auto; margin-right: auto;
 }
 :root:not([data-theme="harbinger"]) .content :is(li, blockquote, td, th) :is(p, ul, ol, dl, blockquote) { max-width: none; margin-left: 0; margin-right: 0; }
@@ -222,6 +222,66 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 .editor-note cite { font-style: normal; }
 .visit-card .gps { font-family: ui-monospace, Consolas, monospace; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+/* ---------- "On This Site" on biographies (tools/bio_icons.py; the owner's pick of 2026-12-22, option 7b of
+   planning/bio-icons-options/, in the Upper right place): a large emoji with a word and a count in brackets for each
+   thing the site has on the person, in a thin-ruled panel with no fill at the top right of the page box. It takes the
+   place of the "Visit the grave" button: the Gravesite opens the same card, beside the panel. The panel floats, so the
+   name, picture and text make room for it and nothing runs under it. "On This Site" is set in the style's own heading
+   type, the words in its caption type. Phones (700px and under): one button, "On This Site (8) ▾", at the top right,
+   opens the list over the page (site.js); without JavaScript the list shows in place. */
+.bio-icons { float: right; position: relative; z-index: 5; margin: 4px 0 18px 28px; font-family: var(--font-ui); }
+.bio-icons .bi-panel {
+  position: relative; width: max-content; min-width: 190px; max-width: 280px; padding: 9px 14px 10px;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; text-align: left;
+}
+.bio-icons .bi-head {
+  font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: var(--ink);
+  border-bottom: 1px solid var(--rule); padding: 0 0 6px; margin: 0 0 5px;
+}
+.content .bio-icons .bi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.content .bio-icons .bi-list li { margin: 0; padding: 0; }
+.bio-icons .bi-it { display: flex; align-items: center; gap: 11px; min-height: 36px; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; }
+.bio-icons summary.bi-it::-webkit-details-marker { display: none; }
+.bio-icons .bi-g {
+  flex: none; display: grid; place-items: center; width: 36px; height: 35px;
+  font: 32px/1 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+}
+.bio-icons .bi-cap { font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap; }
+.bio-icons .bi-n { color: var(--muted); font-weight: 400; font-variant-numeric: oldstyle-nums; }
+.bio-icons .bi-it:hover .bi-cap, .bio-icons .bi-grave[open] > summary .bi-cap { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bio-icons .bi-it:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.bio-icons .bi-grave .visit-card { position: absolute; right: calc(100% + 10px); top: -1px; width: 330px; margin: 0; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.bio-icons .bi-toggle {
+  font: 700 15px/1 var(--font-ui); padding: 8px 12px; min-height: 36px; cursor: pointer; color: var(--ink); white-space: nowrap;
+  border: 1px solid var(--visit-btn-line); border-radius: 0; background: linear-gradient(var(--visit-btn-top), var(--visit-btn-foot));
+}
+.bio-icons .bi-toggle .bi-n { font-weight: 400; }
+/* each style's own type: the title's for the heading, its small capitals or captions for the words */
+[data-theme^="oracles"] .bio-icons .bi-panel { border-color: #b29668; }
+[data-theme^="oracles"] .bio-icons .bi-head { border-bottom-color: #c9b48a; }
+[data-theme^="oracles"] .bio-icons .bi-cap { font: 600 16.5px/1.15 var(--lo-title); letter-spacing: .03em; }
+[data-theme^="creath"] .bio-icons .bi-cap { font: 400 16.5px/1.2 var(--font-body); font-variant: small-caps; letter-spacing: .05em; }
+[data-theme="harbinger"] .bio-icons .bi-head { font: 600 1rem/1.25 var(--mh-head); text-transform: uppercase; letter-spacing: .05em; }
+[data-theme="harbinger"] .bio-icons .bi-cap { font: 400 12px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .16em; }
+[data-theme^="ledger"] .bio-icons .bi-head { font-family: var(--lg-print); }
+@media (min-width: 701px) {
+  .bio-icons .bi-toggle { display: none; }
+}
+@media (max-width: 700px) {
+  .bio-icons { float: none; display: flex; justify-content: flex-end; margin: 0 0 8px; }
+  .bio-icons.bi-js:not(.bi-open) .bi-panel { display: none; }
+  .bio-icons.bi-js .bi-panel {
+    position: absolute; top: calc(100% + 6px); right: 0; width: min(320px, calc(100vw - 32px)); max-width: none;
+    background: var(--surface); box-shadow: 0 6px 18px rgba(0,0,0,.16);   /* the page's paper behind it, or the text shows through */
+  }
+  .bio-icons .bi-grave .visit-card { position: static; width: auto; margin: 6px 0 8px; box-shadow: none; }
+}
+@media print {
+  .bio-icons { float: none; }
+  .bio-icons .bi-toggle { display: none; }
+  .bio-icons .bi-panel { display: block !important; position: static; box-shadow: none; }
+  .bio-icons .bi-grave .visit-card { position: static; width: auto; box-shadow: none; }   /* site.js opens it, so the burial details print */
+}
 /* Place maps (B-03): in place of the owner's old Google Maps frames (tools/body_cleanup.py place_maps, assets/place-map.js) */
 .place-map { display: block; width: 100%; max-width: 600px; margin: 10px auto; font-family: var(--font-ui); font-size: 15px; text-align: center; text-indent: 0; }
 .place-map-box { display: block; width: 100%; aspect-ratio: 425 / 350; max-height: 70vh; background: var(--surface-2); border: 1px solid var(--visit-card-line, var(--rule)); }
@@ -2058,23 +2118,24 @@ a.au-face:hover img { border-color: var(--accent); }
    and its curved corners stand clear of them. The crest and the closure come with the vine, rope and fillets either
    side of them, out to the frame's edges as on a computer (phone-top.webp, phone-foot.webp: centred at one size, the
    ends cropped by the frame, never squeezed; B-191, 2026-12-18); until then they stood alone, their lines cut short,
-   with a faint 36px fleuron in each corner */
+   with a faint 36px fleuron in each corner. The crest is whole, its finial included, below the stamped border: the
+   band, the inner frame and the page are 10px lower than they were (owner, 2026-12-21, B-199: the border cut it off) */
 @media (max-width: 700px) {
   [data-theme^="oracles"] .lo-sides::before {
     background:
-      url(/assets/oracles/inner-tl.webp?v=843bf71e06) left 3px top 54px / 26px 26px no-repeat,
-      url(/assets/oracles/inner-tr.webp?v=fdabe68846) right 3px top 54px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-tl.webp?v=843bf71e06) left 3px top 64px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-tr.webp?v=fdabe68846) right 3px top 64px / 26px 26px no-repeat,
       url(/assets/oracles/inner-bl.webp?v=ab17522578) left 3px bottom 42px / 26px 26px no-repeat,
       url(/assets/oracles/inner-br.webp?v=66c8f4b5e8) right 3px bottom 42px / 26px 26px no-repeat,
-      url(/assets/oracles/inner-top.webp?v=baf1a64fdb) left 29px top 54px / calc(100% - 58px) 26px no-repeat,
+      url(/assets/oracles/inner-top.webp?v=baf1a64fdb) left 29px top 64px / calc(100% - 58px) 26px no-repeat,
       url(/assets/oracles/inner-bottom.webp?v=45f3aa5327) left 29px bottom 42px / calc(100% - 58px) 26px no-repeat,
-      url(/assets/oracles/inner-left.webp?v=213e2e7e4c) left 3px top 80px / 26px calc(100% - 148px) no-repeat,
-      url(/assets/oracles/inner-right.webp?v=25931ae1fd) right 3px top 80px / 26px calc(100% - 148px) no-repeat,
-      url(/assets/oracles/phone-top.webp?v=d0b57457c7) center top / 690px auto no-repeat,
+      url(/assets/oracles/inner-left.webp?v=213e2e7e4c) left 3px top 90px / 26px calc(100% - 158px) no-repeat,
+      url(/assets/oracles/inner-right.webp?v=25931ae1fd) right 3px top 90px / 26px calc(100% - 158px) no-repeat,
+      url(/assets/oracles/phone-top.webp?v=6d3785a843) center top / 690px auto no-repeat,
       url(/assets/oracles/phone-foot.webp?v=a98b3a7a17) center bottom / 690px auto no-repeat;
   }
-  [data-theme^="oracles"] main.wrap, [data-theme^="oracles"] main.wrap:has(.home-cols) { width: calc(100% - 50px); padding: 82px 0 82px; }
-  [data-theme^="oracles"] main.wrap.mh-page { width: calc(100% - 50px); margin: 92px auto 82px; }
+  [data-theme^="oracles"] main.wrap, [data-theme^="oracles"] main.wrap:has(.home-cols) { width: calc(100% - 50px); padding: 92px 0 82px; }
+  [data-theme^="oracles"] main.wrap.mh-page { width: calc(100% - 50px); margin: 102px auto 82px; }
 }
 
 
