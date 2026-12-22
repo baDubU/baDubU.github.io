@@ -7,7 +7,9 @@
 //   layer of green brush. There were three or four rows of seats, with two or [more] aisles between them leading down towards
 //   the stand. For lights we had scaffolds erected all round the seats, some half dozen of them. They were set up on forks,
 //   some [five] feet high and as many square with a bottom of timber thoroughly covered with dirt. Fires were then built in
-//   the middle of these scaffolds".
+//   the middle of these scaffolds". That is Ohio, and no account of Cane Ridge has them.
+// DAVIDSON 1847: Robert Davidson, History of the Presbyterian Church in the State of Kentucky, pp. 137-138, on Cane Ridge itself:
+//   "The glare of the blazing camp-fires ... reflected back from long ranges of tents": fires on the ground, before the tents.
 // ROGERS 1910: James R. Rogers, The Cane Ridge Meeting-House, p. 56, on 1801: "an oblong square with temporary pulpit in the
 //   center made of split boards with handrail for its protection, and rough hewn logs at regular intervals for seats. The
 //   surrounding grounds were filled with tents in regular street order."
@@ -38,7 +40,8 @@ function patchTexture() {                                      // a soft dark pa
 
 // -> a group named 'ground: camp' (left out of 3D prints and of the shade round the house's walls). sun: the way the light
 // falls, as [x, z]. tents: rows of tents each side, each [u, f from, f to]. ground(x, z): the height of the land.
-export function campGround(T, { O, F, ground = () => 0, sun = [0, -1], tents = [], bigTent = null, seed = 11 }) {
+// campFires: fires on the ground at [u, f] (Cane Ridge, 2026-12-18); none given = the raised ones of ROGERS 1889.
+export function campGround(T, { O, F, ground = () => 0, sun = [0, -1], tents = [], bigTent = null, campFires = null, seed = 11 }) {
   const M = {
     cLog: std({ color: 0x8f7a62, roughness: 1 }), cCut: std({ map: T.timber, color: 0xe2cca4, roughness: 0.85 }),
     cEnd: std({ map: T.endGrain, color: 0xdcc6a0, roughness: 0.95 }), cBoard: std({ map: T.timber, color: 0xf0dcb8, roughness: 0.9 }),
@@ -138,9 +141,20 @@ export function campGround(T, { O, F, ground = () => 0, sun = [0, -1], tents = [
     }
   }
 
-  // ---------------- the raised fires: half a dozen, round the seats
+  // ---------------- the fires: burning wood leaned together, its foot at height y
+  const burn = (u, f, y) => {
+    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + r() * 0.4; round('cChar', at(u + Math.cos(a) * 1.15, y + 0.1, f + Math.sin(a) * 1.15), at(u - Math.cos(a) * 0.12, y + 0.73, f - Math.sin(a) * 0.12), 0.13, 0.1, 6); }
+    flameCards(fire, 'cFlame', at(u, y, f), { n: 5, w: 1.9, h: 2.5, spread: 0.6, rand: r });
+  };
+  // on the ground, on a bed of ash and bare earth (DAVIDSON 1847; how many and where: GUESS)
+  for (const [u, f] of campFires || []) {
+    const gg = gy(u, f);
+    g.addBuffer('cEarth', new THREE.CylinderGeometry(1.45, 1.9, 0.3, 16), new THREE.Matrix4().makeTranslation(...at(u, gg + 0.02, f).toArray()));
+    burn(u, f, gg + 0.12);
+  }
+  // or raised, half a dozen round the seats (ROGERS 1889)
   const deepF = CAMP.seats.first + CAMP.seats.rows * CAMP.seats.step, wideU = 1.5 * CAMP.seats.len + CAMP.seats.aisle + 5;
-  for (const [u, f] of [[-13, 2], [13, 2], [-wideU, deepF * 0.5], [wideU, deepF * 0.5], [-13, deepF + 4.5], [13, deepF + 4.5]]) {
+  for (const [u, f] of campFires ? [] : [[-13, 2], [13, 2], [-wideU, deepF * 0.5], [wideU, deepF * 0.5], [-13, deepF + 4.5], [13, deepF + 4.5]]) {
     const { h, half: q } = CAMP.light, gg = gy(u, f), t = gg + h;
     for (const a of [-1, 1]) for (const b of [-1, 1]) {
       round('cPole', at(u + a * q * 1.02, gg - 0.3, f + b * q * 0.85), at(u + a * q, t - 0.55, f + b * q * 0.85), 0.2, 0.16, 7);
@@ -149,8 +163,7 @@ export function campGround(T, { O, F, ground = () => 0, sun = [0, -1], tents = [
     for (const b of [-1, 1]) round('cPole', at(u - q - 0.5, t - 0.42, f + b * q * 0.85), at(u + q + 0.5, t - 0.42, f + b * q * 0.85), 0.17, 0.14, 7);
     for (let i = 0; i < 9; i++) round('cLog', at(u - q + (i + 0.5) * 2 * q / 9, t - 0.06, f - q - 0.2 * r()), at(u - q + (i + 0.5) * 2 * q / 9, t - 0.06, f + q + 0.2 * r()), 0.28, 0.25, 8);
     g.addBuffer('cEarth', new THREE.CylinderGeometry(q * 0.8, q * 1.12, 0.5, 14), new THREE.Matrix4().makeTranslation(...at(u, t + 0.42, f).toArray()));
-    for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + r() * 0.4; round('cChar', at(u + Math.cos(a) * 1.15, t + 0.72, f + Math.sin(a) * 1.15), at(u - Math.cos(a) * 0.12, t + 1.35, f - Math.sin(a) * 0.12), 0.13, 0.1, 6); }
-    flameCards(fire, 'cFlame', at(u, t + 0.62, f), { n: 5, w: 1.9, h: 2.5, spread: 0.6, rand: r });
+    burn(u, f, t + 0.62);
     patch(u, f, q + 1.8, q + 1.8, 1.8);
   }
 

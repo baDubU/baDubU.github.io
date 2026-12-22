@@ -540,6 +540,22 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 .jm-mast { fill: none; stroke: var(--rule); stroke-width: 1.8; }
 .jm-title { font: italic 700 10px var(--font-head); fill: var(--accent); }
 .pw-label { font: 700 12px var(--font-ui); letter-spacing: .22em; fill: var(--muted); }
+/* Journeys slide (2026-12-18; assets/journey-slide.js): the small map of a journey, its name under it, the words beside it */
+.slide.jn-slide { --jn-water: color-mix(in srgb, var(--ink) 37%, #5f8fa8); --jn-trail: color-mix(in srgb, var(--ink) 12%, #bf4a2c);
+  --jn-ride: color-mix(in srgb, var(--ink) 55%, #a8752a); grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+.jn-slide-fig { margin: 0; }
+.slide-media.jn-slide-map { display: block; height: auto; min-height: 0; aspect-ratio: 1 / .52; padding: 0; border: 1px solid var(--rule); overflow: hidden; container-type: inline-size; }
+.jn-slide-map .jn-shore { stroke-width: 3; }
+.jn-slide-fig figcaption { font: 600 14px/1.4 var(--font-ui); color: var(--muted); margin-top: 8px; min-height: 2.8em; }
+.jn-slide-when { display: block; font-weight: 400; }
+.jn-slide .slide-text > p:first-child { margin-top: 0; }
+.jn-slide:not(.jn-slide-on) .jn-slide-go { display: none; }   /* no map yet: no journey to follow */
+.jn-slide-map .jn-marks > g, .jn-slide-map .jn-later { transition: opacity .35s ease; }
+.jn-slide-map .jn-marks > g.jn-mark-wait, .jn-slide-map .jn-later.jn-later-wait { opacity: 0; transition: none; }   /* gone at once, back gently */
+.jn-go { transition: opacity .5s ease; } .jn-go-ring { fill: var(--surface); stroke: var(--jn-trail); stroke-width: 3; } .jn-go-dot { fill: var(--jn-trail); }
+/* a narrow map takes the larger names drawn for phones (B-167) */
+@container (max-width: 470px) { .jn-slide-map .jn-words, .jn-slide-map .jn-marks { display: none; } .jn-slide-map .jn-marks-phone { display: inline; } }
+@media (max-width: 900px) { .slide.jn-slide { grid-template-columns: minmax(0, 1fr); gap: 12px; } .jn-slide-fig figcaption { min-height: 0; } }
 .slide-kicker { font: 700 var(--fs-label) var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
 .curated-kicker:empty { display: none; }
 .slide-text h3 { font-family: var(--font-head); font-size: 1.4rem; margin: 0 0 8px; line-height: 1.25; }
@@ -2038,9 +2054,11 @@ a.au-face:hover img { border-color: var(--accent); }
   }
 }
 /* phones: the same frame drawn small (inner-*.webp: four corners and four runs), 3px inside the binding's stamped
-   line, below the crest and above the foot; the corner fleurons drawn smaller (36px, were 66) to sit outside it, cut
-   free of their leather (fleuron-*.webp: its finer pebble showed as a square), and
-   the page and panels 10px narrower each side and lower, so the frame and its curved corners stand clear of them */
+   line, below the crest and above the foot, and the page and panels 10px narrower each side and lower, so the frame
+   and its curved corners stand clear of them. The crest and the closure come with the vine, rope and fillets either
+   side of them, out to the frame's edges as on a computer (phone-top.webp, phone-foot.webp: centred at one size, the
+   ends cropped by the frame, never squeezed; B-191, 2026-12-18); until then they stood alone, their lines cut short,
+   with a faint 36px fleuron in each corner */
 @media (max-width: 700px) {
   [data-theme^="oracles"] .lo-sides::before {
     background:
@@ -2052,12 +2070,8 @@ a.au-face:hover img { border-color: var(--accent); }
       url(/assets/oracles/inner-bottom.webp?v=45f3aa5327) left 29px bottom 42px / calc(100% - 58px) 26px no-repeat,
       url(/assets/oracles/inner-left.webp?v=213e2e7e4c) left 3px top 80px / 26px calc(100% - 148px) no-repeat,
       url(/assets/oracles/inner-right.webp?v=25931ae1fd) right 3px top 80px / 26px calc(100% - 148px) no-repeat,
-      var(--lo-img-crest) center top / 112px auto no-repeat,
-      var(--lo-img-foot) center bottom / 140px auto no-repeat,
-      url(/assets/oracles/fleuron-tl.webp?v=575edf6e49) left top / 36px auto no-repeat,
-      url(/assets/oracles/fleuron-tr.webp?v=debffd684a) right top / 36px auto no-repeat,
-      url(/assets/oracles/fleuron-bl.webp?v=0c454eedfd) left bottom / 36px auto no-repeat,
-      url(/assets/oracles/fleuron-br.webp?v=73d3e0349b) right bottom / 36px auto no-repeat;
+      url(/assets/oracles/phone-top.webp?v=d0b57457c7) center top / 690px auto no-repeat,
+      url(/assets/oracles/phone-foot.webp?v=a98b3a7a17) center bottom / 690px auto no-repeat;
   }
   [data-theme^="oracles"] main.wrap, [data-theme^="oracles"] main.wrap:has(.home-cols) { width: calc(100% - 50px); padding: 82px 0 82px; }
   [data-theme^="oracles"] main.wrap.mh-page { width: calc(100% - 50px); margin: 92px auto 82px; }

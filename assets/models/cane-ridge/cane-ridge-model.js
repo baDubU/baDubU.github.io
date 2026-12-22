@@ -73,7 +73,7 @@ export const CONFIG = {
     pulpit: { mode: 'in', pos: [0, 1.6, -14.6], yaw: 180, pitch: 2 },
     gallery: { mode: 'in', pos: [17.5, 8, 0], yaw: 50, pitch: -15 },
     roof: { mode: 'in', pos: [-4, 0, -6], yaw: 70, pitch: 58 },
-    camp: { mode: 'out', pos: [25, 9, -124], target: [-1, 4, -66], preset: '1801' },
+    camp: { mode: 'out', pos: [25, 9, -124], target: [2, 4, -66], preset: '1801' },
     plan: { mode: 'out', pos: [0, 92, 0.5], target: [0, 0, 0], cut: true },
   },
   reveal: {
@@ -576,8 +576,10 @@ export function build(T) {
 
   // ---------------- finishes (each switch picks between states the sources describe)
   // the camp ground of August 1801, on the north side; a witness put the stand "about 100 yards from the meeting-house"
-  // (Cleveland 1916, p. 99): it is drawn here about 40 ft off, so that both can be seen together
-  const camp = campGround(T, { O: V(0, 0, -62), F: V(0, 0, -1), ground: () => D.ground, sun: [-0.5, -0.8], tents: [[-35, -4, 46], [35, -4, 46], [-50, -4, 46], [50, -4, 46]] });
+  // (Cleveland 1916, p. 77): it is drawn here about 40 ft off, so that both can be seen together. Its fires burn on the ground before
+  // the tents (Davidson 1847, p. 138), not on the raised platforms of an Ohio meeting (until 2026-12-18)
+  const camp = campGround(T, { O: V(0, 0, -62), F: V(0, 0, -1), ground: () => D.ground, sun: [-0.5, -0.8], tents: [[-35, -4, 46], [35, -4, 46], [-50, -4, 46], [50, -4, 46]],
+    campFires: [-1, 1].flatMap((s) => [2.25, 14.75, 27.25].map((f) => [s * 25.8, f])) });
   root.add(camp);
 
   const doorOf = (id) => doors.find((d) => d.id === id);

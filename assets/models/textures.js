@@ -776,7 +776,7 @@ export function makeTextures() {
     if (flat) flatten(ctx, w, h, flat * w / tile[0]);
     const t = toTexture(c, tile, opts);
     t.name = name;
-    if (name === 'endGrain') t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    if (name === 'endGrain' || name === 'flame') t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;   // flame: tiled, its bright foot came out again as streaks in the air above the fire
     return t;
   };
   const refine = (name) => {

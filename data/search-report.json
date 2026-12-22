@@ -162,8 +162,9 @@
  "pages_indexed": 2582,
  "obituaries": 11673,
  "pdf_parts_indexed": 12477,
+ "pdf_index_parts": 5,
  "pages": 2582,
  "pdf_parts": 12477,
- "words": 24173,
- "seconds": 92
+ "words": 24192,
+ "seconds": 106
 }

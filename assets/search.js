@@ -1,7 +1,7 @@
 // Site search (search.html): full text of every page and of the PDFs, with Pagefind (indexes built by
 // tools/build_search.py into /pagefind/ and /pagefind-pdf/). No server: the browser downloads only the small index
 // pieces a search needs. Buttons in the People page's style choose what to show: All (web pages and PDFs in one list),
-// Web Pages, PDFs, or one section (People, Graves, Journals, Books & Lessons, Articles: the "Section" filter, in both
+// Web Pages, Documents (PDF, Word and PowerPoint files; its address is still ?show=pdf), or one section (People, Graves, Journals, Books & Lessons, Articles: the "Section" filter, in both
 // indexes). Filters with counts, Order (best match, oldest or newest first), "Did you mean" from the site's own words
 // (/data/search-words.json); the address keeps the search so it can be shared.
 // ?noworker=1 runs Pagefind on the main thread (headless tests: their virtual clock stalls Web Workers).
@@ -38,7 +38,7 @@
     pages: { all: ['web page', 'web pages'], people: ['person', 'people'], graves: ['grave', 'graves'],
       books: ['web page', 'web pages'], articles: ['web page', 'web pages'], media: ['recording', 'recordings'] },
     obits: { obits: ['obituary', 'obituaries'] },
-    pdf: { journals: ['journal issue', 'journal issues'], books: ['book or lesson PDF', 'books and lessons (PDF)'] }
+    pdf: { journals: ['journal issue', 'journal issues'], books: ['book or lesson file', 'book and lesson files'] }
   };
   var URLKEY = { Born: 'born', Collection: 'coll', Decade: 'decade' };
   var LABEL = { Born: 'Born', Collection: 'Collection', Decade: 'Published' };
@@ -188,8 +188,8 @@
       if (p.left.length && term) notes.push(leftOut(p.left));
       if (!found) notes.push(noneMessage(p.f));
       else if (use.every(function (e) { return res[e].partial; })) notes.push('Partial matches only.');
-      if (found && st.order) notes.push('Only results with a year are listed (people by birth, PDFs and obituaries by date of issue, recordings by year).');
-      if (found && shown.length === 1 && shown[0] === 'pdf') notes.push('The PDFs’ text was read from the scans by computer, so expect misspellings; the page links open the scan itself.');
+      if (found && st.order) notes.push('Only results with a year are listed (people by birth, documents and obituaries by date of issue, recordings by year).');
+      if (found && shown.length === 1 && shown[0] === 'pdf') notes.push('The text of scanned pages was read by computer, so expect misspellings; the page links open the scan itself.');
       status.textContent = notes.join(' ');
       seeAll(found);
       feed = { id: id, eng: shown, pages: [], pi: 0, pLoaded: 0, groups: [], gi: 0, pdfNext: 0 };
@@ -221,7 +221,7 @@
   function summary(eng) {
     var parts = [];
     eng.forEach(function (e) {
-      var w = (UNIT[e] && UNIT[e][st.show]) || (e === 'pdf' ? ['PDF', 'PDFs'] : ['web page', 'web pages']);
+      var w = (UNIT[e] && UNIT[e][st.show]) || (e === 'pdf' ? ['document', 'documents'] : ['web page', 'web pages']);
       var rec = e === 'pages' ? recordings() : 0;
       parts.push(plural(count(e) - rec, w));
       if (rec) parts.push(plural(rec, ['recording', 'recordings']));
@@ -231,13 +231,13 @@
     return plural(sum, ['result', 'results']) + ' · ' + parts.join(' · ');
   }
   function where() {
-    return { pdf: ' in the PDFs', journals: ' in the journals', people: ' among the people', graves: ' among the graves', obits: ' in the Gospel Advocate obituaries',
+    return { pdf: ' in the documents', journals: ' in the journals', people: ' among the people', graves: ' among the graves', obits: ' in the Gospel Advocate obituaries',
       books: ' in the books and lessons', articles: ' in the articles', pages: ' in the web pages',
       media: ' in the audio and video recordings' }[st.show] || '';
   }
   function leftOut(left, alone) {
     var bits = left.map(function (x) {
-      var what = x.e === 'pdf' ? 'PDFs' : 'web pages';
+      var what = x.e === 'pdf' ? 'documents' : 'web pages';
       return what + ' (they have no ' + x.why.map(function (k) { return WHY[k]; }).join(' or ') + ')';
     });
     return (alone ? 'No results: the filters chosen leave out the ' : 'Not including the ') + bits.join(' and ') + '.' +
