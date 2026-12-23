@@ -38,33 +38,31 @@
   });
 })();
 
-// The grave card on bios: the "Visit the grave" button (details.visit-corner), or the Gravesite in "On This Site"
-// (details.bi-grave, tools/bio_icons.py). Closes on a click elsewhere or Esc, and opens for printing so the burial
-// details are on paper.
+// "On This Site" on bios (details.bi-menu, tools/bio_icons.py). Esc goes back from an opened tile to the tiles, then closes the menu;
+// a click elsewhere, or on a link to a place on the same page, closes it; closed, it starts at the tiles again. It opens
+// at the grave for printing.
 (function () {
-  var d = document.querySelector('.visit-corner, .bi-grave');
-  if (!d) return;
-  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  var m = document.querySelector('.bi-menu');
+  if (!m) return;
+  function tile() { return m.querySelector('.bi-d[open]'); }
+  document.addEventListener('click', function (e) {
+    if (m.open && (!m.contains(e.target) || e.target.closest('a[href^="#"]'))) m.open = false;
+  });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && d.open) { d.open = false; d.querySelector('summary').focus(); e.preventDefault(); }
+    if (e.key !== 'Escape' || !m.open) return;
+    var d = tile() || m;
+    d.open = false; d.querySelector('summary').focus();
   });
-  var was = false;
-  window.addEventListener('beforeprint', function () { was = d.open; d.open = true; });
-  window.addEventListener('afterprint', function () { d.open = was; });
-})();
-
-// "On This Site" on bios (nav.bio-icons, tools/bio_icons.py): on phones one button, "On This Site (8)", opens the list
-// (site.css); it closes on a click elsewhere or Esc. Without this script the list simply shows.
-(function () {
-  var nav = document.querySelector('.bio-icons'), btn = nav && nav.querySelector('.bi-toggle');
-  if (!btn) return;
-  nav.classList.add('bi-js'); btn.hidden = false;
-  function set(open) { nav.classList.toggle('bi-open', open); btn.setAttribute('aria-expanded', String(open)); }
-  btn.addEventListener('click', function () { set(!nav.classList.contains('bi-open')); });
-  document.addEventListener('click', function (e) { if (nav.classList.contains('bi-open') && !nav.contains(e.target)) set(false); });
-  document.addEventListener('keydown', function (e) {   // an open grave card closes first (above)
-    if (e.key === 'Escape' && !e.defaultPrevented && nav.classList.contains('bi-open')) { set(false); btn.focus(); }
+  function glow(el) { if (!el) return; el.classList.remove('bi-glow'); void el.offsetWidth; el.classList.add('bi-glow'); }
+  m.addEventListener('click', function (e) {   // a gray tile opens nothing: it glows, and so does Send Us More
+    var none = e.target.closest('.bi-none .bi-it');
+    if (none) { glow(none); glow(m.querySelector('.bi-ask .bi-it')); }
   });
+  m.addEventListener('animationend', function (e) { if (e.animationName === 'bi-glow') e.target.classList.remove('bi-glow'); });
+  m.addEventListener('toggle', function () { var d = tile(); if (!m.open && d) d.open = false; });
+  var was = false, had = null;
+  window.addEventListener('beforeprint', function () { var g = m.querySelector('.bi-grave'); was = m.open; had = tile(); m.open = true; if (g) g.open = true; });
+  window.addEventListener('afterprint', function () { var d = tile(); if (d) d.open = false; m.open = was; if (was && had) had.open = true; });
 })();
 
 // Curated Content row: Back/Next, loops, auto-advances every 15 s.

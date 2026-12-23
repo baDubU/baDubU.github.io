@@ -28,6 +28,14 @@
   function mark(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
   if (topic && fbField) { topic.addEventListener('change', updateTopic); updateTopic(); }
 
+  // From "Send Us More" on a biography (?about=<name>, tools/bio_icons.py): the topic is chosen and the message starts with the name.
+  var about = (new URLSearchParams(location.search).get('about') || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  var start = about ? 'About ' + about + ':' : '';
+  if (start && !msg.value) {
+    msg.value = start + '\n\n'; updateCount();
+    if (topic) { topic.value = 'Contribution (photos, documents, records)'; updateTopic(); }
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.name.value.trim(), email = form.email.value.trim(), fb = form.facebook.value.trim(), text = msg.value.trim();
@@ -37,7 +45,7 @@
     mark(form.email, !emailOk); if (!emailOk) errs.push('Please enter a valid email address so we can reply.');
     var fbOk = !fb || /^(https:\/\/)?(www\.|m\.|web\.)?(facebook\.com|fb\.com)\//i.test(fb);
     mark(form.facebook, !fbOk); if (!fbOk) errs.push('The Facebook link should look like https://facebook.com/yourname (or leave it blank).');
-    var msgOk = text.length >= 10 && text.length <= MAX;
+    var msgOk = text.length >= 10 && text.length <= MAX && text !== start;
     mark(msg, !msgOk); if (!msgOk) errs.push('Please write a message between 10 and ' + MAX.toLocaleString() + ' characters.');
     if (errs.length) { show(errs.join(' '), 'error'); return; }
 

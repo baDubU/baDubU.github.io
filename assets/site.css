@@ -160,16 +160,13 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 [data-theme="reading"] .content.person .p-pageheader + p { font-variant: small-caps; letter-spacing: .06em; font-size: 1.15rem; color: var(--muted); }
 [data-theme="reading"] .content { border-top: 4px double var(--rule); }
 
-/* ---------- "Visit the grave" button & card, nearby graves
-   Bios with a grave location get a small square button at the top-right of the page box (details.visit-corner,
-   tools/build_demo.py). It takes no room in the text, so pictures centred under the name stay centred, and the
-   card drops down over the text when opened. site.js closes it on an outside click or Esc. Phones: the button sits
-   under the life dates and the card opens in place. Creath, Harbinger, the Ledger and Living
-   Oracles frame the whole page column (breadcrumbs included), so there the button sits at that frame's top-right, on
-   the breadcrumb row.
-   Every style draws the button like Living Oracles' (owner's choice, 2026-11-20): a paper button lit from above
-   (light top, darker foot), a darker line than the style's rules, and the card in a darker line too. The colours
-   come from each style's own tokens; Oracles sets its exact ones, the dark styles light the button from inside. */
+/* ---------- the corner of a biography, the grave card, nearby graves
+   Every biography has a button at the top-right of the page box, "On This Site" (.bio-icons, below; until 2026-12-23 "Visit the
+   grave", archive/README.md). It takes no room in the text, so pictures centred under the name stay centred. Creath,
+   Harbinger, the Ledger and Living Oracles frame the whole page column (breadcrumbs included), so there the button sits at that
+   frame's top-right, on the breadcrumb row. Every style draws it like Living Oracles' (owner's choice, 2026-11-20): a paper
+   button lit from above (light top, darker foot), a darker line than the style's rules, and the card in a darker line too. The
+   colours come from each style's own tokens; Oracles sets its exact ones, the dark styles light the button from inside. */
 :root {
   --visit-btn-top: color-mix(in srgb, var(--surface) 55%, #fff);
   --visit-btn-foot: color-mix(in srgb, var(--surface-2) 85%, var(--rule));
@@ -186,32 +183,21 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
   font-family: var(--font-ui); font-size: 16px; background: var(--surface-2); border: 1px solid var(--visit-card-line);
   border-radius: 0; padding: 14px 18px; margin: 0 0 24px;
 }
-.content.has-grave { position: relative; }
-.visit-corner { position: absolute; top: 14px; right: 14px; z-index: 5; font-family: var(--font-ui); }
-.visit-corner summary {
-  list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px;
-  border: 1px solid var(--visit-btn-line); border-radius: 0; background: linear-gradient(var(--visit-btn-top), var(--visit-btn-foot));
-  font-size: 15px; color: var(--ink);
-}
-.visit-corner summary::-webkit-details-marker { display: none; }
-.visit-corner summary:hover { border-color: var(--ink); }   /* open, it stays as it was (the Oracles button) */
-.visit-corner .ico { font-size: 18px; line-height: 1; }
-.visit-corner .visit-card { position: absolute; right: 0; top: calc(100% + 6px); width: 330px; margin: 0; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.content.has-bio-icons { position: relative; }
+.bio-icons { position: absolute; top: 14px; right: 14px; z-index: 5; font-family: var(--font-ui); }
 @media (min-width: 701px) {
-  .content.has-grave { padding-top: 64px; }   /* the button gets its own strip above the name, so long titles never run under it */
+  .content.has-bio-icons { padding-top: 64px; }   /* the button gets its own strip above the name, so long titles never run under it */
 }
-:is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.visit-corner) { position: relative; }
-:is([data-theme^="creath"], [data-theme="harbinger"]) .content.has-grave { position: static; }
-[data-theme^="creath"] main.mh-page .content.has-grave { padding-top: 8px; }
-[data-theme="harbinger"] .content.has-grave { padding-top: 12px; }
-[data-theme^="creath"] .visit-corner { top: 27px; right: clamp(16px, 3.5vw, 44px); }
-[data-theme="harbinger"] .visit-corner { top: 4px; right: clamp(14px, 3vw, 36px); }
-:is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.visit-corner) .crumbs { padding-right: 190px; }
-[data-theme="harbinger"] main.mh-page:has(.visit-corner) .crumbs { padding-left: 190px; }
+:is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.bio-icons) { position: relative; }
+:is([data-theme^="creath"], [data-theme="harbinger"]) .content.has-bio-icons { position: static; }
+[data-theme^="creath"] main.mh-page .content.has-bio-icons { padding-top: 8px; }
+[data-theme="harbinger"] .content.has-bio-icons { padding-top: 12px; }
+[data-theme^="creath"] .bio-icons { top: 27px; right: clamp(16px, 3.5vw, 44px); }
+[data-theme="harbinger"] .bio-icons { top: 4px; right: clamp(14px, 3vw, 36px); }
+:is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.bio-icons) .crumbs { padding-right: 292px; }
+[data-theme="harbinger"] main.mh-page:has(.bio-icons) .crumbs { padding-left: 292px; }
 @media (max-width: 700px) {
-  .visit-corner, :is([data-theme^="creath"], [data-theme="harbinger"]) .visit-corner { position: static; text-align: center; margin: 0 0 18px; }
-  .visit-corner .visit-card { position: static; width: auto; text-align: left; margin-top: 8px; box-shadow: none; }
-  :is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.visit-corner) .crumbs { padding-left: 0; padding-right: 0; }
+  :is([data-theme^="creath"], [data-theme="harbinger"]) main.mh-page:has(.bio-icons) .crumbs { padding-left: 0; padding-right: 0; }
 }
 .visit-card h2, .nearby h2, .media-list h2, .bio-quotes h2 { font: 700 13px var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .visit-card dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 10px; }
@@ -222,65 +208,96 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 .editor-note cite { font-style: normal; }
 .visit-card .gps { font-family: ui-monospace, Consolas, monospace; }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-/* ---------- "On This Site" on biographies (tools/bio_icons.py; the owner's pick of 2026-12-22, option 7b of
-   planning/bio-icons-options/, in the Upper right place): a large emoji with a word and a count in brackets for each
-   thing the site has on the person, in a thin-ruled panel with no fill at the top right of the page box. It takes the
-   place of the "Visit the grave" button: the Gravesite opens the same card, beside the panel. The panel floats, so the
-   name, picture and text make room for it and nothing runs under it. "On This Site" is set in the style's own heading
-   type, the words in its caption type. Phones (700px and under): one button, "On This Site (8) ▾", at the top right,
-   opens the list over the page (site.js); without JavaScript the list shows in place. */
-.bio-icons { float: right; position: relative; z-index: 5; margin: 4px 0 18px 28px; font-family: var(--font-ui); }
-.bio-icons .bi-panel {
-  position: relative; width: max-content; min-width: 190px; max-width: 280px; padding: 9px 14px 10px;
-  border: 1px solid var(--rule); border-radius: var(--radius); background: transparent; text-align: left;
-}
-.bio-icons .bi-head {
-  font-family: var(--font-head); font-weight: 700; font-size: 1.15rem; line-height: 1.2; color: var(--ink);
-  border-bottom: 1px solid var(--rule); padding: 0 0 6px; margin: 0 0 5px;
-}
-.content .bio-icons .bi-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
-.content .bio-icons .bi-list li { margin: 0; padding: 0; }
-.bio-icons .bi-it { display: flex; align-items: center; gap: 11px; min-height: 36px; color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; }
-.bio-icons summary.bi-it::-webkit-details-marker { display: none; }
-.bio-icons .bi-g {
-  flex: none; display: grid; place-items: center; width: 36px; height: 35px;
-  font: 32px/1 "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
-}
-.bio-icons .bi-cap { font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap; }
-.bio-icons .bi-n { color: var(--muted); font-weight: 400; font-variant-numeric: oldstyle-nums; }
-.bio-icons .bi-it:hover .bi-cap, .bio-icons .bi-grave[open] > summary .bi-cap { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.bio-icons .bi-it:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
-.bio-icons .bi-grave .visit-card { position: absolute; right: calc(100% + 10px); top: -1px; width: 330px; margin: 0; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+/* ---------- "On This Site" on biographies (tools/bio_icons.py; owner, 2026-12-22 and 12-23): a menu at the top right of
+   every biography (its place in each style is above). One button, closed until it is clicked, that
+   shows the first symbols; its panel floats over the page, so the name, picture and text never move. In the panel, tiles
+   three across, a large emoji with a word and a count; a click on one puts what it holds in the tiles' place, with Back
+   to return, and Send Us More fills the space left over. What a reader could send us and has not is a gray tile. On phones the panel is a sheet at the foot of the screen. The words are in
+   the biography's own type, size and style in every style, so nothing here sets a font for them. It works without
+   JavaScript; site.js closes it on a click elsewhere or Esc. */
+.bio-icons { font: inherit; text-indent: 0; text-align: left; }
+.bio-icons summary { list-style: none; cursor: pointer; }
+.bio-icons summary::-webkit-details-marker { display: none; }
+.bio-icons :is(.bi-g, .bi-peek span:not(.bi-n)) { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
 .bio-icons .bi-toggle {
-  font: 700 15px/1 var(--font-ui); padding: 8px 12px; min-height: 36px; cursor: pointer; color: var(--ink); white-space: nowrap;
-  border: 1px solid var(--visit-btn-line); border-radius: 0; background: linear-gradient(var(--visit-btn-top), var(--visit-btn-foot));
+  display: inline-flex; align-items: center; gap: 9px; box-sizing: border-box; min-height: 38px; padding: 5px 12px; line-height: 1.2;
+  color: var(--ink); white-space: nowrap; border: 1px solid var(--visit-btn-line); background: linear-gradient(var(--visit-btn-top), var(--visit-btn-foot));
 }
-.bio-icons .bi-toggle .bi-n { font-weight: 400; }
-/* each style's own type: the title's for the heading, its small capitals or captions for the words */
-[data-theme^="oracles"] .bio-icons .bi-panel { border-color: #b29668; }
-[data-theme^="oracles"] .bio-icons .bi-head { border-bottom-color: #c9b48a; }
-[data-theme^="oracles"] .bio-icons .bi-cap { font: 600 16.5px/1.15 var(--lo-title); letter-spacing: .03em; }
-[data-theme^="creath"] .bio-icons .bi-cap { font: 400 16.5px/1.2 var(--font-body); font-variant: small-caps; letter-spacing: .05em; }
-[data-theme="harbinger"] .bio-icons .bi-head { font: 600 1rem/1.25 var(--mh-head); text-transform: uppercase; letter-spacing: .05em; }
-[data-theme="harbinger"] .bio-icons .bi-cap { font: 400 12px/1.2 var(--font-body); text-transform: uppercase; letter-spacing: .16em; }
-[data-theme^="ledger"] .bio-icons .bi-head { font-family: var(--lg-print); }
-@media (min-width: 701px) {
-  .bio-icons .bi-toggle { display: none; }
+.bio-icons .bi-toggle::after { content: ""; border: 5px solid transparent; border-top-color: currentColor; border-bottom: 0; transition: transform .15s; }
+.bio-icons .bi-menu[open] > .bi-toggle::after { transform: rotate(180deg); }
+.bio-icons .bi-toggle:hover { border-color: var(--ink); }
+.bio-icons .bi-peek { display: inline-flex; align-items: center; gap: 4px; }
+.bio-icons .bi-peek span:not(.bi-n) { font-size: 20px; line-height: 1; }
+.bio-icons .bi-n { color: var(--muted); }
+.bio-icons .bi-panel {
+  position: absolute; top: calc(100% + 6px); right: 0; width: 400px; max-width: 100vw; max-height: 78vh; overflow-y: auto; overscroll-behavior: contain;
+  box-sizing: border-box; padding: 12px; border: 1px solid var(--visit-card-line); border-radius: var(--radius);
+  background: var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,.2); animation: bi-drop .16s ease-out;
 }
+@keyframes bi-drop { from { opacity: 0; transform: translateY(-6px); } }
+.content .bio-icons :is(.bi-list, .bi-things) { list-style: none; margin: 0; padding: 0; }
+.content .bio-icons .bi-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.content .bio-icons li { margin: 0; padding: 0; }
+.content .bio-icons li::before { content: none; }
+.bio-icons .bi-list > li { display: grid; }
+.bio-icons .bi-it {   /* a tile */
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; box-sizing: border-box;
+  height: 100%; min-height: 112px; padding: 12px 4px 8px; line-height: 1.2; text-align: center; color: var(--ink); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-2) 45%, var(--surface));
+  transition: background .12s, border-color .12s;
+}
+.bio-icons .bi-it:hover { color: var(--ink); background: var(--surface-2); border-color: var(--visit-btn-line); }
+.bio-icons :is(.bi-it, .bi-toggle):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.bio-icons .bi-g { font-size: 38px; line-height: 1; margin-bottom: 5px; }
+.bio-icons .bi-back { display: none; }
+/* a tile opened: it takes the whole panel, and its own tile becomes the line at the top with Back */
+.bio-icons .bi-list:has(.bi-d[open]) > li:not(:has(.bi-d[open])) { display: none; }
+.bio-icons .bi-list > li:has(.bi-d[open]) { grid-column: 1 / -1; }
+.bio-icons .bi-d[open] > .bi-it {
+  flex-direction: row; justify-content: flex-start; gap: 8px; height: auto; min-height: 44px; padding: 0 4px 8px; margin-bottom: 8px;
+  border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: none;
+}
+.bio-icons .bi-d[open] > .bi-it .bi-g { font-size: 26px; margin: 0; }
+.bio-icons .bi-d[open] > .bi-it .bi-back { display: inline-flex; align-items: center; gap: 7px; margin-right: 10px; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.bio-icons .bi-back::before { content: ""; width: 8px; height: 8px; margin-left: 3px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.bio-icons .bi-things a { display: block; padding: 6px 4px; line-height: 1.3; overflow-wrap: anywhere; }
+.bio-icons .bi-all { font-style: italic; }
+.bio-icons .bi-grave .visit-card { margin: 0; padding: 4px; border: 0; background: none; }
+.bio-icons .bi-grave .visit-card, .bio-icons .bi-grave .visit-card :is(dl, dt, dd, .gps) { font-family: inherit; font-size: inherit; }
+.bio-icons .bi-grave .visit-card h2 { display: none; }   /* "Gravesite" above already says it */
+/* not on the site yet: gray, and it opens nothing; a click makes it and Send Us More glow (site.js) */
+.bio-icons .bi-none .bi-it { cursor: default; color: var(--muted); background: none; border-color: color-mix(in srgb, var(--rule) 55%, transparent); }
+.bio-icons .bi-none .bi-g { filter: grayscale(1); opacity: .42; }
+.bio-icons .bi-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bio-icons .bi-yes { font-weight: 700; }
+.bio-icons .bi-glow { animation: bi-glow 1.1s ease-out; }
+@keyframes bi-glow {
+  0%, 100% { box-shadow: 0 0 0 0 transparent; }
+  30% { box-shadow: 0 0 0 2px var(--bi-shine), 0 0 16px 4px var(--bi-shine); border-color: var(--bi-shine); }
+}
+.bio-icons { --bi-shine: #d9a72e; }
+/* Send Us More: a dashed place for what is still missing */
+.bio-icons .bi-ask .bi-it { border: 1px dashed var(--visit-btn-line); background: none; }
+.bio-icons .bi-ask-2 { grid-column: span 2; }
+.bio-icons .bi-ask-3 { grid-column: 1 / -1; }
+.bio-icons .bi-ask-3 .bi-it { min-height: 92px; }
+.bio-quotes .q-item[id] { scroll-margin-top: 20px; }
 @media (max-width: 700px) {
-  .bio-icons { float: none; display: flex; justify-content: flex-end; margin: 0 0 8px; }
-  .bio-icons.bi-js:not(.bi-open) .bi-panel { display: none; }
-  .bio-icons.bi-js .bi-panel {
-    position: absolute; top: calc(100% + 6px); right: 0; width: min(320px, calc(100vw - 32px)); max-width: none;
-    background: var(--surface); box-shadow: 0 6px 18px rgba(0,0,0,.16);   /* the page's paper behind it, or the text shows through */
+  main .content .bio-icons { position: relative; top: auto; right: auto; text-align: right; margin: 0 0 8px; }
+  main:has(.bi-menu[open]) { z-index: 30; }
+  .bio-icons:has(.bi-menu[open]) { z-index: 30; }
+  .bio-icons .bi-menu[open] > .bi-toggle::before { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,.42); }   /* the page dims; a tap on it closes the sheet */
+  .bio-icons .bi-panel {
+    position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: auto; max-width: none; max-height: 76vh; text-align: left;
+    padding: 14px 14px calc(18px + env(safe-area-inset-bottom, 0px)); border-width: 1px 0 0; border-radius: 16px 16px 0 0;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.28); animation-name: bi-rise; animation-duration: .2s;
   }
-  .bio-icons .bi-grave .visit-card { position: static; width: auto; margin: 6px 0 8px; box-shadow: none; }
 }
-@media print {
-  .bio-icons { float: none; }
-  .bio-icons .bi-toggle { display: none; }
-  .bio-icons .bi-panel { display: block !important; position: static; box-shadow: none; }
-  .bio-icons .bi-grave .visit-card { position: static; width: auto; box-shadow: none; }   /* site.js opens it, so the burial details print */
+@keyframes bi-rise { from { transform: translateY(40%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bio-icons :is(.bi-panel, .bi-it) { animation: none; transition: none; } .bio-icons .bi-toggle::after { transition: none; } }
+@media print {   /* site.js opens the menu and the grave, so the burial details print */
+  .content .bio-icons, .bio-icons .bi-panel { position: static !important; width: auto; max-height: none; box-shadow: none; }
+  .bio-icons :is(.bi-toggle, .bi-ask, .bi-none, .bi-back) { display: none !important; }
 }
 /* Place maps (B-03): in place of the owner's old Google Maps frames (tools/body_cleanup.py place_maps, assets/place-map.js) */
 .place-map { display: block; width: 100%; max-width: 600px; margin: 10px auto; font-family: var(--font-ui); font-size: 15px; text-align: center; text-indent: 0; }
@@ -499,9 +516,7 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
   .preview-bar, .site-header, .site-footer, .nav-toggle, .btns, .nearby { display: none !important; }
   body { background: #fff; font-size: 12pt; }
   .content { border: 0; box-shadow: none; padding: 0; max-width: none; }
-  .content.has-grave { padding-top: 0; }
-  .visit-corner, .visit-corner .visit-card { position: static !important; width: auto; box-shadow: none; }
-  .visit-corner summary { display: none; }   /* site.js opens the card before printing, so the burial details print */
+  .content.has-bio-icons { padding-top: 0; }
 }
 
 /* ---------- contact form */
@@ -1896,13 +1911,13 @@ a.au-face:hover img { border-color: var(--accent); }
 [data-theme^="oracles"] .content.person .p-pageheader + p { font-variant: small-caps; letter-spacing: .06em; font-size: 1.15rem; color: var(--muted); }
 [data-theme^="oracles"] .content hr { border: 0; height: 2px; width: min(340px, 60%); margin: 1.8em auto; background: linear-gradient(#8a6d3e, #d2ae6a); }
 [data-theme^="oracles"] .content blockquote { border-left-color: #5a4126; color: #3a2f24; }
-/* "Visit the grave" on the breadcrumb row, as in Creath, Harbinger and the Ledger: the page box has no strip of its own
+/* "On This Site" on the breadcrumb row, as in Creath, Harbinger and the Ledger: the page box has no strip of its own
    above the name here, so at the box's corner the button lay over the end of the name (B-137) */
 @media (min-width: 701px) {
-  [data-theme^="oracles"] main.mh-page:has(.visit-corner) { position: relative; }
-  [data-theme^="oracles"] main.mh-page .content.has-grave { position: static; }
-  [data-theme^="oracles"] .visit-corner { top: calc(clamp(18px, calc(26 * var(--s)), 40px) - 6px); right: clamp(22px, calc(48 * var(--s)), 64px); }   /* the page's own padding */
-  [data-theme^="oracles"] main.mh-page:has(.visit-corner) > .crumbs { padding-right: 190px; }
+  [data-theme^="oracles"] main.mh-page:has(.bio-icons) { position: relative; }
+  [data-theme^="oracles"] main.mh-page .content.has-bio-icons { position: static; }
+  [data-theme^="oracles"] .bio-icons { top: calc(clamp(18px, calc(26 * var(--s)), 40px) - 6px); right: clamp(22px, calc(48 * var(--s)), 64px); }   /* the page's own padding */
+  [data-theme^="oracles"] main.mh-page:has(.bio-icons) > .crumbs { padding-right: 292px; }
 }
 :root[data-theme^="oracles"] { --visit-btn-top: #fbf3e2; --visit-btn-foot: #eadcbf; --visit-btn-line: #8a7550; --visit-card-line: #b29668; }
 [data-theme^="oracles"] .nearby { border-top: 1px solid #c9b48a; }
@@ -2187,16 +2202,25 @@ a.au-face:hover img { border-color: var(--accent); }
    border-image: the top (430 mockup px), the foot (550) and one length of the vine (247) that repeats between them at its
    natural size, never stretched; it stops under the clasp on the foot. The box's padding keeps it out of the other two. */
 [data-theme="oraclesf"] {
-  --b71-top: url(/assets/oracles/b71-top-f.webp?v=6be6acd193); --b71-side: url(/assets/oracles/b71-side-f.webp?v=d9390079f4); --b71-foot: url(/assets/oracles/b71-foot-f.webp?v=c531478cde);
-  --b71-phonetop: url(/assets/oracles/b71-phonetop-f.webp?v=da37469f3b); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-f.webp?v=13de0ebd71);
+  --b71-top: url(/assets/oracles/b71-top-f.webp?v=285c6fa8a0); --b71-side: url(/assets/oracles/b71-side-f.webp?v=43ca834f5b); --b71-foot: url(/assets/oracles/b71-foot-f.webp?v=26278d19b6);
+  --b71-phonetop: url(/assets/oracles/b71-phonetop-f.webp?v=8d2f926c93); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-f.webp?v=a997d5b642);
+  --lo-img-crest-top: url(/assets/oracles/b71-crest-top-f.webp?v=6ff1ea4daf);
 }
 [data-theme="oraclesg"] {
-  --b71-top: url(/assets/oracles/b71-top-g.webp?v=a216f3f8b6); --b71-side: url(/assets/oracles/b71-side-g.webp?v=e746d89d61); --b71-foot: url(/assets/oracles/b71-foot-g.webp?v=aa81609a17);
-  --b71-phonetop: url(/assets/oracles/b71-phonetop-g.webp?v=ec5cfe5105); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-g.webp?v=48f3ac1789);
-  --b71-band: url(/assets/oracles/b71-band-g.webp?v=7887fb2755); --b71-band-foot: url(/assets/oracles/b71-band-foot-g.webp?v=002cc5c37c);
+  --b71-top: url(/assets/oracles/b71-top-g.webp?v=09dc55e556); --b71-side: url(/assets/oracles/b71-side-g.webp?v=c6070c4e91); --b71-foot: url(/assets/oracles/b71-foot-g.webp?v=27b8396284);
+  --b71-phonetop: url(/assets/oracles/b71-phonetop-g.webp?v=1e55677770); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-g.webp?v=13bae66bdb);
+  --b71-band: url(/assets/oracles/b71-band-g.webp?v=84a6d771a0); --b71-band-foot: url(/assets/oracles/b71-band-foot-g.webp?v=d3e3bf6df4);
+}
+/* H, "Bindery" (2026-12-23): F's layout, lines, crest, paper and gold, with ChatGPT's corners, vines, scrolls and finer leather
+   (planning/chatGPT_designs/Living-Oracles-Bindery/; its finished files, not re-encoded). TRIAL, as F and G */
+[data-theme="oraclesh"] {
+  --lo-leather: url(/assets/oracles/b71-leather-h.webp?v=c36a9988c3);
+  --b71-top: url(/assets/oracles/b71-top-h.webp?v=4c8bfffd17); --b71-side: url(/assets/oracles/b71-side-h.webp?v=45f90e54ff); --b71-foot: url(/assets/oracles/b71-foot-h.webp?v=33ecc290f6);
+  --b71-phonetop: url(/assets/oracles/b71-phonetop-h.webp?v=f9e1fb0659); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-h.webp?v=28966d843b);
+  --lo-img-crest-top: url(/assets/oracles/b71-crest-top-h.webp?v=6ff1ea4daf);
 }
 @media screen and (min-width: 701px) {
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) .lo-sides {
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .lo-sides {
     border-image: none; box-sizing: border-box; min-height: calc(930 * var(--s));
     padding: calc(351 * var(--s)) 0 calc(440 * var(--s));
     background:
@@ -2205,9 +2229,20 @@ a.au-face:hover img { border-color: var(--accent); }
       var(--b71-side) 50% 0 / calc(1671 * var(--s)) calc(247 * var(--s)) repeat-y content-box;
   }
   /* the inner frame lies deeper than Living Oracles' and its hollow corners are larger: the page clears them as there */
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:not(.mh-page) { padding-top: calc(233 * var(--s)); padding-bottom: calc(239 * var(--s)); }
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:has(.home-cols) { padding-top: calc(178 * var(--s)); }
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap.mh-page { margin-top: calc(233 * var(--s)); margin-bottom: calc(239 * var(--s)); }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap:not(.mh-page) { padding-top: calc(233 * var(--s)); padding-bottom: calc(239 * var(--s)); }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap:has(.home-cols) { padding-top: calc(178 * var(--s)); }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap.mh-page { margin-top: calc(233 * var(--s)); margin-bottom: calc(239 * var(--s)); }
+  /* H: the box's and its three pictures' width in whole, even pixels, or the browser rounds the repeating one by itself and the outer lines
+     jog a pixel where they meet (seen at 1920px in F too); without round() the rule is skipped and it is laid as F's */
+  @supports (width: round(1px, 2px)) {
+    [data-theme="oraclesh"] .lo-sides {
+      --b71-w: round(calc(1671 * var(--s)), 2px);
+      width: min(100%, var(--b71-w));
+      background-size: var(--b71-w) calc(550 * var(--s)), var(--b71-w) calc(430 * var(--s)), var(--b71-w) calc(247 * var(--s));
+    }
+  }
+  /* F's and H's finial is see-through: the leather and its lamplight show under it, so they are not laid twice */
+  :is([data-theme="oraclesf"], [data-theme="oraclesh"]) .site-header::before { background: var(--lo-img-crest-top) center bottom / 100% 100% no-repeat; }
   /* G: the fan has no tip above the cover, so the crest's finial goes; the border lies above and below the page */
   [data-theme="oraclesg"] .site-header::before { content: none; }
   [data-theme="oraclesg"] .site-header { margin-bottom: calc(8 * var(--s)); }
@@ -2229,7 +2264,7 @@ a.au-face:hover img { border-color: var(--accent); }
 /* phones: Living Oracles' small frame, its bands the book's border with the crest (F) or the fan (G) between; the foot's is
    as deep as the top's, so the frame and the page end 14px higher there */
 @media (max-width: 700px) {
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) .lo-sides::before {
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .lo-sides::before {
     background:
       url(/assets/oracles/inner-tl.webp?v=843bf71e06) left 3px top 64px / 26px 26px no-repeat,
       url(/assets/oracles/inner-tr.webp?v=fdabe68846) right 3px top 64px / 26px 26px no-repeat,
@@ -2242,10 +2277,34 @@ a.au-face:hover img { border-color: var(--accent); }
       var(--b71-phonetop) center top 1px / 690px 62px no-repeat,
       var(--b71-phonefoot) center bottom 1px / 690px 54px no-repeat;
   }
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:not(.mh-page) { padding-bottom: 96px; }
-  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap.mh-page { margin-bottom: 96px; }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap:not(.mh-page) { padding-bottom: 96px; }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap.mh-page { margin-bottom: 96px; }
 }
-[data-theme="oraclesg"] .tp-flourish svg { width: clamp(104px, calc(140 * var(--s)), 150px); height: clamp(25px, calc(33.6 * var(--s)), 36px); background: url(/assets/oracles/b71-scroll-g.webp?v=47d9b9db48) center / 100% 100% no-repeat; }
+/* as new (owner, 2026-12-23: "I want this to look clean and new"): none of Living Oracles' stains, rubbed edges, flecks,
+   blotched paper or pitted gold; the page's frame is the same nine lines, plain */
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) {
+  --lo-stain: 0; --lo-rub: 0;
+  --lo-paper: url(/assets/oracles/b71-paper.webp?v=8314ab4b61) 0 0 / 512px 512px, var(--surface);
+}
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) body { background: var(--lo-binding) var(--lo-leather) 0 0 / calc(200 * var(--s)) auto repeat; }
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .lo-sides::after { content: none; }
+@media (min-width: 701px) { :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .lo-sides::before { content: none; } }
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main:not(.mh-page) .panel::before, :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) main.wrap.mh-page::before {
+  border: 0; border-image: none;
+  box-shadow: inset 0 0 0 1px #090705, inset 0 0 0 2px #71665a, inset 0 0 0 3px #968a77, inset 0 0 0 5px #100c09,
+    inset 0 0 0 6px #7e6642, inset 0 0 0 7px #e6be7d, inset 0 0 0 8px #b29668, inset 0 0 0 9px #d8c8a8;
+}
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .tp-big {
+  background: linear-gradient(#fbe7ae 30%, #eccb8a 40%, #e3ba74 58%, #d9ae67 84%, #ecca88 93%, #a8885a 99%);
+  -webkit-background-clip: text; background-clip: text;
+}
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .tp-small { background: linear-gradient(#e0cf98, #e0cf98); -webkit-background-clip: text; background-clip: text; }
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list > li > a, :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list summary {
+  background: linear-gradient(#fbe7ae 36%, #eccb8a 46%, #e3ba74 56%, #d9ae67 66%); -webkit-background-clip: text; background-clip: text;
+}
+:is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list > li > a:hover, :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list summary:hover { background-image: linear-gradient(#fff3cc 40%, #f3dca0 55%, #ecd08e 66%); }
+@media print { :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) :is(.panel, main.wrap.mh-page)::before { content: none; } }
+[data-theme="oraclesg"] .tp-flourish svg { width: clamp(104px, calc(140 * var(--s)), 150px); height: clamp(25px, calc(33.6 * var(--s)), 36px); background: url(/assets/oracles/b71-scroll-g.webp?v=223dec09fc) center / 100% 100% no-repeat; }
 @media (max-width: 700px) { [data-theme="oraclesg"] .tp-flourish svg { width: 104px; height: 25px; } }
 
 
@@ -2454,10 +2513,10 @@ a.au-face:hover img { border-color: var(--accent); }
 [data-theme^="ledger"] .crumbs { font-family: var(--lg-print); color: var(--muted); border-bottom: 3px double var(--lg-red); padding-bottom: 6px; margin: 0 0 18px; }
 /* "Visit the grave" on the heading row, at its right end, as Creath and Harbinger put it on theirs (the page has no
    strip of its own above the name) */
-[data-theme^="ledger"] main.mh-page .content.has-grave { position: static; }
+[data-theme^="ledger"] main.mh-page .content.has-bio-icons { position: static; }
 @media (min-width: 701px) {
-  [data-theme^="ledger"] .visit-corner { top: 5px; right: var(--lg-pr); }
-  [data-theme^="ledger"] main.mh-page:has(.visit-corner) > .crumbs { padding-right: calc(var(--lg-pr) + 192px); }
+  [data-theme^="ledger"] .bio-icons { top: 5px; right: var(--lg-pr); }
+  [data-theme^="ledger"] main.mh-page:has(.bio-icons) > .crumbs { padding-right: calc(var(--lg-pr) + 292px); }
 }
 /* between tablets and wide screens the printed menu is tightened so the search box stays on its line */
 @media (min-width: 861px) and (max-width: 1280px) {

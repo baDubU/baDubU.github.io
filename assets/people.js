@@ -1,7 +1,8 @@
 // People page: browse every person by portrait. Ways to choose: Key Figures · Random (default) · Women ·
 // Black & Other Heritage · Songwriters · Recently Updated · State (N-10: a U.S. map, people-map.js) · Everyone · Inventory (X-21: inventory.js), then narrow by name, state, birth era within that choice; order by the
 // choice's own order (Key Figures: curated, Recently Updated: newest first, Random: shuffled), surname (A–Z groups on
-// Everyone), birth or death year (decade groups on Everyone). Every choice offers every filter and order.
+// Everyone), birth or death year (decade groups on Everyone), or
+// the date the page was last updated, newest first (year groups on Everyone; pages with no date recorded come last). Every choice offers every filter and order.
 // The current choice is kept in the address (?set=all&state=texas…) so a view can be shared.
 (function () {
   var grid = document.getElementById('pp-grid'), jump = document.getElementById('pp-jump');
@@ -46,17 +47,20 @@
     var w = n.replace(/\([^)]*\)|"[^"]*"|“[^”]*”/g, ' ').split(/\s+/).filter(function (x) { return /^[A-Z]/.test(x) && !/^(Jr|Sr|II|III)\.?,?$/.test(x); });
     return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')) : '?';
   }
-  function card(p) {
+  function card(p, plain) {                  // plain: no group headings above the cards
     var pic = p.t ? '<img src="' + esc(p.t) + '" width="120" height="150" alt="" loading="lazy"' + (p.a ? ' title="No portrait available: a related picture"' : '') + '>'
                   : '<span class="pp-mono" aria-hidden="true">' + esc(initials(p.n)) + '</span>';
     var meta = p.d || '';                 // dates only under each portrait (no state name)
     if (set === 'recent' && p.ad) meta = p.ad;     // Recently Updated: only the date the page was updated
+    if (sort.value === 'updated') meta = p.up ? 'Updated ' + p.up : plain ? 'Date not recorded' : meta;   // under that heading: the life dates
     return '<li><a class="face" href="' + esc(p.u) + '">' + pic + '<span class="face-name">' + esc(p.n) + '</span>' +
       (meta ? '<span class="face-dates">' + esc(meta) + '</span>' : '') + '</a></li>';
   }
   // death year from the dates line ("1854–1942", "d. 1892", "d. c. 1840"); a lone year, or an open "1942–" (living),
   // is not taken as a death
   function died(p) { var d = p.d || '', m = d.match(/(\d{4})(?!.*\d{4})/); return m && /–\D*\d{4}|d\./.test(d) ? +m[1] : 0; }
+  // "10/08/2014", "10/2014" or "2014" (people_cards.show_date) -> 20141008, 20141000, 20140000; 0 when not recorded
+  function updated(p) { var a = (p.up || '').split('/').map(Number), y = a.pop(); return y ? y * 10000 + (a[0] || 0) * 100 + (a[1] || 0) : 0; }
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 
   // the address of the view on screen, so it can be shared; the Inventory adds its own filters and order
@@ -105,19 +109,20 @@
     }
     else if (sort.value === 'died') list.sort(function (a, b) { return (died(a) || 9999) - (died(b) || 9999) || a.k.localeCompare(b.k); });
     else if (sort.value === 'born') list.sort(function (a, b) { return (a.b || 9999) - (b.b || 9999) || a.k.localeCompare(b.k); });
+    else if (sort.value === 'updated') list.sort(function (a, b) { return updated(b) - updated(a) || a.k.localeCompare(b.k) || a.n.localeCompare(b.n); });
     else list.sort(function (a, b) { return a.k.localeCompare(b.k) || a.n.localeCompare(b.n); });
 
     var html = [], cur = null, open = false;
     var grouped = (set === 'all' || set === 'state') && list.length > 30;
     list.forEach(function (p) {
       var y = sort.value === 'died' ? died(p) : p.b;
-      var g = !grouped ? '' : sort.value !== 'name' ? (y ? Math.floor(y / 10) * 10 + 's' : 'Year unknown') : p.k.charAt(0).toUpperCase();
+      var g = !grouped ? '' : sort.value === 'updated' ? (updated(p) ? p.up.slice(-4) : 'Date not recorded') : sort.value !== 'name' ? (y ? Math.floor(y / 10) * 10 + 's' : 'Year unknown') : p.k.charAt(0).toUpperCase();
       if (g !== cur) {
         if (open) html.push('</ul>');
         if (g) { html.push('<h2 class="pp-group" id="g-' + esc(g) + '">' + esc(g) + '</h2>'); groups.push(g); }
         html.push('<ul class="face-list pp-list">'); open = true; cur = g;
       }
-      html.push(card(p));
+      html.push(card(p, !grouped));
     });
     if (open) html.push('</ul>');
     if (inv) window.BioInventory.show(grid, narrow, address);
@@ -169,7 +174,7 @@
   var s0 = p0.get('set') === 'minorities' ? 'heritage' : p0.get('set');   // old name of Black & Other Heritage
   set = ['key', 'all', 'recent', 'random', 'women', 'heritage', 'songwriters', 'state', 'inventory'].indexOf(s0) >= 0 ? s0 : 'random'; q.value = p0.get('q') || ''; st.value = p0.get('state') || '';
   era.value = p0.get('born') || ''; syncOrder();
-  sort.value = ['name', 'born', 'died'].indexOf(p0.get('order')) >= 0 ? p0.get('order') : defOrder();
+  sort.value = ['name', 'born', 'died', 'updated'].indexOf(p0.get('order')) >= 0 ? p0.get('order') : defOrder();
   if (window.BioInventory) window.BioInventory.start(p0);
   if (st.selectedIndex < 0) st.value = ''; if (era.selectedIndex < 0) era.value = '';
   // the counts in the line under the title are written by the build; recount from the same list the cards use
