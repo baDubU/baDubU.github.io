@@ -715,7 +715,7 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 .tq-new:hover { color: var(--link-hover); }
 .tq-new:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tq-new { padding: 3px 0; }   /* a 24px-tall tap target in every style (it was 19-23px) */
-.q-links a:not(.q-permalink) { padding: 5px 0; }   /* Bio · Wikipedia · Book: 24px-tall tap targets in every style (Old Standard TT is 15px tall at this size); inline padding keeps the line spacing (B-55) */
+.q-links a:not(.q-permalink) { padding: 5px 3px; margin: 0 -3px; }   /* Bio · Wikipedia · Book: 24px-tall tap targets in every style (Old Standard TT is 15px tall at this size); inline padding keeps the line spacing (B-55); the side padding makes a lone "Bio" 24px wide or more, and the margin keeps the words where they were (B-194) */
 .q-permalink { position: relative; display: inline-flex; vertical-align: -5px; padding: 4px; color: var(--muted); border-radius: 3px; }   /* 24x24 (B-55) */
 .q-permalink:hover, .q-permalink:focus-visible { color: var(--accent); background: var(--surface-2); }
 .q-permalink.copied::after { content: attr(data-msg); position: absolute; left: 50%; bottom: 125%; transform: translateX(-50%);

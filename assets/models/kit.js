@@ -522,15 +522,15 @@ export function leafTexture() {
   t.anisotropy = 4;
   return (LEAF_TEX = t);
 }
-// Broad-leaved crowns are a dark core of lumpy lobes clad in cards of leaves, each tree its own green, darker
-// underneath, lighter on top. Spruces are tiers of ragged, drooping boughs. detail: 1 = fewer cards and tiers (phones),
-// 2 = more of them, and limbs (desktop). The shapes and colours come from their own random stream (seed), apart from
-// the placing.
+// Broad-leaved crowns are lobes of cards of leaves, dark ones inside and lighter ones over them, each tree its own
+// green, darker underneath, lighter on top. (The inside was a solid lumpy ball until 2026-12-22: it showed, B-196.)
+// Spruces are tiers of ragged, drooping boughs. detail: 1 = fewer cards and tiers (phones), 2 = more of them, and limbs
+// (desktop). The shapes and colours come from their own random streams (seed), apart from the placing.
 export function treeMeshes(trees, { detail = 1, seed = 99 } = {}) {        // detail 0: a light tree for thick woods far off
   const g = new THREE.Group();
   g.name = 'trees (scenery)';
-  const shape = seeded(seed * 31 + 7);
-  const parts = { trunk: [], spruce: [], leaf: [] };
+  const shape = seeded(seed * 31 + 7), inner = seeded(seed * 53 + 11);   // a stream of its own: the outer leaves stay put
+  const parts = { trunk: [], spruce: [] };
   const cards = { p: [], n: [], c: [], u: [] };
   const fine = detail >= 2;
   const add = (geo, key, x, y, z, ry = 0) => {
@@ -544,27 +544,6 @@ export function treeMeshes(trees, { detail = 1, seed = 99 } = {}) {        // de
     return geo;
   };
   const hsl = (h, s, l) => { const c = new THREE.Color().setHSL(h, s, l, THREE.SRGBColorSpace); return [c.r, c.g, c.b]; };
-  // a lumpy blob: an icosphere pushed in and out by a smooth function of direction, with normals worked out from it
-  const blob = (rr, ph) => {
-    const geo = new THREE.IcosahedronGeometry(1, fine ? 2 : detail ? 1 : 0);
-    const p = geo.attributes.position, nr = geo.attributes.normal;
-    const f = (x, y, z) => 1 + 0.13 * Math.sin(3.1 * x + ph) * Math.sin(2.7 * y + 1.3 * ph) + 0.09 * Math.sin(5.3 * z + 2.1 * x + ph * 0.7)
-      + (fine ? 0.05 * Math.sin(9.7 * x + 8.3 * y + ph) * Math.sin(7.9 * z + ph) : 0);
-    const d = new THREE.Vector3(), t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3();
-    const at = (v, out) => out.copy(v).normalize().multiplyScalar(rr * f(v.x / v.length(), v.y / v.length(), v.z / v.length()));
-    for (let i = 0; i < p.count; i++) {
-      d.set(p.getX(i), p.getY(i), p.getZ(i)).normalize();
-      t1.set(-d.z, 0, d.x); if (t1.lengthSq() < 1e-6) t1.set(1, 0, 0); t1.normalize(); t2.crossVectors(d, t1);
-      const e = 0.04;
-      at(d.clone().addScaledVector(t1, e), a).sub(at(d.clone().addScaledVector(t1, -e), new THREE.Vector3()));
-      at(d.clone().addScaledVector(t2, e), b).sub(at(d.clone().addScaledVector(t2, -e), new THREE.Vector3()));
-      const n3 = a.cross(b).normalize();
-      if (n3.dot(d) < 0) n3.negate();
-      const q = at(d, new THREE.Vector3());
-      p.setXYZ(i, q.x, q.y, q.z); nr.setXYZ(i, n3.x, n3.y, n3.z);
-    }
-    return geo;
-  };
   for (const { kind, x, z, gy, h, w, scale = 1, cones, blobs } of trees) {
     const hue = shape(), lit = shape();
     if (kind === 'spruce') {
@@ -601,18 +580,35 @@ export function treeMeshes(trees, { detail = 1, seed = 99 } = {}) {        // de
         limb.rotateZ(-0.75 - shape() * 0.3);
         add(paint(limb, () => bark), 'trunk', x, gy + h * (0.42 + 0.07 * k), z, an);
       }
-      // the crown: a dark core of lobes, clad in cards of leaves (each lit as if it were the crown's surface, so the
+      // the crown: lobes of cards of leaves, dark inside (each lit as if it were the crown's surface, so the
       // crown is light on top and dark below, but its edge is ragged with leaves)
-      const cy = gy + h * 0.76, top = h * 0.3, leafHue = 0.22 + 0.06 * hue, sat = 0.38 + 0.12 * lit;
+      const cy = gy + h * 0.76, top = h * 0.3, middle = V(x, cy - top * 0.2, z);
       const tint = new THREE.Color().setHSL(0.25 + 0.05 * (hue - 0.5), 0.25 + 0.15 * lit, 0.62 + 0.08 * lit, THREE.SRGBColorSpace);
-      for (const { rr, an, d, yk, ry } of blobs) {
+      const upAt = (c) => Math.max(0, Math.min(1, (c.y - (cy - top)) / (2 * top)));
+      // a card of leaves at c, facing `face`, sz across, turned `turn` in its own plane
+      const card = (c, face, turn, sz, shade) => {
+        let ax = new THREE.Vector3().crossVectors(face, Y);
+        if (ax.lengthSq() < 1e-4) ax.set(1, 0, 0);
+        ax.normalize().applyAxisAngle(face, turn);
+        const ay = new THREE.Vector3().crossVectors(face, ax).normalize();
+        const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => c.clone().addScaledVector(ax, a * sz / 2).addScaledVector(ay, b * sz / 2));
+        const nrm = c.clone().sub(middle).normalize(), col = [tint.r * shade, tint.g * shade, tint.b * shade];
+        for (const i of [0, 1, 2, 0, 2, 3]) {
+          const q = corners[i], qn = q.clone().sub(middle).normalize().lerp(nrm, 0.5).normalize();
+          cards.p.push(q.x, q.y, q.z); cards.n.push(qn.x, qn.y, qn.z); cards.c.push(...col);
+          cards.u.push(i === 0 || i === 3 ? 0 : 1, i < 2 ? 0 : 1);
+        }
+      };
+      for (const { rr, an, d, yk } of blobs) {
         const bx = x + Math.cos(an) * d, by = gy + h * yk, bz = z + Math.sin(an) * d;
-        const geo = blob(rr * 0.48, shape() * 6.28);
-        paint(geo, (px, py, pz) => {                      // the core: dark, a little lighter on top
-          const wy = by + py, up = Math.max(0, Math.min(1, (wy - (cy - top)) / (2 * top)));
-          return hsl(leafHue, sat * 0.8, 0.15 + 0.03 * lit + 0.1 * up);
-        });
-        add(geo, 'leaf', bx, by, bz, ry);
+        // the inside of the lobe: dark cards turned every way about its middle, so a thin place shows more leaves
+        for (let k = 0, m = fine ? 14 : detail ? 10 : 8; k < m; k++) {
+          const u = inner() * 2 - 1, phi = inner() * Math.PI * 2, s0 = Math.sqrt(1 - u * u);
+          const c = V(bx, by, bz).addScaledVector(V(s0 * Math.cos(phi), u, s0 * Math.sin(phi)), rr * 0.4 * Math.cbrt(inner()));
+          const face = V(inner() - 0.5, inner() - 0.5, inner() - 0.5).normalize();
+          card(c, face, inner() * Math.PI * 2, rr * (0.65 + 0.25 * inner()), 0.24 + 0.3 * upAt(c));
+        }
+        shape();                                        // the draw the solid core made: the outer leaves stay as they were
         const n = fine ? 40 : detail ? 18 : 12;
         for (let k = 0; k < n; k++) {
           // a point on the lobe's surface (fewer underneath), the card facing out from the crown, turned at random
@@ -620,21 +616,9 @@ export function treeMeshes(trees, { detail = 1, seed = 99 } = {}) {        // de
           const dir = V(s0 * Math.cos(phi), u < -0.5 ? u * 0.7 : u, s0 * Math.sin(phi)).normalize();
           const c = V(bx, by, bz).addScaledVector(dir, rr * (0.4 + 0.45 * Math.sqrt(shape())));   // the crown keeps its old size (pass 5 audit)
           const sz = rr * (0.6 + 0.35 * shape());
-          const nrm = c.clone().sub(V(x, cy - top * 0.2, z)).normalize();
           const face = dir.clone().add(V(shape() - 0.5, shape() - 0.5, shape() - 0.5).multiplyScalar(1.2)).normalize();
-          let ax = new THREE.Vector3().crossVectors(face, Y);
-          if (ax.lengthSq() < 1e-4) ax.set(1, 0, 0);
-          ax.normalize().applyAxisAngle(face, shape() * Math.PI * 2);
-          const ay = new THREE.Vector3().crossVectors(face, ax).normalize();
-          const corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => c.clone().addScaledVector(ax, a * sz / 2).addScaledVector(ay, b * sz / 2));
-          const up = Math.max(0, Math.min(1, (c.y - (cy - top)) / (2 * top))), out = Math.min(1, Math.hypot(c.x - x, c.z - z) / w);
-          const shade = 0.5 + 0.38 * up + 0.12 * out;
-          const col = [tint.r * shade, tint.g * shade, tint.b * shade];
-          for (const i of [0, 1, 2, 0, 2, 3]) {
-            const q = corners[i], qn = q.clone().sub(V(x, cy - top * 0.2, z)).normalize().lerp(nrm, 0.5).normalize();
-            cards.p.push(q.x, q.y, q.z); cards.n.push(qn.x, qn.y, qn.z); cards.c.push(...col);
-            cards.u.push(i === 0 || i === 3 ? 0 : 1, i < 2 ? 0 : 1);
-          }
+          const out = Math.min(1, Math.hypot(c.x - x, c.z - z) / w);
+          card(c, face, shape() * Math.PI * 2, sz, 0.5 + 0.38 * upAt(c) + 0.12 * out);
         }
       }
     }
@@ -652,8 +636,7 @@ export function treeMeshes(trees, { detail = 1, seed = 99 } = {}) {        // de
     g.add(m);
   }
   const mats = { trunk: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }),
-    spruce: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }),
-    leaf: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }) };
+    spruce: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }) };
   for (const [k, list] of Object.entries(parts)) {
     if (!list.length) continue;
     let cnt = 0;

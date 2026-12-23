@@ -1172,14 +1172,14 @@
 {
 "url": "https://www.therestorationmovement.com/audio/CC-Heaven,HomeOfTheSoul.mp3",
 "kind": "audio",
-"title": "Heaven: Home Of The Soul (42:40 Minutes; Harding University Lectures, 1983)",
+"title": "Heaven: Home Of The Soul",
 "speaker": "Charles Coil",
 "series": false,
 "heading": [
 "Charles Coil"
 ],
 "year": "1983",
-"line": "",
+"line": "Heaven: Home Of The Soul (42:40 Minutes; Harding University Lectures, 1983)",
 "tags": {
 "album": "Harding University Bible Lectures",
 "artist": "Charles R. Coil (1929-1994)",
@@ -1187,14 +1187,15 @@
 "comment": "This lesson was presented to all graduates of International Bible College during the Presidency of Charles Coil - Scott Harp received it in May 1989"
 },
 "listed": [
+"/_states/alabama/coil,charles.htm",
 "/audio/index.htm"
 ],
-"links": [],
+"links": [
+"Heaven: Home Of The Soul"
+],
 "on": [
+"/_states/alabama/coil,charles.htm",
 "/audio/index.htm"
-],
-"bios": [
-"/_states/alabama/coil,charles.htm"
 ]
 },
 {
