@@ -2187,11 +2187,11 @@ a.au-face:hover img { border-color: var(--accent); }
    border-image: the top (430 mockup px), the foot (550) and one length of the vine (247) that repeats between them at its
    natural size, never stretched; it stops under the clasp on the foot. The box's padding keeps it out of the other two. */
 [data-theme="oraclesf"] {
-  --b71-top: url(/assets/oracles/b71-top-f.webp?v=41efa4eb8f); --b71-side: url(/assets/oracles/b71-side-f.webp?v=ceb5b475ad); --b71-foot: url(/assets/oracles/b71-foot-f.webp?v=0dc8ff1177);
+  --b71-top: url(/assets/oracles/b71-top-f.webp?v=6be6acd193); --b71-side: url(/assets/oracles/b71-side-f.webp?v=d9390079f4); --b71-foot: url(/assets/oracles/b71-foot-f.webp?v=c531478cde);
   --b71-phonetop: url(/assets/oracles/b71-phonetop-f.webp?v=da37469f3b); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-f.webp?v=13de0ebd71);
 }
 [data-theme="oraclesg"] {
-  --b71-top: url(/assets/oracles/b71-top-g.webp?v=9203c255ef); --b71-side: url(/assets/oracles/b71-side-g.webp?v=e746d89d61); --b71-foot: url(/assets/oracles/b71-foot-g.webp?v=b41a77b207);
+  --b71-top: url(/assets/oracles/b71-top-g.webp?v=a216f3f8b6); --b71-side: url(/assets/oracles/b71-side-g.webp?v=e746d89d61); --b71-foot: url(/assets/oracles/b71-foot-g.webp?v=aa81609a17);
   --b71-phonetop: url(/assets/oracles/b71-phonetop-g.webp?v=ec5cfe5105); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-g.webp?v=48f3ac1789);
   --b71-band: url(/assets/oracles/b71-band-g.webp?v=7887fb2755); --b71-band-foot: url(/assets/oracles/b71-band-foot-g.webp?v=002cc5c37c);
 }
