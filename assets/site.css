@@ -2178,6 +2178,77 @@ a.au-face:hover img { border-color: var(--accent); }
 }
 
 
+/* ---------- Living Oracles trials F and G (oraclesf, oraclesg), 2026-12-22: the binding's stamping from the photographs of
+   Brian Ward's 1871 Living Oracles, not from the mockup. TRIALS, as A-E: the owner picks, the rest go to archive/
+   (planning/STYLES.md). F, "Corners and vines": the book's corners, side vines and top border; the mockup's crest, outer
+   lines and inner frame. G, "The whole cover": those, and the book's outer lines and broad inner frame, its fan as the
+   crest, its border above and below the page, a gold scroll from it under the title. Pictures: b71-*.webp
+   (tools/oracles_1871_cover.py), see-through, over the page's own leather. The binding is three pictures instead of a
+   border-image: the top (430 mockup px), the foot (550) and one length of the vine (247) that repeats between them at its
+   natural size, never stretched; it stops under the clasp on the foot. The box's padding keeps it out of the other two. */
+[data-theme="oraclesf"] {
+  --b71-top: url(/assets/oracles/b71-top-f.webp?v=41efa4eb8f); --b71-side: url(/assets/oracles/b71-side-f.webp?v=ceb5b475ad); --b71-foot: url(/assets/oracles/b71-foot-f.webp?v=0dc8ff1177);
+  --b71-phonetop: url(/assets/oracles/b71-phonetop-f.webp?v=da37469f3b); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-f.webp?v=13de0ebd71);
+}
+[data-theme="oraclesg"] {
+  --b71-top: url(/assets/oracles/b71-top-g.webp?v=9203c255ef); --b71-side: url(/assets/oracles/b71-side-g.webp?v=e746d89d61); --b71-foot: url(/assets/oracles/b71-foot-g.webp?v=b41a77b207);
+  --b71-phonetop: url(/assets/oracles/b71-phonetop-g.webp?v=ec5cfe5105); --b71-phonefoot: url(/assets/oracles/b71-phonefoot-g.webp?v=48f3ac1789);
+  --b71-band: url(/assets/oracles/b71-band-g.webp?v=7887fb2755); --b71-band-foot: url(/assets/oracles/b71-band-foot-g.webp?v=002cc5c37c);
+}
+@media screen and (min-width: 701px) {
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) .lo-sides {
+    border-image: none; box-sizing: border-box; min-height: calc(930 * var(--s));
+    padding: calc(351 * var(--s)) 0 calc(440 * var(--s));
+    background:
+      var(--b71-foot) 50% 100% / calc(1671 * var(--s)) calc(550 * var(--s)) no-repeat border-box,
+      var(--b71-top) 50% 0 / calc(1671 * var(--s)) calc(430 * var(--s)) no-repeat border-box,
+      var(--b71-side) 50% 0 / calc(1671 * var(--s)) calc(247 * var(--s)) repeat-y content-box;
+  }
+  /* the inner frame lies deeper than Living Oracles' and its hollow corners are larger: the page clears them as there */
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:not(.mh-page) { padding-top: calc(233 * var(--s)); padding-bottom: calc(239 * var(--s)); }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:has(.home-cols) { padding-top: calc(178 * var(--s)); }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap.mh-page { margin-top: calc(233 * var(--s)); margin-bottom: calc(239 * var(--s)); }
+  /* G: the fan has no tip above the cover, so the crest's finial goes; the border lies above and below the page */
+  [data-theme="oraclesg"] .site-header::before { content: none; }
+  [data-theme="oraclesg"] .site-header { margin-bottom: calc(8 * var(--s)); }
+  [data-theme="oraclesg"] .lo-sides {
+    --b71-w: calc(320.1 * var(--s)) calc(55.55 * var(--s)); --b71-band-top: var(--b71-band);
+    background:
+      var(--b71-band-top) 50% calc(164 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-band-top) calc(50% - 320 * var(--s)) calc(164 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-band-top) calc(50% + 320 * var(--s)) calc(164 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-band-foot) 50% calc(100% - 175 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-band-foot) calc(50% - 320 * var(--s)) calc(100% - 175 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-band-foot) calc(50% + 320 * var(--s)) calc(100% - 175 * var(--s)) / var(--b71-w) no-repeat border-box,
+      var(--b71-foot) 50% 100% / calc(1671 * var(--s)) calc(550 * var(--s)) no-repeat border-box,
+      var(--b71-top) 50% 0 / calc(1671 * var(--s)) calc(430 * var(--s)) no-repeat border-box,
+      var(--b71-side) 50% 0 / calc(1671 * var(--s)) calc(247 * var(--s)) repeat-y content-box;
+  }
+  [data-theme="oraclesg"] body:has(.home-cols) .lo-sides { --b71-band-top: none; }   /* the homepage has its title there */
+}
+/* phones: Living Oracles' small frame, its bands the book's border with the crest (F) or the fan (G) between; the foot's is
+   as deep as the top's, so the frame and the page end 14px higher there */
+@media (max-width: 700px) {
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) .lo-sides::before {
+    background:
+      url(/assets/oracles/inner-tl.webp?v=843bf71e06) left 3px top 64px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-tr.webp?v=fdabe68846) right 3px top 64px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-bl.webp?v=ab17522578) left 3px bottom 56px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-br.webp?v=66c8f4b5e8) right 3px bottom 56px / 26px 26px no-repeat,
+      url(/assets/oracles/inner-top.webp?v=baf1a64fdb) left 29px top 64px / calc(100% - 58px) 26px no-repeat,
+      url(/assets/oracles/inner-bottom.webp?v=45f3aa5327) left 29px bottom 56px / calc(100% - 58px) 26px no-repeat,
+      url(/assets/oracles/inner-left.webp?v=213e2e7e4c) left 3px top 90px / 26px calc(100% - 172px) no-repeat,
+      url(/assets/oracles/inner-right.webp?v=25931ae1fd) right 3px top 90px / 26px calc(100% - 172px) no-repeat,
+      var(--b71-phonetop) center top 1px / 690px 62px no-repeat,
+      var(--b71-phonefoot) center bottom 1px / 690px 54px no-repeat;
+  }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap:not(.mh-page) { padding-bottom: 96px; }
+  :is([data-theme="oraclesf"], [data-theme="oraclesg"]) main.wrap.mh-page { margin-bottom: 96px; }
+}
+[data-theme="oraclesg"] .tp-flourish svg { width: clamp(104px, calc(140 * var(--s)), 150px); height: clamp(25px, calc(33.6 * var(--s)), 36px); background: url(/assets/oracles/b71-scroll-g.webp?v=47d9b9db48) center / 100% 100% no-repeat; }
+@media (max-width: 700px) { [data-theme="oraclesg"] .tp-flourish svg { width: 104px; height: 25px; } }
+
+
 /* ---------- The divider (2026-12-04, owner): the owner's pages separate their sections with a bar picture,
    "Bars - Icons/bd21315_.gif" (a teal double rule with curled ends, 443 x 22, about 12,000 on the site). In the
    period styles it is shown as the swelled rule from the contents page of the 1872 Memoir of Jacob Creath, Jr. (a
@@ -2623,6 +2694,10 @@ main > h1.nf-title { max-width: none; font-size: clamp(1.7rem, 4vw, 2.2rem); tex
 .jn-leg.jn-done { stroke-dasharray: none; stroke-width: 4.2; }
 .jn-leg.jn-done.jn-c-probable { stroke-dasharray: 9 8; }     /* a likely road stays a broken line after the travelers have passed */
 .jn-tone2 { --jn-trail: color-mix(in srgb, var(--ink) 18%, #2f7a55); }   /* a second journey on the same map */
+.jn-tone3 { --jn-trail: color-mix(in srgb, var(--ink) 12%, #7b4fa3); } .jn-tone4 { --jn-trail: color-mix(in srgb, var(--ink) 14%, #b07a14); }   /* a third and a fourth road (one church, many roads) */
+/* several roads that share a trail, side by side while more than one shows (journey.json "roads", "side") */
+.jn-roads .jn-up { transform: translateY(calc(var(--jn-k, 1) * -3.6px)); } .jn-roads .jn-down { transform: translateY(calc(var(--jn-k, 1) * 3.6px)); }
+.jn-roads:has(.jn-up) .jn-under { display: none; } .jn-roads :is(.jn-up, .jn-down).jn-done, .jn-roads:has(.jn-up) .jn-leg.jn-done { stroke-width: 2.8; }
 .jn-off { visibility: hidden; pointer-events: none; }                        /* a trip that is not the one being told (journey.json "trips") */
 .jn-stopmk a { cursor: pointer; }
 .jn-hit { fill: transparent; } .jn-ring { fill: none; stroke: none; }
@@ -2635,7 +2710,7 @@ main > h1.nf-title { max-width: none; font-size: clamp(1.7rem, 4vw, 2.2rem); tex
 .jn-label { font: 600 14px var(--font-ui); fill: var(--ink); paint-order: stroke; stroke: color-mix(in srgb, var(--surface) 88%, transparent); stroke-width: 4px; stroke-linejoin: round; }
 .jn-stopmk a:hover .jn-dot { fill: var(--ink); } .jn-stopmk a:hover .jn-label { text-decoration: underline; }
 .jn-stopmk a:focus-visible { outline: none; } .jn-stopmk a:focus-visible .jn-ring { stroke: var(--accent); stroke-width: 3; }
-.jn-live .jn-stopmk:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 12%, #bf4a2c) 60%, var(--surface)); } .jn-live .jn-stopmk.jn-tone2:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 18%, #2f7a55) 60%, var(--surface)); } .jn-live .jn-stopmk:not(.jn-inview) .jn-dot { r: 4px; }   /* paler, but solid: the line does not show through */
+.jn-live .jn-stopmk:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 12%, #bf4a2c) 60%, var(--surface)); } .jn-live .jn-stopmk.jn-tone2:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 18%, #2f7a55) 60%, var(--surface)); } .jn-live .jn-stopmk.jn-tone3:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 12%, #7b4fa3) 60%, var(--surface)); } .jn-live .jn-stopmk.jn-tone4:not(.jn-inview) { --jn-trail: color-mix(in srgb, color-mix(in srgb, var(--ink) 14%, #b07a14) 60%, var(--surface)); } .jn-live .jn-stopmk:not(.jn-inview) .jn-dot { r: 4px; }   /* paler, but solid: the line does not show through */
 .jn-live .jn-stopmk:not(.jn-inview):not(.jn-here) .jn-label { display: none; }
 .jn-live .jn-stopmk.jn-again:not(.jn-here) { display: none; }
 .jn-here .jn-ring { stroke: var(--jn-trail); stroke-width: 2.5; animation: jn-pulse 2.4s ease-out infinite; }

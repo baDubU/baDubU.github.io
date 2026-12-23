@@ -50,6 +50,7 @@
     box = b;
     var h = b.w * ratio(), k = b.w / (svg.clientWidth || W);
     svg.setAttribute('viewBox', b.x.toFixed(3) + ' ' + b.y.toFixed(3) + ' ' + b.w.toFixed(3) + ' ' + h.toFixed(3));
+    svg.style.setProperty('--jn-k', k.toFixed(4));                                                 // map units to a pixel: roads that share a trail are drawn side by side
     svg.style.setProperty('--jn-g', Math.min(1, b.w / (270 * Z)).toFixed(3));                    // the little trees and hills do not grow into big ones
     groups.forEach(function (m) { m.el.setAttribute('transform', 'translate(' + m.x + ' ' + m.y + ') scale(' + k.toFixed(4) + ')'); });
     place(at, k);
@@ -81,6 +82,7 @@
   function showTrip(s) {
     if (!D.trips) return;
     var on = legsOf(s);
+    svg.classList.toggle('jn-roads', on.length > 1);
     all('.jn-legs path', svg).forEach(function (p) { p.classList.toggle('jn-off', on.indexOf(p.getAttribute('data-leg') || p.getAttribute('data-under')) < 0); });
     var ends = {};                                                 // a stop of another trip where one of these lines begins or ends: no line stops at nothing
     all('.jn-leg:not(.jn-off)', svg).forEach(function (p) { ends[p.getAttribute('data-from')] = ends[p.getAttribute('data-to')] = 1; });
