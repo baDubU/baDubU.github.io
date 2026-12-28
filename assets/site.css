@@ -2304,6 +2304,12 @@ a.au-face:hover img { border-color: var(--accent); }
 }
 :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list > li > a:hover, :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) .nav-list summary:hover { background-image: linear-gradient(#fff3cc 40%, #f3dca0 55%, #ecd08e 66%); }
 @media print { :is([data-theme="oraclesf"], [data-theme="oraclesg"], [data-theme="oraclesh"]) :is(.panel, main.wrap.mh-page)::before { content: none; } }
+/* on paper there is no cover, so none of the room kept for it: Living Oracles' and the trials' rules above, computer and
+   phone (a narrow sheet or wide margins gives the phone's), left an inch blank at the top (B-205). Print only, and after them all */
+@media print {
+  [data-theme^="oracles"] main.wrap:not(.mh-page) { width: auto; padding-top: 0; padding-bottom: 0; }
+  [data-theme^="oracles"] main.wrap.mh-page { width: auto; margin: 0 auto; padding-top: 0; padding-bottom: 0; }
+}
 [data-theme="oraclesg"] .tp-flourish svg { width: clamp(104px, calc(140 * var(--s)), 150px); height: clamp(25px, calc(33.6 * var(--s)), 36px); background: url(/assets/oracles/b71-scroll-g.webp?v=223dec09fc) center / 100% 100% no-repeat; }
 @media (max-width: 700px) { [data-theme="oraclesg"] .tp-flourish svg { width: 104px; height: 25px; } }
 
