@@ -1,5 +1,5 @@
 {
- "pdfs": 1658,
+ "pdfs": 1659,
  "missing": [],
  "no_text": [],
  "ocr": [
@@ -151,7 +151,7 @@
   "https://www.therestorationmovement.com/tract/CAW-AtonementOfReconciliation.pdf",
   "https://www.therestorationmovement.com/tract/PMTChristianityIsUndenominational.pdf"
  ],
- "pdf_words": 65481913,
+ "pdf_words": 65647238,
  "recordings": 322,
  "list_pages": [
   "/graves.htm",
@@ -161,9 +161,9 @@
  ],
  "pages_indexed": 2609,
  "obituaries": 11673,
- "pdf_parts_indexed": 12477,
+ "pdf_parts_indexed": 12515,
  "pages": 2609,
- "pdf_parts": 12477,
+ "pdf_parts": 12515,
  "words": 24285,
- "seconds": 36
+ "seconds": 33
 }

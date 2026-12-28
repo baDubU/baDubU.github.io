@@ -178,6 +178,7 @@
     try { sessionStorage.setItem(KEY, d.i); } catch (e) {}
     var old = box.querySelector('.tq-faces');
     if (old) old.remove();
+    caps = d.c || {};
     if (d.sp !== undefined || d.t) box.insertAdjacentHTML('beforeend', '<div class="tq-faces">' +
       (d.h ? face('tq-author tq-secondary', d.h, d.hp, d.hu) : '') + (d.a ? face('tq-author', d.a, d.ap, d.au) : '') + (d.sp !== undefined ? face('tq-speaker', d.s, d.sp, d.su) : '') +
       (d.t ? face('tq-speaker tq-subject', d.t, d.tp, d.tu) : '') +
@@ -188,9 +189,11 @@
     var w = n.replace(/\([^)]*\)|\b(?:Jr|Sr)\b\.?/g, ' ').split(/\s+/).filter(function (x) { return /^[A-Za-z]/.test(x); });
     return w.length ? (w[0][0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase() : '?';
   }
+  var caps = {};   // what a picture shows, when it isn't a likeness
   function face(cls, name, img, url) {
     var inner = img ? '<img src="' + esc(img) + '" alt="" width="64" height="64" loading="lazy">'
                     : '<span class="tq-init">' + esc(initials(name)) + '</span>';
+    name = caps[img] || name;
     var tag = url ? 'a' : 'span';
     return '<' + tag + (url ? ' href="' + esc(url) + '"' : '') + ' class="tq-face ' + cls + '" title="' + esc(name) +
       '" aria-label="' + esc(name) + '">' + inner + '</' + tag + '>';

@@ -2905,6 +2905,40 @@ a.jn-person { color: var(--link); } a.jn-person:hover span:last-child { text-dec
 .who-faces .face img, [data-theme] .who-faces .face img, .who-faces .pp-mono { width: 80px; max-width: 80px; height: 100px; object-fit: cover; object-position: 50% 18%; font-size: 22px; }
 @media (min-width: 900px) { .jn-card { grid-template-columns: 1.3fr 1fr; align-items: start; } }
 
+/* ---------- Printing (B-206, owner, 2026-12-27: "a print mode with just text", "keep the pictures"): every style prints
+   alike, black words and the page's pictures on white, with no cover, frame, tint, menu or button. Automatic on paper;
+   the screen never uses it. Last in the file and !important, so a style added or changed above needs no print rules of
+   its own. The style's typeface is kept. */
+@media print {
+  :root, :root[data-theme] {
+    --bg: #fff !important; --surface: #fff !important; --surface-2: #fff !important; --ink: #000 !important; --muted: #333 !important;
+    --link: #000 !important; --accent: #000 !important; --rule: #999 !important; --visit-card-line: #999 !important;
+    background: #fff !important; color-scheme: light;
+  }
+  body { display: block !important; background: #fff !important; color: #000 !important; font-size: 12pt !important;
+    margin: 0 !important; padding: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; }
+  body::before, body::after, .cr-spines, .lo-sides, .lg-frame, .lg-cover-art, .cr-mast, .tp-flourish, .tp-engraving { display: none !important; }
+  main.wrap, .mh-frame { width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  main, main *:not(img[src*="bd21315_.gif"]), main::before, main::after, main *::before, main *::after { background: none !important; box-shadow: none !important; text-shadow: none !important; }
+  main, main * { color: #000 !important; -webkit-text-fill-color: currentColor !important; }
+  main img[src*="bd21315_.gif"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }   /* the divider is a background: print it even with those switched off */
+  main .panel, main .content { border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+  /* the room kept beside the breadcrumbs for the "On This Site" button, which is not printed */
+  main .crumbs { margin: 0 0 12px !important; padding: 0 !important; border: 0 !important; }
+  .content.has-bio-icons { padding-top: 0 !important; }
+  /* the homepage's title in plain words, in place of the drawn ones */
+  .title-plate, main.wrap .title-plate { position: static !important; width: auto !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 0 28px !important; }
+  .title-plate h1 { position: static !important; width: auto !important; margin: 0 0 8px !important; text-align: center; transform: none !important; }
+  .title-plate h1 > span { display: block !important; font: 700 16pt/1.2 var(--font-head) !important; letter-spacing: .06em !important; margin: 0 !important; filter: none !important; transform: none !important; -webkit-text-stroke: 0 !important; }
+  .title-plate h1 > .tp-big { font-size: 24pt !important; }
+  .title-plate .tp-lede { font-size: 12pt !important; margin: 0 auto !important; }
+  [data-theme^="ledger"] .title-plate .tp-lede { display: block !important; }
+  .lg-lede { display: none !important; }
+  .home-cols { margin: 24px 0 0 !important; }   /* the quote's portraits stand above their panel: clear of the line over them */
+  /* buttons, but not the ones that are words of a table's heading or a list */
+  main .btn, main button:not(:is(th, li) > button) { display: none !important; }
+}
+
 /* The beta site only (tools/publish_beta.py): the BETA label left of the style menu, white with bold black letters
    in every style */
 .nav-beta { display: flex; align-items: center; padding: 6px 8px 6px 0; margin-left: auto; }
