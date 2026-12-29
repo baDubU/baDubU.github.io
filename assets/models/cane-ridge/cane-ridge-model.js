@@ -689,7 +689,18 @@ export function build(T) {
       .sort((p, q) => Math.abs(p.e) - Math.abs(q.e))
       .map(({ c }) => V(c.x, a.y, c.z));
   };
+  // out of (or into) one of the shrine's apses: through the round arch in its gable wall
+  const apseOf = (p) => (Math.abs(p.x) < SH.x1 ? 0 : Math.sign(p.x));      // 1 the east apse, -1 the west one, 0 neither
+  const archway = (p) => {
+    if (!apseOf(p)) return [];
+    const s = Math.sign(p.x), z = THREE.MathUtils.clamp(p.z, -(SH.arch.half - 1.5), SH.arch.half - 1.5);
+    return [V(s * (SH.x1 + 3), p.y, z), V(s * (SH.x1 - 1.5), p.y, z)];
+  };
   const via = (a, b) => {
+    if (st.shrine === 'on' && apseOf(a) !== apseOf(b)) {
+      const out = archway(a), into = archway(b).reverse();
+      return [...out, ...via(out.length ? out[1] : a, into.length ? into[0] : b), ...into];
+    }
     if (st.shrine !== 'on') {
       const la = a.y - EYE > 4, lb = b.y - EYE > 4;
       return la === lb ? roundStove(a, b) : well(a, b);
@@ -711,7 +722,7 @@ export function build(T) {
   // the plate
   const viewFor = (name) => {
     const old = st.pulpit === 'east';
-    if (name === 'outside' && st.shrine === 'on') return { mode: 'out', pos: [-75, 26, 75], target: [0, 12, 0] };      // the whole shrine in the picture
+    if (name === 'outside' && st.shrine === 'on') return { mode: 'out', pos: [-84, 27, 86], target: [-7, 12, 0] };      // the whole shrine in the picture
     if (name === 'pulpit') {
       if (old) return { mode: 'in', pos: [22.35, 0.5, 0], yaw: 90, pitch: -4 };
       if (st.pulpit === 'raised') return { mode: 'in', pos: [0, FU.pulpit.floor, -13.0], yaw: 180, pitch: -6 };

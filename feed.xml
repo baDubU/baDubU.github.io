@@ -5,8 +5,15 @@
 <link rel="self" type="application/atom+xml" href="https://www.therestorationmovement.com/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/"/>
 <id>https://www.therestorationmovement.com/feed.xml</id>
-<updated>2026-12-25T00:00:00Z</updated>
+<updated>2026-12-28T00:00:00Z</updated>
 <author><name>History of the Restoration Movement</name><uri>https://www.therestorationmovement.com/</uri></author>
+<entry>
+<title>Mary Lois Baldock Hughes (1943–2024)</title>
+<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/kentucky/hughes,mary.htm"/>
+<id>tag:www.therestorationmovement.com,2026-12-28:/_states/kentucky/hughes,mary.htm</id>
+<updated>2026-12-28T00:00:00Z</updated>
+<summary>Mary Lois Baldock Hughes, who typed out the Gospel Advocate obituaries on this site, with her own report on the work</summary>
+</entry>
 <entry>
 <title>Barton Warren Stone (1772–1844)</title>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/kentucky/stone.htm"/>
@@ -349,12 +356,5 @@
 <id>tag:www.therestorationmovement.com,2026-12-16:/_articles/st-louis-first-meetings.htm</id>
 <updated>2026-12-16T00:00:00Z</updated>
 <summary>The First Meetings of the Church in St. Louis, 1837 to 1845, from the church's own record and the men who preached there</summary>
-</entry>
-<entry>
-<title>Silas Shelburne (1790–1871)</title>
-<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/virginia/shelburne,silas.htm"/>
-<id>tag:www.therestorationmovement.com,2026-12-16:/_states/virginia/shelburne,silas.htm</id>
-<updated>2026-12-16T00:00:00Z</updated>
-<summary>Silas Shelburne, Virginia preacher of the Southside: from F.A. Hodge, The Plea and the Pioneers in Virginia</summary>
 </entry>
 </feed>
