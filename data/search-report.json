@@ -146,11 +146,7 @@
  "transcribed": [
   "https://www.therestorationmovement.com/books/MatthewsPapers.pdf"
  ],
- "title_from_file_name": [
-  "https://www.therestorationmovement.com/pdf/Provide,Daggett.pdf",
-  "https://www.therestorationmovement.com/tract/CAW-AtonementOfReconciliation.pdf",
-  "https://www.therestorationmovement.com/tract/PMTChristianityIsUndenominational.pdf"
- ],
+ "title_from_file_name": [],
  "pdf_words": 65647238,
  "recordings": 322,
  "list_pages": [
@@ -164,6 +160,6 @@
  "pdf_parts_indexed": 12515,
  "pages": 2611,
  "pdf_parts": 12515,
- "words": 24311,
- "seconds": 33
+ "words": 24313,
+ "seconds": 58
 }

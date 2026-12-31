@@ -286,7 +286,7 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 .bio-icons .bi-ask-2 { grid-column: span 2; }
 .bio-icons .bi-ask-3 { grid-column: 1 / -1; }
 .bio-icons .bi-ask-3 .bi-it { min-height: 92px; }
-.bio-quotes .q-item[id] { scroll-margin-top: 20px; }
+.bio-quotes .q-item[id], .bi-spot { scroll-margin-top: 20px; }
 @media (max-width: 700px) {
   main .content .bio-icons { position: relative; top: auto; right: auto; text-align: right; margin: 0 0 8px; }
   main:has(.bi-menu[open]) { z-index: 30; }
@@ -430,6 +430,8 @@ mark.sx-mark.sx-cur { outline: 2px solid var(--accent); }
 .bm-book { display: inline-block; vertical-align: -2px; }
 .build-mark:hover, .build-mark:focus { opacity: 1; }
 .build-mark { position: relative; display: inline-block; }
+/* preview builds: the book opens the Release Notes; it keeps the footer's ink in every style */
+.site-footer a.build-mark, .site-footer a.build-mark:visited { color: inherit; text-decoration: none; cursor: pointer; }
 .build-mark::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%);
   white-space: nowrap; padding: 4px 9px; border-radius: 4px; background: #1b1b1b; color: #f4efe4; font: 12px var(--font-ui);
   opacity: 0; pointer-events: none; transition: opacity .12s; z-index: 50; }
