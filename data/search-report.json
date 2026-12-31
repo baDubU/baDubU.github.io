@@ -156,14 +156,13 @@
   "/masterindex.htm",
   "/recent.htm"
  ],
- "pages_indexed": 2622,
+ "pages_indexed": 2623,
  "obituaries": 11673,
  "pdf_parts_indexed": 12885,
- "pdf_index_parts": 5,
- "papers_words": 111693504,
- "papers_index_parts": 17,
- "pages": 2622,
+ "papers_words": 151556296,
+ "papers_index_parts": 23,
+ "pages": 2623,
  "pdf_parts": 12885,
- "words": 24426,
- "seconds": 517
+ "words": 24427,
+ "seconds": 245
 }
