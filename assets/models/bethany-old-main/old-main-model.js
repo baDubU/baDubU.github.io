@@ -69,7 +69,7 @@ export const CONFIG = {
   inLights: [[-13.5, 9.5, 0, 0xfff1dc, 70, 60], [-35.5, 10.5, 0, 0xfff1dc, 80, 70], [-56, 24, 0, 0xfff1dc, 260, 90],
     [-22.5, 25, -10, 0xfff1dc, 320, 110], [-22.5, 25, 10, 0xfff1dc, 320, 110],
     [-35.5, 12.5, 70, 0xfff1dc, 70, 70], [-35.5, 12.5, -70, 0xfff1dc, 70, 70],
-    [-67, 20, 172.3, 0xfff1dc, 380, 140], [-30, 20, 172.3, 0xfff1dc, 380, 140], [-96, 16, 172.3, 0xfff1dc, 160, 80]],
+    [-67, 20, 172.3, 0xfff1dc, 380, 140], [-30, 20, 172.3, 0xfff1dc, 380, 140], [-90.5, 13, 181, 0xfff1dc, 60, 60]],
   trees: null,
   layers: { brickIn: 2, plaster: 1, floorWood: -1, slate: -1, doorIn: -1, door: -2, stone: -1, walk: -2 },      // where two surfaces share a plane, which is in front (viewer.js)
   cut: [],
@@ -81,9 +81,9 @@ export const CONFIG = {
     stair: { mode: 'in', pos: [-38.5, 0, 0], yaw: 90, pitch: 16 },
     chapel: { mode: 'in', pos: [-40, 15.1, 0], yaw: -90, pitch: 8 },
     gallery: { mode: 'in', pos: [-35.5, 0, 40], yaw: 180, pitch: 2 },
-    hall: { mode: 'in', pos: [-30.5, -2.4, 172.3], yaw: 90, pitch: 9 },
-    stage: { mode: 'in', pos: [-96, 0.7, 172.3], yaw: -90, pitch: 6 },
-    balcony: { mode: 'in', pos: [-13.6, 11.2, 166], yaw: 92, pitch: -8 },
+    hall: { mode: 'in', pos: [-31.5, -2.4, 162.2], yaw: 84, pitch: 9 },          // the north aisle, about where PHOTO 22 was taken
+    stage: { mode: 'in', pos: [-86.4, 1.7, 169.4], yaw: -90, pitch: 4 },
+    balcony: { mode: 'in', pos: [-13.6, 8.15, 172.3], yaw: 90, pitch: -6 },
     entrance: { mode: 'in', pos: [22, frontG(0) - 0.6, 0], yaw: 90, pitch: 24 },
     tower: { mode: 'out', pos: [120, 95, 60], target: [-45, 85, 0] },
     commencement: { mode: 'out', pos: [122, 25, 216], target: [-30, 17, 168] },
@@ -160,8 +160,10 @@ export function build(T) {
   // sunk spandrels: the wings, the central section, Oglebay Hall), 'pointed' (Commencement Hall's pointed lights in a
   // square frame), or null; the default is 'ogee' for a flat-headed glazed window with a label. blind: lights filled
   // with stone instead of glass ([index, ...]: the rear bay's outer lights in Commencement Hall, sheet 22).
+  // bricked: the opening filled with brick from this height up, behind its tracery (the hall's west windows; 2026-12-31).
+  // mtop: where the mullions stop, under tracery
   // open: an opening with nothing in it (a doorway inside, the arcade's arches; 2026-12-03)
-  const win = (u0, u1, v0, v1, { lights = 2, arch = 'flat', hood = true, sill = true, louvre = false, door = false, glassBrick = false, gw = 0.75, head, panel = null, panelN = 3, rows = [], blind = [], open = false, rise: riseIn = null } = {}) => {
+  const win = (u0, u1, v0, v1, { lights = 2, arch = 'flat', hood = true, sill = true, louvre = false, door = false, glassBrick = false, gw = 0.75, head, panel = null, panelN = 3, rows = [], blind = [], bricked = null, mtop = null, open = false, rise: riseIn = null } = {}) => {
     if (head === undefined) head = arch === 'flat' && hood && !door && !louvre && !glassBrick && v1 - v0 > 4 ? 'ogee' : null;
     if (!HI) head = null;
     const half = (u1 - u0) / 2, uc = (u0 + u1) / 2;
@@ -183,12 +185,16 @@ export function build(T) {
         const g = G(door ? 'doors' : louvre ? 'louvres' : 'glass');
         const k = door ? 'door' : louvre ? 'louvre' : glassBrick ? 'glassBrick' : 'glass';
         g.face(k, poly, [], (q) => f.P(q[0], q[1], gw), f.N, (q) => q);
+        if (bricked !== null) {
+          g.face('brick', archPoly(top.map(([u, v]) => [u - uc, v]), half, bricked).map(([u, v]) => [u + uc, v]), [], (q) => f.P(q[0], q[1], gw - 0.12), f.N, (q) => q);
+          slab(G('trim'), { front: 'stone' }, f.P, rect(u0, u1, bricked - 0.3, bricked + 0.3), { w0: gw - 0.35, w1: gw - 0.02 });
+        }
         // mullions (stone) and a transom between the lights
         if (!door && lights > 1) for (let i = 1; i < lights; i++) {
           const u = u0 + (u1 - u0) * i / lights;
-          slab(G('trim'), { front: 'stone' }, f.P, rect(u - 0.18, u + 0.18, v0, top ? v1 - half * 0.6 : v1), { w0: Math.min(0.15, gw - 0.2), w1: gw });
+          slab(G('trim'), { front: 'stone' }, f.P, rect(u - 0.18, u + 0.18, v0, mtop ?? (top ? v1 - half * 0.6 : v1)), { w0: Math.min(0.15, gw - 0.2), w1: gw });
         }
-        if (!door && !louvre && v1 - v0 > 6 && !panel) slab(G('trim'), { front: 'sash' }, f.P, rect(u0, u1, (v0 + v1) / 2 - 0.08, (v0 + v1) / 2 + 0.08), { w0: gw - 0.15, w1: gw - 0.05 });
+        if (!door && !louvre && v1 - v0 > 6 && !panel && bricked === null) slab(G('trim'), { front: 'sash' }, f.P, rect(u0, u1, (v0 + v1) / 2 - 0.08, (v0 + v1) / 2 + 0.08), { w0: gw - 0.15, w1: gw - 0.05 });
         // the carved heads of the lights, in stone just before the glass (sheets 26 F, G; 27 J)
         const lightAt = (i) => [u0 + (u1 - u0) * i / lights + (i > 0 ? 0.18 : 0), u0 + (u1 - u0) * (i + 1) / lights - (i < lights - 1 ? 0.18 : 0)];
         if (head) for (let i = 0; i < lights; i++) {
@@ -259,7 +265,7 @@ export function build(T) {
   };
   // a box of walls with gable ends (ridge along 'z': the gables face north and south; along 'x': east and west)
   // ops: openings per face { E, W, N, S }: [[a, b, v0, v1, opts], ...] with a, b in world z (E, W faces) or x (N, S)
-  const block = (x0, x1, z0, z1, v0, eave, ridge, axis, ops = {}, skip = '', { back = 'brickIn', reveal = 'stone' } = {}) => {
+  const block = (x0, x1, z0, z1, v0, eave, ridge, axis, ops = {}, skip = '', { back = 'brickIn', reveal = 'stone', table = true } = {}) => {
     const faces = {
       E: face(x1, z1, x1, z0), W: face(x0, z0, x0, z1), N: face(x1, z0, x0, z0), S: face(x0, z1, x1, z1),
     };
@@ -272,7 +278,7 @@ export function build(T) {
       });
       wallFace(f, v0, gable ? [eave, ridge] : eave, list, { back: typeof back === 'string' ? back : back[k] || 'brickIn', reveal });
       band(f, v0, v0 + 1.0, 0.18);                                 // the limestone foundation
-      if (v0 < -2) band(f, -1.1, -0.5, 0.2);                       // the water table under the first floor
+      if (v0 < -2 && table) band(f, -1.1, -0.5, 0.2);                       // the water table under the first floor
     }
     if (ridge > eave) roof(x0, x1, z0, z1, eave, ridge, axis);
     return faces;
@@ -309,10 +315,11 @@ export function build(T) {
     return f;
   };
   // octagonal buttress / turret shaft (8 sides), centre (x, z), radius r, from v0 to v1
+  const inFeet = (geo, across, high) => { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * across, uv.getY(i) * high); return geo; };   // the brick at its size (2026-12-31: it was stretched over the shaft)
   const octShaft = (key, x, z, r, v0, v1, g = G('walls')) => {
     let geo = new THREE.CylinderGeometry(r, r, v1 - v0, 8, 1);
     geo.rotateY(Math.PI / 8);
-    geo = geo.toNonIndexed();
+    geo = inFeet(geo.toNonIndexed(), 2 * Math.PI * r, v1 - v0);
     geo.computeVertexNormals();                                  // flat faces: an octagon, not a round column
     g.addBuffer(key, geo, new THREE.Matrix4().makeTranslation(x, (v0 + v1) / 2, z));
   };
@@ -751,6 +758,7 @@ export function build(T) {
     // platform's end of the hall)
     const big = (c, o = {}) => [c - 4.4, c + 4.4, -11.4, 14.6, { lights: 3, head: 'pointed', panel: [-3.6, 1.0], ...o }];
     const S = WX.map((c, i) => big(c, i === 0 ? { blind: [0, 2] } : {}));
+    S.push([-6.9, -0.9, -2.4, 13.3, { open: true, hood: false, lights: 1 }]);      // into the turret's stair (sheets 5, 7), hidden by the turret outside
     // the north side, west of the arcade (sheet 5; sheet 24, section B-B, draws the two westmost bays): the rear bay as on
     // the south; the next has the gabled porch of the north door below its window (the window stops above the porch); then
     // two plain bays
@@ -760,13 +768,14 @@ export function build(T) {
       [-39.7, -34.9, 0, 8.6, { lights: 1, arch: 'tudor', open: true, hood: false }]];
     // the west gable (sheet 21): a tall pointed window of three lights between two pointed lancets, a traceried rose (a
     // cusped circle) in the gable, a small pointed window low at the north end
-    const W = [[168.2, 176.3, -11.0, 20.4, { lights: 3, arch: 'pointed' }], [162.0, 166.1, -11.0, 14.6, { lights: 1, arch: 'pointed' }],
-      [178.4, 182.6, -11.0, 14.6, { lights: 1, arch: 'pointed' }], [155.9, 158.3, -7.4, -2.7, { lights: 1, arch: 'pointed', hood: false }]];
+    // (DATA: "bricked up above the first-floor level"; sheet 21 draws glass only in the lowest 7 1/2 ft; 2026-12-31)
+    const W = [[168.2, 176.3, -11.0, 20.4, { lights: 3, arch: 'pointed', bricked: -3.4, mtop: 12.2 }], [162.0, 166.1, -11.0, 14.6, { lights: 1, arch: 'pointed', bricked: -3.4 }],
+      [178.4, 182.6, -11.0, 14.6, { lights: 1, arch: 'pointed', bricked: -3.4 }], [155.9, 158.3, -7.4, -2.7, { lights: 1, arch: 'pointed', hood: false }]];
     block(x0, x1, z0, z1, v0, eave, apex, 'x', {
-      E: [[164.1, 180.5, 4, 28, { lights: 5, arch: 'pointed' }], [182.5, 185.0, -8.5, -3.5, { lights: 1, arch: 'segment' }], [159.6, 162.1, -8.5, -3.5, { lights: 1, arch: 'segment' }]],
+      E: [[164.73, 179.93, 3.9, 26.2, { lights: 5, arch: 'pointed', mtop: 16.4 }], [185.3, 187.4, -11.3, -6.6, { lights: 1, arch: 'pointed' }], [157.25, 159.35, -11.3, -6.6, { lights: 1, arch: 'pointed' }]],   // sheet 17 (2026-12-31)
       W, S, N,
-    }, '', { back: 'plaster' });
-    // a rose in the head of the great front window (its tracery SIMPLIFIED), and the west gable's rose (sheet 21: a circle
+    }, '', { back: 'plaster', table: false });                     // (no water table: sheets 17, 21, 22)
+    // the west gable's rose (sheet 21: a circle
     // about 6 ft across, cusped inside, its centre 32 ft above the floor)
     const rose = (x, v, z, r, sgn) => {
       const m = (dz, dv) => new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(x + sgn * 0.15, v + dv, z + dz);
@@ -774,8 +783,32 @@ export function build(T) {
       if (HI) for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2; G('trim').addBuffer('stone', new THREE.TorusGeometry(r * 0.38, 0.14, 5, 16), m(Math.cos(a) * r * 0.42, Math.sin(a) * r * 0.42)); }
       G('glass').addBuffer('glass', new THREE.CircleGeometry(r, 24), new THREE.Matrix4().makeRotationY(sgn * Math.PI / 2).setPosition(x + sgn * 0.04, v, z));
     };
-    rose(x1, 23.6, 172.3, 2.6, 1);
+    // the great window's tracery (sheet 17; PHOTO 6; "culminating in Decorated Gothic tracery", DATA; 2026-12-31): five pointed
+    // lights, a larger arch over each outer pair, and over the middle light a wheel of eight lobes round a quatrefoil
+    {
+      const at = (u, v) => V(x1 - 0.42, v, 172.33 - u), line = (pts, w = 0.2) => { for (let i = 0; i < pts.length - 1; i++) G('trim').beam('stone', at(...pts[i]), at(...pts[i + 1]), 0.3, w, { up: V(0, 0, 1) }); };
+      const arc = (c, half, spring, apex, n = HI ? 7 : 3) => pointedArc(half, spring, apex, n).map(([u, v]) => [u + c, v]);
+      const ring = (u, v, rad, n, w) => line(Array.from({ length: n + 1 }, (_, i) => [u + rad * Math.cos(2 * Math.PI * i / n), v + rad * Math.sin(2 * Math.PI * i / n)]), w);
+      for (let i = -2; i <= 2; i++) line(arc(i * 3.04, 1.52, 15.6, 17.6));
+      for (const s of [1, -1]) {
+        line(arc(s * 4.56, 3.04, 15.9, 21.2), 0.26);
+        if (HI) { ring(s * 4.56, 18.8, 0.95, 12, 0.14); line([[s * 1.52, 16.4], [s * 1.3, 18.6], [s * 1.7, 19.9]], 0.24); line([[s * 4.56, 21.2], [s * 3.6, 22.8]], 0.2); }
+      }
+      ring(0, 22.4, 2.95, 24, 0.28); ring(0, 22.4, 1.0, 12, 0.2);
+      if (HI) {
+        for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; ring(1.98 * Math.cos(a), 22.4 + 1.98 * Math.sin(a), 0.78, 10, 0.12); }
+        for (let k = 0; k < 4; k++) ring(0.42 * Math.cos(k * Math.PI / 2), 22.4 + 0.42 * Math.sin(k * Math.PI / 2), 0.36, 8, 0.1);
+      }
+    }
     rose(x0, 32.1, 172.1, 3.0, -1);
+    // the west windows' tracery, before their brick (sheet 21): pointed heads to the lights, a tall lobe over each pair
+    {
+      const line = (c, pts) => { for (let i = 0; i < pts.length - 1; i++) G('trim').beam('stone', V(x0 + 0.5, pts[i][1], c + pts[i][0]), V(x0 + 0.5, pts[i + 1][1], c + pts[i + 1][0]), 0.24, 0.18, { up: V(0, 0, 1) }); };
+      const n = HI ? 6 : 3;
+      for (const k of [-1, 0, 1]) line(172.25 + k * 2.7, pointedArc(1.35, 11.2, 13.0, n));
+      for (const k of [-1, 1]) line(172.25 + k * 1.35, pointedArc(1.35, 13.2, 16.6, n));
+      for (const c of [164.05, 180.5]) line(c, pointedArc(2.05, 9.4, 11.4, n));
+    }
     // buttresses at the front corners, the rear corners (sheet 21: a set-off about 2 ft below the floor and one at the
     // eaves) and along the sides between the bays
     for (const [x, z] of [[x1 + 0.9, z0 + 0.6], [x1 + 0.9, z1 - 0.6]]) {
@@ -805,28 +838,91 @@ export function build(T) {
     // the gables' finials (sheets 17, 21: a gabled pinnacle on each apex)
     pinnacle(x1, apex + 0.4, 172.3, 4.2);
     pinnacle(x0, apex + 0.4, 172.1, 6.8);
-    // the vestibule (c. 1924) with its arched doorway
+    // the vestibule (c. 1924; sheets 5, 17, 22; PHOTO 6; redrawn 2026-12-31: it had been given a gable): a front wall 2 ft thick
+    // under a flat parapet that steps up over a stone tablet, buttressed below, a low gabled roof behind it, a pointed doorway
+    // under a broad stone label and an iron lamp each side
     {
-      const va = v0, xa = x1, xb = x1 + 8, za = 166.3, zb = 178.3;
-      const fE = face(xb, zb, xb, za), fN = face(xb, za, xa, za), fS = face(xa, zb, xb, zb);
-      wallFace(fE, va, [5.2, 9.5], [win(6 - 3.2, 6 + 3.2, va + 0.6, -2.0, { lights: 1, arch: 'tudor', door: true })]);
-      wallFace(fN, va, 5.2, [win(2.5, 5.5, -9, -3, { lights: 1, arch: 'segment' })]); wallFace(fS, va, 5.2, [win(2.5, 5.5, -9, -3, { lights: 1, arch: 'segment' })]);
-      roof(xa, xb, za, zb, 5.2, 9.5, 'x', { o: 0.5, ends: 0.4 });
-      for (let k = 0; k < 3; k++) G('trim').box('stone', [xb + k * 1.1, v0 - 0.5, 168.2 - k * 0.4], [xb + (k + 1) * 1.1, va + 0.7 - k * 0.35, 176.4 + k * 0.4]);
+      const xa = x1, xm = x1 + 8.2, xb = x1 + 10.3, zc = 172.33, sill = -14.5;
+      const fE = face(xb, zc + 7.5, xb, zc - 7.5), u = (o) => 7.5 + o;
+      const prof = [[0, v0], [15, v0], [15, 2.0], [u(2.9), 2.0], [u(2.9), 3.4], [u(-2.9), 3.4], [u(-2.9), 2.0], [0, 2.0]];
+      const door = win(u(-2.9), u(2.9), sill, -4.7, { lights: 1, arch: 'pointed', door: true, hood: false, gw: 1.0 });
+      slab(G('walls'), { front: 'brick', side: 'brick', hole: 'stone' }, fE.P, prof, { holes: [door.poly.slice().reverse()], w0: 0, w1: 2.1 });
+      door.fill(fE); walls.push(fE);
+      // the pair of doors: two panels a leaf, a fan light over them (PHOTO 6, 21)
+      const P = fE.P, tr = G('trim');
+      for (const s of [1, -1]) for (const [va, vb] of [[sill + 0.9, sill + 2.7], [sill + 3.2, sill + 6.1]]) slab(tr, { front: 'iron' }, P, rect(u(s * 1.4 - 0.95), u(s * 1.4 + 0.95), va, vb), { w0: 0.94, w1: 1.0, holes: [rect(u(s * 1.4 - 0.85), u(s * 1.4 + 0.85), va + 0.1, vb - 0.1).slice().reverse()] });
+      G('glass').face('glass', [[u(-2.6), -7.7], [u(2.6), -7.7], ...pointedArc(2.6, -7.6, -5.0, 8).map(([a, b]) => [u(a), b])], [], (q) => P(q[0], q[1], 0.95), fE.N, (q) => q);
+      slab(tr, { front: 'door' }, P, rect(u(-2.9), u(2.9), -8.1, -7.7), { w0: 0.85, w1: 1.0 });
+      for (const a of [0.2, 0.36, 0.5, 0.64, 0.8]) { const c = Math.cos(Math.PI * a), d = Math.sin(Math.PI * a); tr.beam('door', P(u(0.5 * c), -7.7 + 0.5 * d, 0.9), P(u(2.35 * c), -7.7 + 2.5 * d * (0.86 + 0.14 * d), 0.9), 0.08, 0.1); }
+      // the stone arch and its label, stopped on corbels
+      for (const [h0, h1, a0, a1, w] of [[2.9, 3.9, -4.7, -3.7, 0.12], [4.6, 5.5, -2.9, -1.8, 0.4]]) {
+        const inn = pointedArc(h0, -8.0, a0, 10).map(([a, b]) => [u(a), b]), out = pointedArc(h1, -8.0, a1, 10).map(([a, b]) => [u(a), b]);
+        slab(tr, { front: 'stone' }, P, [[u(h0), -8.4], [u(h1), -8.4], ...out, [u(-h1), -8.4], [u(-h0), -8.4], ...inn.slice().reverse()], { w0: -w, w1: 0.1 });
+      }
+      for (const s of [1, -1]) {
+        slab(tr, { front: 'stone' }, P, rect(u(s * 5.6 - 1.0), u(s * 5.6 + 1.0), -9.0, -8.4), { w0: -0.5, w1: 0.1 });
+        slab(tr, { front: 'stone' }, P, rect(u(s * 3.4 - 0.5), u(s * 3.4 + 0.5), sill, -8.4), { w0: -0.12, w1: 0.1 });
+        // the buttress each side, its sloped top at -2.8 to -1.3
+        const f2 = s > 0 ? face(xm, zc + 7.5, xb, zc + 7.5) : face(xb, zc - 7.5, xm, zc - 7.5);
+        G('walls').box('brick', [xm, v0, Math.min(zc + s * 7.5, zc + s * 8.76)], [xb, -2.8, Math.max(zc + s * 7.5, zc + s * 8.76)]);
+        const zi = zc + s * 7.5, zo = zc + s * 8.95, z2 = zc + s * 7.4;
+        slab(tr, { front: 'stone' }, frameP(V(xb + 0.05, 0, 0), V(0, 0, 1), Y, V(-1, 0, 0)), [[zo, -2.9], [z2, -2.9], [z2, -1.2], [zi, -1.2]], { w0: 0, w1: 2.2 });
+        void f2;
+        // the lamps: a fluted post on a block, a white globe
+        const zl = zc + s * 4.95, xl = xb + 1.1;
+        G('trim').box('stone', [xl - 0.9, v0, zl - 0.9], [xl + 0.9, sill + 0.35, zl + 0.9]);
+        G('lamps').addBuffer('iron', new THREE.CylinderGeometry(0.17, 0.3, 4.9, 10, 1), new THREE.Matrix4().makeTranslation(xl, sill + 0.3 + 2.45, zl));
+        G('lamps').addBuffer('iron', new THREE.CylinderGeometry(0.3, 0.2, 0.3, 10, 1), new THREE.Matrix4().makeTranslation(xl, sill + 5.3, zl));
+        G('lamps').addBuffer('sash', new THREE.SphereGeometry(0.52, 16, 12), new THREE.Matrix4().makeTranslation(xl, sill + 5.85, zl));
+      }
+      G('trim').box('stone', [xb - 0.6, v0, zc - 4.0], [xb + 1.9, sill, zc + 4.0]);           // the sill step
+      // the parapet's coping, and the tablet ("COMMENCEMENT HALL / A.D. 1871", sheet 17; PHOTO 6)
+      for (const [a, b, v] of [[-7.85, -2.9, 2.0], [2.9, 7.85, 2.0], [-3.1, 3.1, 3.4]]) slab(tr, { front: 'stone' }, P, rect(u(a), u(b), v - 0.35, v + 0.12), { w0: -0.25, w1: 2.2 });
+      slab(tr, { front: 'stone' }, P, rect(u(-2.1), u(2.1), -0.9, 2.5), { w0: -0.12, w1: 0.1 });
+      {
+        const c = document.createElement('canvas'); c.width = 384; c.height = 300;
+        const g = c.getContext('2d'); g.fillStyle = '#e6d9bd'; g.fillRect(0, 0, 384, 300); g.strokeStyle = g.fillStyle = '#54452f'; g.lineWidth = 5; g.strokeRect(10, 10, 364, 280);
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 42px serif';
+        [...'COMMENCEMENT'].forEach((ch, i) => { const a = -0.62 + 1.24 * i / 11; g.save(); g.translate(192 + Math.sin(a) * 270, 350 - Math.cos(a) * 270); g.rotate(a); g.fillText(ch, 0, 0); g.restore(); });
+        g.fillText('+ HALL +', 192, 172); g.font = 'bold 34px serif'; g.fillText('A.D. 1871', 192, 236);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+        M.tablet = std({ map: t, roughness: 0.85 });
+        tr.quad('tablet', [P(u(-1.85), -0.65, -0.14), P(u(1.85), -0.65, -0.14), P(u(1.85), 2.25, -0.14), P(u(-1.85), 2.25, -0.14)], [[0, 0], [1, 0], [1, 1], [0, 1]], fE.N);
+      }
+      // behind the front wall: the side walls, a small round window in each (sheet 22: four lobes), the low roof
+      const fN = face(xm, zc - 7.5, xa, zc - 7.5), fS = face(xa, zc + 7.5, xm, zc + 7.5);
+      for (const f of [fN, fS]) {
+        wallFace(f, v0, -2.4, []);
+        for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2, q = f.P(4.1 + 0.55 * Math.cos(a), -6.6 + 0.55 * Math.sin(a), 0), m = new THREE.Matrix4().makeRotationY(f.N.z > 0 ? 0 : Math.PI);
+          G('trim').addBuffer('stone', new THREE.TorusGeometry(0.62, 0.16, 6, 14), m.clone().setPosition(q)); G('glass').addBuffer('glass', new THREE.CircleGeometry(0.6, 14), m.clone().setPosition(q.clone().addScaledVector(f.N, 0.03 + 0.004 * k))); }
+      }
+      roof(xa, xm, zc - 7.5, zc + 7.5, -2.4, 1.2, 'x', { o: 0.5, ends: 0 });
     }
-    // the stair turret: square to 35 ft, an octagonal belfry, a dome and finial (sheet 17)
+    // the stair turret (sheets 5, 17, 21, 22; redrawn 2026-12-31: it had stood flush with the front, square to 35 ft): 8 ft square and
+    // 4 ft back from the front, a stringcourse at 9.7 ft; from 13.5 an octagon, its corners broached in stone, with a cross-shaped slit in
+    // each face, a stringcourse at 35, a cornice at 41, and a dome of ogee outline with a finial
     {
-      const [ta, tb] = Z.turret, xa = x1 - 9.1, xb = x1, zc = (ta + tb) / 2, xc = (xa + xb) / 2;   // 9 ft deep (sheets 5, 22; was 7.2)
-      const fE = face(xb, tb, xb, ta), fS = face(xa, tb, xb, tb), fW = face(xa, ta, xa, tb);
-      for (const f of [fE, fS, fW]) wallFace(f, v0, 35, [win(f.L / 2 - 0.7, f.L / 2 + 0.7, 2, 9, { lights: 1, arch: 'pointed', hood: false }), win(f.L / 2 - 0.7, f.L / 2 + 0.7, 16, 24, { lights: 1, arch: 'pointed', hood: false })]);
-      G('trim').box('stone', [xa - 0.3, 35, ta - 0.3], [xb + 0.3, 35.8, tb + 0.3]);
-      octShaft('brick', xc, zc, 3.6, 35.8, 44.4);
-      for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; G('glass').box('glass', [xc + Math.cos(a) * 3.35 - 0.35, 38, zc + Math.sin(a) * 3.35 - 0.35], [xc + Math.cos(a) * 3.35 + 0.35, 42.5, zc + Math.sin(a) * 3.35 + 0.35]); }
-      octShaft('stone', xc, zc, 3.9, 44.4, 45.1, G('trim'));
-      const dome = new THREE.SphereGeometry(3.5, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2);
-      dome.scale(1, 1.35, 1);
-      G('roofs').addBuffer('slate', dome, new THREE.Matrix4().makeTranslation(xc, 45.1, zc));
-      G('trim').box('stone', [xc - 0.25, 49.8, zc - 0.25], [xc + 0.25, 52.6, zc + 0.25]);
+      const [ta, tb] = Z.turret, xa = x1 - 12, xb = x1 - 4, xc = (xa + xb) / 2, zc = 197.0, R = 4.1 / Math.cos(Math.PI / 8), g = G('trim');
+      const fE = face(xb, tb, xb, z1 - 0.2), fS = face(xa, tb, xb, tb), fW = face(xa, z1 - 0.2, xa, tb);
+      void ta;
+      for (const [f, w] of [[fE, 1], [fS, 1], [fW, 0]]) wallFace(f, v0, 13.5, w ? [win(f.L / 2 - 0.85, f.L / 2 + 0.85, 2.6, 7.4, { lights: 1, hood: false, head: null, gw: 0.3 })] : [], { t: 0.2 });
+      for (const f of [fE, fS]) slab(g, { front: 'stone' }, f.P, rect(f.L / 2 - 1.35, f.L / 2 + 1.35, 7.4, 8.1), { w0: -0.15, w1: 0.2 });
+      g.box('stone', [xa - 0.35, 9.2, z1 - 0.2], [xb + 0.35, 9.9, tb + 0.35]);
+      octShaft('brick', xc, zc, R, 13.4, 41);
+      for (const sx of [1, -1]) {                                      // the broaches over the outer corners
+        const c = V(xc + sx * 4.0, 13.5, tb), a = V(xc + sx * 4.0, 13.5, tb - 2.4), b = V(xc + sx * 1.6, 13.5, tb), a2 = a.clone().setY(15.1), b2 = b.clone().setY(15.1);
+        for (const [p, q, t] of [[c, a2, b2], [c, a, a2], [c, b, b2]]) { const n = q.clone().sub(p).cross(t.clone().sub(p)).normalize(); if (n.dot(V(sx, 1, 1)) < 0) n.negate(); g.tri('stone', [p, q, t], [[0, 0], [2.4, 0], [2.4, 1.6]], n); }
+      }
+      for (let k = 0; k < 8; k++) {                                    // the cross slits
+        const a = k * Math.PI / 4, n = V(Math.cos(a), 0, Math.sin(a)), t = V(-Math.sin(a), 0, Math.cos(a)), c = V(xc, 0, zc).addScaledVector(n, 4.1);
+        G('glass').obox('glass', c.clone().setY(28.3), t, Y, n, [0.36, 3.5, 0.04]); G('glass').obox('glass', c.clone().setY(29.4), t, Y, n, [1.05, 0.33, 0.05]);
+      }
+      octShaft('stone', xc, zc, R + 0.4, 34.9, 35.4, g); octShaft('stone', xc, zc, R + 0.4, 40.8, 41.4, g);
+      const dome = new THREE.LatheGeometry([[4.35, 0], [4.25, 1.2], [3.75, 2.5], [2.8, 3.6], [1.7, 4.5], [0.95, 5.2], [0.5, 5.9], [0.3, 6.4], [0, 6.4]].map(([a, b]) => new THREE.Vector2(a, b)), 8).rotateY(Math.PI / 8).toNonIndexed();
+      inFeet(dome, 27, 9).computeVertexNormals();
+      G('roofs').addBuffer('slate', dome, new THREE.Matrix4().makeTranslation(xc, 41.4, zc));
+      g.box('stone', [xc - 0.45, 47.6, zc - 0.45], [xc + 0.45, 47.9, zc + 0.45]); g.box('stone', [xc - 0.18, 47.5, zc - 0.18], [xc + 0.18, 49.8, zc + 0.18]);
+      g.box('stone', [xc - 0.7, 48.7, zc - 0.18], [xc + 0.7, 49.1, zc + 0.18]); g.box('stone', [xc - 0.18, 48.7, zc - 0.7], [xc + 0.18, 49.1, zc + 0.7]);
     }
   }
 
@@ -1017,7 +1113,7 @@ export function build(T) {
     const a = mk(1), b = mk(-1);
     // the partner follows: three.js calls this whenever the pivot's rotation is set
     a.rotation._onChange(() => { a.quaternion.setFromEuler(a.rotation, false); b.rotation.y = -a.rotation.y; });
-    if (head) G2.face(key, head.poly, [], head.map, head.n);
+    if (head) for (const k of [0, -0.12]) G2.face(key, head.poly, [], (q) => head.map(q).addScaledVector(head.n, k), k ? head.n.clone().negate() : head.n);   // seen from both sides (2026-12-31)
     return a;
   };
   const G2 = new Geo();

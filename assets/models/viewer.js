@@ -757,7 +757,7 @@ $$('[data-go]').forEach((b) => b.addEventListener('click', () => {
   }
   if (!VIEWS[g]) return;
   // a view that is only there at one period names its preset (CONFIG views: preset), which is chosen first
-  const pre = VIEWS[g].preset && $(`[data-preset="${CSS.escape(VIEWS[g].preset)}"]`);
+  const need = namedView(g).preset, pre = need && $(`[data-preset="${CSS.escape(need)}"]`);
   if (pre && pre.getAttribute('aria-pressed') !== 'true') pre.click();
   if (!VIEWS[g].cut && state.cut && VIEWS[g].mode === 'in') setToggle('cut', false);
   viewName = g;
@@ -860,7 +860,7 @@ yearBtns.forEach((b) => b.dataset.poi && b.addEventListener('click', () => setTi
 // A marker shows only while the parts it names are shown and its data-when condition ("name=value") holds.
 const holds = (when) => !when || when.split(';').every((kv) => { const [k, v] = kv.split('=').map((s) => s.trim()); return v.split('|').includes(String(state[k])); });
 function refreshHots() {
-  $$('[data-go][data-when]').forEach((b) => { b.disabled = !holds(b.dataset.when); });      // a view of something not there in this year
+  $$('[data-go][data-when]').forEach((b) => { b.disabled = !holds(b.dataset.when); if ('away' in b.dataset) b.hidden = b.disabled; });      // a view of something not there in this year (data-away: its button goes too)
   for (const h of hots) {
     const partsOk = h.parts.every((n) => !P[n] || shown(P[n]));
     h.on = partsOk && holds(h.when);

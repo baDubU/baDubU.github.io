@@ -218,10 +218,10 @@ export const chair = {
     f.beam(key, [0, sy, -0.56], [0, sy + 0.42, -0.56], 0.12, 0.05);
   },
   // ladder-back chair with a rush seat
-  ladder(f, { key = 'fuOak' } = {}) {
+  ladder(f, { key = 'fuOak', seat = 'fuRush' } = {}) {
     const sy = 1.45;
     for (const [x, z, h] of [[-0.6, 0.5, sy + 0.08], [0.6, 0.5, sy + 0.08], [-0.6, -0.5, 3.6], [0.6, -0.5, 3.6]]) f.cyl(key, 0.07, 0.065, 0, h, x, z, 8);
-    f.box('fuRush', [-0.62, sy - 0.08, -0.52], [0.62, sy, 0.52]);
+    f.box(seat, [-0.62, sy - 0.08, -0.52], [0.62, sy, 0.52]);
     for (const y of [2.1, 2.55, 3.0, 3.4]) f.box(key, [-0.6, y, -0.53], [0.6, y + 0.22, -0.47]);
     for (const y of [0.4, 0.8]) { f.beam(key, [-0.6, y, 0.5], [0.6, y, 0.5], 0.05, 0.05).beam(key, [-0.6, y, -0.5], [-0.6, y, 0.5], 0.05, 0.05).beam(key, [0.6, y, -0.5], [0.6, y, 0.5], 0.05, 0.05); }
   },

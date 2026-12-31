@@ -10,7 +10,7 @@
 <script>window.trmFonts=function(t){function L(n){if(document.getElementById('font-'+n))return;var l=document.createElement('link');l.id='font-'+n;l.rel='stylesheet';l.href='/assets/fonts/'+n+'.css';document.head.appendChild(l);}if(t==='harbinger')L('harbinger');if(/^oracles/.test(t))L('oracles');if(t==='creath')L('creath');if(/^ledger/.test(t))L('ledger');};try{var P=new URLSearchParams(location.search),q=P.get('theme');if(q)localStorage.setItem('trm-theme',q);var t=localStorage.getItem('trm-theme');if(t==='engraved'||t==='bethany'){t='harbinger';localStorage.setItem('trm-theme',t);}if(/^oracles-/.test(t)){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='oracles1871'||t==='oracles2'||t==='oraclespages'){t='oracles';localStorage.setItem('trm-theme',t);}if(t==='creathpages'){t='creath';localStorage.setItem('trm-theme',t);}if(t)document.documentElement.dataset.theme=t;trmFonts(document.documentElement.dataset.theme);}catch(e){}</script>
 <script src="/assets/site.js" defer></script>
 <title>Horse Hollow Cabin of “Raccoon” John Smith (3D model) · RM History</title>
-<meta name="description" content="A 3D model of the log cabin of “Raccoon” John and Anna Smith in Horse Hollow, Wayne County, Kentucky: as Anna first saw it in December 1806, that first evening, finished that winter, and the farm Smith sold in 1814.">
+<meta name="description" content="A 3D model of the log cabin of “Raccoon” John and Anna Smith in Horse Hollow, Wayne County, Kentucky: as Anna first saw it in December 1806, that first evening, finished that winter, the farm Smith sold in 1814, and the cabin in Monticello, beside the church in 2011 and across the street in 2026.">
 <link rel="stylesheet" href="/assets/study/study.css">
 <link rel="stylesheet" href="/assets/models/models.css">
 <script type="importmap">{"imports": {"three": "/assets/vendor/three-0.169.0/build/three.module.min.js", "three/addons/": "/assets/vendor/three-0.169.0/examples/jsm/", "model": "/assets/models/horse-hollow-cabin/horse-hollow-cabin-model.js"}}</script>
@@ -25,13 +25,15 @@
 <link rel="modulepreload" href="/assets/models/horse-hollow-cabin/horse-hollow-cabin-model.js">
 <link rel="modulepreload" href="/assets/models/horse-hollow-cabin/horse-hollow-cabin-setting.js">
 <link rel="modulepreload" href="/assets/models/horse-hollow-cabin/horse-hollow-cabin-interior.js">
+<link rel="modulepreload" href="/assets/models/horse-hollow-cabin/horse-hollow-cabin-2011.js">
+<link rel="modulepreload" href="/assets/models/horse-hollow-cabin/horse-hollow-cabin-2026.js">
 <link rel="modulepreload" href="/assets/models/furniture.js">
 <link rel="canonical" href="https://www.therestorationmovement.com/3d/horse-hollow-cabin.html">
 <meta property="og:site_name" content="History of the Restoration Movement">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Horse Hollow Cabin of “Raccoon” John Smith (3D model)">
 <meta property="og:url" content="https://www.therestorationmovement.com/3d/horse-hollow-cabin.html">
-<meta property="og:description" content="A 3D model of the log cabin of “Raccoon” John and Anna Smith in Horse Hollow, Wayne County, Kentucky: as Anna first saw it in December 1806, that first evening, finished that winter, and the farm Smith sold in 1814.">
+<meta property="og:description" content="A 3D model of the log cabin of “Raccoon” John and Anna Smith in Horse Hollow, Wayne County, Kentucky: as Anna first saw it in December 1806, that first evening, finished that winter, the farm Smith sold in 1814, and the cabin in Monticello, beside the church in 2011 and across the street in 2026.">
 <meta property="og:image" content="https://www.therestorationmovement.com/assets/share-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -76,7 +78,7 @@
 <p class="lede cs-lede">On the morning after their wedding, in December 1806, “Raccoon” John Smith brought Anna Townsend through the snow on an
 ox-sledge to his log cabin in Horse Hollow, in Wayne County, Kentucky. Snow had drifted in between the logs. Over the winter he closed the gaps and
 fitted a door. They lived here until 1814. The model shows the cabin as Anna first saw it, on that first evening, as Smith finished it that winter,
-and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabama.</p>
+in the autumn of 1814, when he sold the farm and loaded the wagon for Alabama, in May 2011, beside the church in Monticello where it was moved, and in 2026, across the street from the church.</p>
 
 <div class="cs-app" id="cs-app">
   <div class="cs-stage" id="cs-stage" data-mode="out">
@@ -97,13 +99,16 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
         <div class="cs-btns">
           <button type="button" data-go="outside" aria-pressed="true">Outside</button>
           <button type="button" data-go="inside" aria-pressed="false">Step inside</button>
-          <button type="button" data-go="hearth">By the fire</button>
-          <button type="button" data-go="bed">The bed corner</button>
-          <button type="button" data-go="front">The front</button>
-          <button type="button" data-go="back">From the back</button>
-          <button type="button" data-go="chimney">The chimney end</button>
+          <button type="button" data-go="hearth">Fireplace</button>
+          <button type="button" data-go="bed">Bed corner</button>
+          <button type="button" data-go="loft" data-away data-when="period=2011|2026">Loft</button>
+          <button type="button" data-go="front">Front</button>
+          <button type="button" data-go="back">Back</button>
+          <button type="button" data-go="chimney">Chimney</button>
+          <button type="button" data-go="farm" data-away data-when="period=farm">Farm</button>
+          <button type="button" data-go="steps" data-away data-when="period=2011|2026">Street</button>
+          <button type="button" data-go="church" data-away data-when="period=2011|2026">Church</button>
           <button type="button" data-go="setting">Round about</button>
-          <button type="button" data-go="farm">The farm (1814)</button>
           <button type="button" data-go="plan">Plan view</button>
         </div></div>
       <div class="cs-group"><h3>Show</h3>
@@ -119,64 +124,49 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
       <div class="cs-pane-body">
       <div class="cs-group cs-period"><h3>Period</h3>
         <div class="cs-btns">
-          <button type="button" data-preset="arrive" data-set="period=arrive">December 1806: arriving</button>
-          <button type="button" data-preset="evening" data-set="period=evening">December 1806: that evening</button>
-          <button type="button" data-preset="winter" data-set="period=winter">Winter 1806–07: finished</button>
-          <button type="button" data-preset="farm" data-set="period=farm">Autumn 1814: the farm he sold</button>
+          <button type="button" data-preset="arrive" data-set="period=arrive">Dec. 1806</button>
+          <button type="button" data-preset="evening" data-set="period=evening">That evening</button>
+          <button type="button" data-preset="winter" data-set="period=winter">Winter 1806–07</button>
+          <button type="button" data-preset="farm" data-set="period=farm">1814</button>
+          <button type="button" data-preset="2011" data-set="period=2011">2011</button>
+          <button type="button" data-preset="2026" data-set="period=2026">2026</button>
         </div>
         <fieldset class="cs-seg" data-finish="period" hidden><legend>Period</legend>
           <button type="button" data-value="arrive" aria-pressed="true">Arriving</button>
           <button type="button" data-value="evening" aria-pressed="false">That evening</button>
           <button type="button" data-value="winter" aria-pressed="false">Winter</button>
-          <button type="button" data-value="farm" aria-pressed="false">1814</button></fieldset>
-        <p class="cs-note"><strong>Arriving:</strong> “It was but an undaubed pen of logs. Through many a crevice the snow had
-        drifted in, and it lay in piles on the earthy floor. The little square window was unshuttered and unglazed.”
-        <strong>That evening:</strong> a fire, the bed on sleepers in a corner, coverlets hung against the wall, a great log
-        before the hearth. <strong>Winter:</strong> the walls chinked and daubed, a puncheon floor, a shutter, the door fitted,
-        the bed on its forked dogwood post. <strong>1814:</strong> “he had converted much of the forest into arable; he had
-        built a hewed log-house for his family, put up a good barn, and collected some little stock together.” He sold the
-        farm, and the household goods went into the farm wagon for Alabama. All four are from John Augustus Williams,
-        <cite>Life of Elder John Smith</cite> (1870), pp. 74–76 and 98–99, and are reconstructions on the standing cabin’s
-        pen. The 1814 farm also shows things Williams tells of from the years between: the four-acre lot with its
-        stream and fallen beech, the log by the forest’s edge, the plow, the log heaps in the newest clearing
-        (pp. 80–98). December 1806 adds the pile of clapboards in the woods and the firewood, and that winter the
-        puncheons split in the woods (pp. 75–76); the settler’s notched corner tree stands at every date (p. 67).
-        <span class="cs-guess">The fields, fences, barn, the lot’s place and the wagon’s load are a guess at such a farm,
-        and so are the places of all of these.</span></p></div>
-      <div class="cs-group cs-finishes cs-fx">
+          <button type="button" data-value="farm" aria-pressed="false">1814</button>
+          <button type="button" data-value="2011" aria-pressed="false">2011</button>
+          <button type="button" data-value="2026" aria-pressed="false">2026</button></fieldset>
+        <p class="cs-note">1806–1814 follow Williams’s life of Smith (choose the chimney); 2011 and 2026 follow photographs (choose what Roof off shows).</p></div>
+      <div class="cs-group cs-finishes">
         <fieldset class="cs-seg" data-finish="fire"><legend>Fire</legend>
           <button type="button" data-value="out" aria-pressed="true">Out</button>
           <button type="button" data-value="lit" aria-pressed="false">Lit</button></fieldset>
         <fieldset class="cs-seg" data-finish="chimney"><legend>Chimney</legend>
           <button type="button" data-value="sticks" aria-pressed="true">Sticks and clay</button>
-          <button type="button" data-value="stone" aria-pressed="false">Stone, moved with the cabin</button></fieldset>
+          <button type="button" data-value="stone" aria-pressed="false">Stone</button></fieldset>
         <fieldset class="cs-seg" data-finish="furniture"><legend>Furnishings</legend>
-          <button type="button" data-value="on" aria-pressed="true">As at that date</button>
+          <button type="button" data-value="on" aria-pressed="true">Shown</button>
           <button type="button" data-value="off" aria-pressed="false">Empty</button></fieldset>
+        <fieldset class="cs-seg" data-finish="cutaway"><legend>Roof off</legend>
+          <button type="button" data-value="loft" aria-pressed="true">Loft</button>
+          <button type="button" data-value="ground" aria-pressed="false">Room below</button></fieldset>
       </div>
-      <p class="cs-note"><strong>Chimney:</strong> Williams mentions a “stoneless hearth” but does not describe this cabin’s chimney. He does describe
-      chimneys of sticks and clay at Smith’s mother’s cabin (p. 20), and the 1806 chimney copies those. The stone chimney came with the cabin when it
-      was moved in the 1970s. Its age is not known. <strong>Furnishings:</strong> only what
-      Williams names; where things stood in 1806 is a guess.
-      <strong>Roof:</strong> Williams does not describe this cabin’s roof;
-      the snow that “drifted in” came through the crevices of its undaubed walls. <span class="cs-guess">It is shown as the
-      usual frontier roof of the day, the same in all three 1806 views: riven clapboards (Smith found a pile of them “in the
-      woods close by”) laid close, two thick, in courses on log ribs, held down by weight poles with short “knees” between
-      them and a butting pole at the eaves, as John S. Williams described his family’s cabin of 1800 in Ohio.</span></p>
       </div>
     </section>
 
     <section class="cs-pane" id="cs-pane-poi" aria-labelledby="cs-h-poi"><h2 class="cs-pane-head" id="cs-h-poi">Points of interest</h2>
       <div class="cs-pane-body">
     <ol class="cs-poi" id="cs-poi">
-      <li data-id="cabin" data-pos="0,19,0" data-view="outside">
+      <li data-id="cabin" data-pos="0,19,0" data-view="outside" data-when="period=arrive|evening|winter|farm">
         <button type="button" class="cs-poi-go">The cabin in Horse Hollow</button>
         <div class="cs-poi-text"><p>John Smith “purchased of a settler his headright to two hundred acres, for which he paid him
         the sum of fifty dollars. The land was in Wayne County, about twelve or fourteen miles south-east from Monticello, in
         a wild, narrow valley, called by the people ‘Horse Hollow.’” It had been settled already: “some straggling
         backwoodsman had acquired a title to it, notched the corner trees with his ax, raised the pen of his log cabin upon
         it, and called it his home.”</p><p class="cs-src">Williams (1870), p. 67.</p></div></li>
-      <li data-id="pen" data-pos="-10.4,5,2" data-view="out:-28,7,16:-9,4,1">
+      <li data-id="pen" data-pos="-10.4,5,2" data-view="out:-25,7,19:-9,4,1">
         <button type="button" class="cs-poi-go">“An undaubed pen of logs”</button>
         <div class="cs-poi-text"><p>The walls are hewn logs laid in thirteen courses and notched together at the corners, the
         pen about 20½ by 16½ feet. In December 1806 the gaps between the logs were open: “Through many a crevice the snow had
@@ -186,16 +176,16 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
       <li data-id="window" data-pos="5.75,4.1,8.7" data-view="out:8.5,5.5,17.5:5.5,4,8">
         <button type="button" class="cs-poi-go">The little square window</button>
         <div class="cs-poi-text"><p>“The little square window was unshuttered and unglazed.” That winter “a shutter was made for
-        the window.” Williams names one window and one entrance, so the model leaves out the back door and back window
-        that the cabin has now.</p>
+        the window.” Williams names one window and one entrance, so the 1806 and 1814 views leave out the back door
+        and back window that the cabin had in 2011.</p>
         <p class="cs-src">Williams (1870), pp. 74–76; photographs 05, 12.</p></div></li>
-      <li data-id="door" data-pos="-1.45,3.5,8.7" data-view="out:-6,5,22:-1.5,3,8">
+      <li data-id="door" data-pos="-1.45,3.5,8.7" data-view="out:-4.5,5,22:-1.5,3,8">
         <button type="button" class="cs-poi-go">The door</button>
         <div class="cs-poi-text"><p>“The entrance was closed against them by the bending shrubs. He cleared away the straggling
         branches, and his wife went in and took possession of her cheerless home.” That winter “the awkward door was shaped
         and fitted till it shut out the wintry storms.” Click the door to go in.</p>
         <p class="cs-src">Williams (1870), pp. 74–76.</p></div></li>
-      <li data-id="hearth" data-pos="12.75,7.15,0.6" data-view="chimney">
+      <li data-id="hearth" data-pos="13.6,7.15,0.6" data-view="chimney">
         <button type="button" class="cs-poi-go">The hearth and chimney</button>
         <div class="cs-poi-text"><p>Anna found “a stoneless hearth heaped with sooty snow,” but “in a little while, Smith had
         provided abundant fuel; his flint yielded the ready spark, and a heap of logs and rich faggots soon blazed like a
@@ -207,8 +197,9 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
         <button type="button" class="cs-poi-go">Earth, puncheons, boards</button>
         <div class="cs-poi-text"><p>In December the floor was earth: “Gaping walls, a floor of dirt.” Then “His ax and wedge
         prepared the puncheons in the forest, which he laid down at night on the oaken sleepers, and then smoothed well with
-        his adze. A few evenings thus spent, and he stepped on as firm a floor as cabin ever had.”</p>
-        <p class="cs-src">Williams (1870), pp. 74–76.</p></div></li>
+        his adze. A few evenings thus spent, and he stepped on as firm a floor as cabin ever had.” In 2011 the floor was of
+        boards.</p>
+        <p class="cs-src">Williams (1870), pp. 74–76; photographs 12, 13.</p></div></li>
       <li data-id="bed" data-pos="-6.5,2.6,-5.6" data-view="bed" data-when="period=evening|winter">
         <button type="button" class="cs-poi-go">The bed in the corner</button>
         <div class="cs-poi-text"><p>The first evening Smith “cut a few stout logs, of the proper length and thickness, brought
@@ -264,15 +255,15 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
       <li data-id="joist" data-pos="-3.7,6.8,-3.2" data-view="in:2,3,64,8">
         <button type="button" class="cs-poi-go">The joists</button>
         <div class="cs-poi-text"><p>The bedpost was fastened to “the joist above”: the joists run through the long walls, and
-        their ends show outside the back wall.</p>
-        <p class="cs-src">Williams (1870), p. 76; photographs 08, 09.</p></div></li>
+        their ends show outside the back wall. By 2011 they carried the floor of a loft.</p>
+        <p class="cs-src">Williams (1870), p. 76; photographs 08, 09, 12.</p></div></li>
       <li data-id="clearing" data-pos="40,14,-36" data-view="setting" data-when="period=winter">
         <button type="button" class="cs-poi-go">The clearing</button>
         <div class="cs-poi-text"><p>“His task for the winter was, to clear a few acres of land, and have a field in readiness for
         planting in the early spring. During the day, he labored alone in the clearing—girdling the larger trees, and cutting
         out the undergrowth of shrubs, whose pole-like trunks he trimmed, and piled away for fencing.” The girdled trees, with
         a ring of bark cut away, stand among the stumps.</p><p class="cs-src">Williams (1870), p. 75.</p></div></li>
-      <li data-id="hollow" data-pos="29.5,3.7,-49.9" data-view="setting">
+      <li data-id="hollow" data-pos="29.5,3.7,-49.9" data-view="setting" data-when="period=arrive|evening|winter|farm">
         <button type="button" class="cs-poi-go">Horse Hollow</button>
         <div class="cs-poi-text"><p>The hollow was so called because, “before the extinction of the Indian title, it had been the
         rendezvous of a band of thieves, who used to hide their stolen horses in that secluded spot.” It is the hollow that
@@ -282,7 +273,7 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
         the hills of the Little South Fork.</p>
         <p class="cs-src">Williams (1870), pp. 67, 96, 98; U.S. Geological Survey place names (Horse Hollow, Parmleysville);
         the First Christian Church’s account of the move.</p></div></li>
-      <li data-id="corner" data-pos="-140,70,201" data-view="out:-122,60,180:-140,70,201">
+      <li data-id="corner" data-pos="-140,70,201" data-view="out:-122,60,180:-140,70,201" data-when="period=arrive|evening|winter|farm">
         <button type="button" class="cs-poi-go">The settler’s corner tree</button>
         <div class="cs-poi-text"><p>Before Smith bought the land, “some straggling backwoodsman had acquired a title to it,
         notched the corner trees with his ax, raised the pen of his log cabin upon it, and called it his home.” Trees
@@ -349,6 +340,65 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
         Alabama, on November 2, 1814. Williams mentions their “dinner-table” (p. 88), shown turned over on top of the
         load. The wagon and its load are a guess; the model shows no people or animals.</p>
         <p class="cs-src">Williams (1870), pp. 88, 99.</p></div></li>
+      <li data-id="moved" data-pos="-6,6.7,15.3" data-view="front" data-when="period=2011">
+        <button type="button" class="cs-poi-go">The porch and roof</button>
+        <div class="cs-poi-text"><p>In 2011 the front roof ran down over a porch on four posts, with rails of poles and a board
+        floor. The roof was of wood shingles, the gables of long riven shakes, and the gaps between the logs were filled with
+        mortar. None of these is in Williams’s account of the cabin.</p>
+        <p class="cs-src">Photographs 01, 03–07, 10, 19.</p></div></li>
+      <li data-id="room2011" data-pos="-9.6,5.2,-0.6" data-view="in:-1,1,96,4" data-when="period=2011">
+        <button type="button" class="cs-poi-go">The room in 2011</button>
+        <div class="cs-poi-text"><p>The room was furnished as an old cabin: a spinning wheel, a work table, Smith’s engraved
+        portrait (“Yours affectionately, John Smith”) on the west wall, a table under a dark green cloth, ladder-back chairs, a
+        rocker under an old patchwork quilt, a settle under the window and a rag rug before the hearth. The pieces in the model are of
+        the kinds photographed, not copies.</p>
+        <p class="cs-src">Photographs 11–15.</p></div></li>
+      <li data-id="loft" data-pos="-6.6,9.8,0" data-view="loft" data-when="period=2011|2026">
+        <button type="button" class="cs-poi-go">The loft</button>
+        <div class="cs-poi-text"><p>A steep stair climbs the back wall to a loft under the roof, with a rope bed under a red
+        cover, a washstand, a cradle and rag rugs, lit by one small shuttered window in the west gable.</p>
+        <p class="cs-src">Photographs 12, 14–18.</p></div></li>
+      <li data-id="marker" data-pos="-14.5,9.2,23.2" data-view="out:-3,7,29.5:-14.5,6,23.2" data-when="period=2011">
+        <button type="button" class="cs-poi-go">The marker</button>
+        <div class="cs-poi-text"><p>Kentucky Historical Marker No. 1477: “Horse Hollow Cabin. Built before 1814 by Elder ‘Raccoon’
+        John Smith, 1784–1868. Associate of Alexander Campbell and Barton W. Stone in the establishment of the Christian
+        Church in this area.”</p><p class="cs-src">Kentucky Historical Society; photographs 03–05.</p></div></li>
+      <li data-id="yard" data-pos="-0.8,3.5,24.5" data-view="steps" data-when="period=2011">
+        <button type="button" class="cs-poi-go">The steps down from the street</button>
+        <div class="cs-poi-text"><p>The cabin stands in a yard lower than Michigan Avenue. Steps between two stone pillars come
+        down to it from the sidewalk. The model has six steps, a drop of a little under three feet, estimated from the
+        photographs.</p><p class="cs-src">Photographs 01, 02, 10, 19.</p></div></li>
+      <li data-id="church" data-pos="75,32,25.5" data-view="church" data-when="period=2011">
+        <button type="button" class="cs-poi-go">The First Christian Church</button>
+        <div class="cs-poi-text"><p>In January 1972 the First Christian Church of Monticello appointed a committee to obtain and
+        preserve the cabin, which stood on a farm some 16 miles from town in Horse Hollow. Frank Vogler gave it to the church,
+        and it was moved “log by log, hearthstone by hearthstone, chimney stone by chimney stone” to the church’s grounds on
+        Michigan Avenue. The church and the houses round about are plain shapes, their sizes estimated.</p>
+        <p class="cs-src">The First Christian Church’s account of the cabin; photographs 01–05, 20.</p></div></li>
+      <li data-id="field2026" data-pos="2.4,5.4,17.7" data-view="outside" data-when="period=2026">
+        <button type="button" class="cs-poi-go">Across the street</button>
+        <div class="cs-poi-text"><p>Between May 2011 and October 2017 the cabin was moved again, to a field across Michigan
+        Avenue from the First Christian Church. Its porch is deeper than in 2011, on squared posts with a single board for a
+        rail, and its shingles have weathered nearly black.</p>
+        <p class="cs-src">Photographs by Adam Daniels, 2026; the church’s photograph of October 2017; Kentucky’s aerial
+        photography.</p></div></li>
+      <li data-id="chimney2026" data-pos="13.4,8,0" data-view="chimney" data-when="period=2026">
+        <button type="button" class="cs-poi-go">The chimney laid up again</button>
+        <div class="cs-poi-text"><p>The chimney of 2026 is not the one of the 2011 photographs: pale squared stones in wide
+        joints, stepped shoulders, and a stouter stack with a cap. Whether any of the old stones were used again is not
+        known.</p><p class="cs-src">Photographs by Adam Daniels, 2026; photographs 08 and 09 (2011).</p></div></li>
+      <li data-id="marker2026" data-pos="29.3,7.6,18.3" data-view="out:36,6,27:29.3,4.4,18.3" data-when="period=2026">
+        <button type="button" class="cs-poi-go">The marker</button>
+        <div class="cs-poi-text"><p>Kentucky Historical Marker No. 1477 moved with the cabin: “Horse Hollow Cabin. Built before
+        1814 by Elder ‘Raccoon’ John Smith, 1784–1868. Associate of Alexander Campbell and Barton W. Stone in the
+        establishment of the Christian Church in this area.”</p>
+        <p class="cs-src">Photograph by Adam Daniels, 2026.</p></div></li>
+      <li data-id="church2026" data-pos="30,38,345" data-view="church" data-when="period=2026">
+        <button type="button" class="cs-poi-go">The church across the street</button>
+        <div class="cs-poi-text"><p>The First Christian Church stands on the far side of Michigan Avenue. It has since built an
+        annex where the cabin stood in 2011. The church, its annex and the buildings round the field are plain shapes, their
+        plans from the aerial photograph and their heights estimated.</p>
+        <p class="cs-src">Kentucky’s aerial photography; photographs 01–05, 20 (2011).</p></div></li>
     </ol>
       </div>
     </section>
@@ -393,7 +443,16 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
   hollow’s name. The cabin stood on a farm there, which the First Christian Church gives as 16 miles from Monticello,
   until the church obtained it in the early 1970s; Frank Vogler gave it, and it was moved “log by log, hearthstone by
   hearthstone, chimney stone by chimney stone” to stand beside the church on Michigan Avenue in Monticello, where it
-  stood in 2011. By 2017 it had been moved again, to a field across the street, and the church has since built an annex where it was. The model shows it only in the hollow.</p>
+  stood in 2011. By 2017 it had been moved again, to a field across the street, and the church has since built an annex where it was. The model shows it in the hollow, beside the church in 2011, and across the street in 2026.</p>
+  <p><strong>On the map, by year:</strong></p>
+  <ul>
+    <li><strong>1806–1814, and until the early 1970s:</strong> Horse Hollow, at about 36.684, -84.756 (<a href="https://www.google.com/maps/search/?api=1&amp;query=36.684,-84.756">Google Maps</a>, <a href="/map.html?lat=36.684&amp;lon=-84.756">the site’s map</a>).
+    This is the mouth of the hollow, at Parmleysville. <span class="cs-guess">Just where on the farm the cabin stood is not known.</span></li>
+    <li><strong>Early 1970s to 2011 or later:</strong> beside the First Christian Church, Monticello, at 36.829421, -84.847230
+    (<a href="https://www.google.com/maps/search/?api=1&amp;query=36.829421,-84.847230">Google Maps</a>, <a href="/map.html?lat=36.829421&amp;lon=-84.847230">the site’s map</a>). The church’s annex is there now.</li>
+    <li><strong>By October 2017 to today:</strong> the field across Michigan Avenue, at 36.830332, -84.846850
+    (<a href="https://www.google.com/maps/search/?api=1&amp;query=36.830332,-84.846850">Google Maps</a>, <a href="/map.html?lat=36.830332&amp;lon=-84.846850">the site’s map</a>).</li>
+  </ul>
   <p><strong>Not the cabin that burned.</strong> In 1814 Smith, resolved “never to bring up his children in the rough wilds
   of ‘The Hollow,’” sold the farm and took the family to Alabama, where he rented a cabin at the Hickory Flats near
   Huntsville. There, on the night of January 7, 1815, while he was away preaching and Anna had gone to sing for a dying
@@ -406,12 +465,48 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
   taken in May 2011 (on the site’s <a href="/_states/kentucky/smithcabin.htm">Horse Hollow Cabin</a> page) and from
   John Augustus Williams’s <cite>Life of Elder John Smith</cite> (1870), written in Smith’s lifetime from his own
   recollections. The later parts of the standing cabin (the porch, the shingle roof, the
-  framed gables, the back door and window, the loft and its stair, the board floor) are taken off. The 1806 views take
+  framed gables, the back door and window, the loft and its stair, the board floor) are taken off in the 1806 and 1814 views
+  and shown in the 2011 and 2026 views. The 1806 views take
   the standing pen to be the one Williams describes, as the site’s page does; the 1814 view takes it to be the “hewed
   log-house” Smith built, as its hewn logs and the marker’s “built ... by Elder ‘Raccoon’ John Smith” suggest.</p>
+  <p><strong>December 1806, arriving:</strong> “It was but an undaubed pen of logs. Through many a crevice the snow had
+  drifted in, and it lay in piles on the earthy floor. The little square window was unshuttered and unglazed.”
+  <strong>That evening:</strong> a fire, the bed on sleepers in a corner, coverlets hung against the wall, a great log
+  before the hearth. <strong>Winter:</strong> the walls chinked and daubed, a puncheon floor, a shutter, the door fitted,
+  the bed on its forked dogwood post.</p>
+  <p><strong>1814:</strong> “he had converted much of the forest into arable; he had
+  built a hewed log-house for his family, put up a good barn, and collected some little stock together.” He sold the
+  farm, and the household goods went into the farm wagon for Alabama. These four are from John Augustus Williams,
+  <cite>Life of Elder John Smith</cite> (1870), pp. 74–76 and 98–99, and are reconstructions on the standing cabin’s
+  pen. The 1814 farm also shows things Williams tells of from the years between: the four-acre lot with its
+  stream and fallen beech, the log by the forest’s edge, the plow, the log heaps in the newest clearing
+  (pp. 80–98). December 1806 adds the pile of clapboards in the woods and the firewood, and that winter the
+  puncheons split in the woods (pp. 75–76); the settler’s notched corner tree stands at every date (p. 67).
+  <span class="cs-guess">The fields, fences, barn, the lot’s place and the wagon’s load are a guess at such a farm,
+  and so are the places of all of these.</span></p>
+  <p><strong>2011:</strong> the cabin beside the First Christian Church, from the site’s twenty photographs of May 2011.
+  <span class="cs-guess">The church and the houses are plain shapes, their sizes estimated from the photographs.</span>
+  <strong>2026:</strong> the cabin in the field across Michigan Avenue, from Adam Daniels’s two photographs of 2026 and
+  Kentucky’s public aerial photograph, which gives the places of everything round it. The porch, roof edge, chimney,
+  foundation and back ramp were new since 2011. <span class="cs-guess">The inside has not been photographed since the move
+  and is shown as it was in 2011; so are the back wall’s door and window. The heights of the buildings round about are
+  estimated.</span></p>
+  <p><strong>Chimney:</strong> Williams mentions a “stoneless hearth” but does not describe this cabin’s chimney. He does describe
+  chimneys of sticks and clay at Smith’s mother’s cabin (p. 20), and the 1806 chimney copies those. The stone chimney came with the cabin when it
+  was moved in the 1970s. Its age is not known.</p>
+  <p><strong>Furnishings:</strong> only what
+  Williams names or, for 2011, what the photographs show; where things stood in 1806 is a guess.</p>
+  <p><strong>Roof:</strong> Williams does not describe this cabin’s roof;
+  the snow that “drifted in” came through the crevices of its undaubed walls. <span class="cs-guess">It is shown as the
+  usual frontier roof of the day, the same in all three 1806 views: riven clapboards (Smith found a pile of them “in the
+  woods close by”) laid close, two thick, in courses on log ribs, held down by weight poles with short “knees” between
+  them and a butting pole at the eaves, as John S. Williams described his family’s cabin of 1800 in Ohio.</span></p>
   <ul>
     <li><strong>From the photographs:</strong> the pen’s size and height (by counting the log courses, about 10 inches each,
-    against the doors); the door, the window and the joist ends; the stone chimney and fireplace.</li>
+    against the doors); the door, the window and the joist ends; the stone chimney and fireplace; for 2011, the porch, roof, gables,
+    loft, stair and furnishings, the yard with its steps and walks, the marker, the church and the houses; for 2026, the porch, chimney, foundation, seat and marker.</li>
+    <li><strong>From the aerial photograph:</strong> for 2026, the cabin’s turn and place, the ramp, the fences, the tank, the play
+    yard, the paving, and the plans of the buildings.</li>
     <li><strong>From Williams:</strong> the cabin in December 1806 and that winter, its earth and puncheon floors, the window,
     door and hearth, the bed, the great log, the sledge, the road he cut through the snow, the pile of clapboards, the
     firewood, the puncheons split in the woods, and the clearing; the settler’s notched corner trees; in 1814 the cleared
@@ -420,7 +515,8 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
     <li><strong>Guessed:</strong> the exact sizes (within about a foot); the roof and the stick chimney; where things stood in
     1806; the shape of Horse Hollow and the cabin’s place in it; the trees; the road’s line; the fields’ places and
     sizes, the fences, the lot’s place and shape, the barn’s form and the wagon’s load; where the corner tree, the
-    clapboards, the firewood, the puncheons, the plow and the newest clearing were, and the plow’s form. Not shown: the
+    clapboards, the firewood, the puncheons, the plow and the newest clearing were, and the plow’s form; in 2011, the sizes and places of the
+    church and the houses, the depth of the yard, and the trees. Not shown: the
     animals (the yoke of oxen, the ox from the drover, the two bear-dogs, the stock).</li>
   </ul>
   <p>For more, see <a href="/_states/kentucky/smithcabin.htm">the Horse Hollow Cabin</a>,
@@ -429,7 +525,7 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
   Movement) on Wikipedia</a>.</p>
 
   <h2>Photographs</h2>
-  <p>The first two were taken by Adam Daniels in 2026. The rest are from the site’s <a href="/_states/kentucky/smithcabin.htm">Horse Hollow Cabin</a> page (May 2011, courtesy of Scott Harp). The surroundings and the stonework of the chimney are not the same in the two years; the model’s stone chimney follows the 2011 photographs. Select a photograph to see it larger.</p>
+  <p>The first two were taken by Adam Daniels in 2026. The rest are from the site’s <a href="/_states/kentucky/smithcabin.htm">Horse Hollow Cabin</a> page (May 2011, courtesy of Scott Harp). The surroundings and the stonework of the chimney are not the same in the two years; the model shows each as photographed. Select a photograph to see it larger.</p>
   <ul class="cs-sheets">
     <li><a href="/_states/kentucky/images/horse-hollow-cabin-daniels-2026.jpg"><img src="/_states/kentucky/images/horse-hollow-cabin-daniels-2026.jpg" width="1800" height="1800" loading="lazy" alt="The log cabin with its long porch roof and tall stone chimney, on a lawn, with the state historical marker in front."><span>The cabin in 2026 <small>Photo: Adam Daniels</small></span></a></li>
     <li><a href="/_states/kentucky/images/horse-hollow-marker-daniels-2026.jpg"><img src="/_states/kentucky/images/horse-hollow-marker-daniels-2026.jpg" width="945" height="2048" loading="lazy" alt="The green and gold Kentucky historical marker, Horse Hollow Cabin, in front of the log wall and stone chimney."><span>The marker in 2026 <small>Photo: Adam Daniels</small></span></a></li>
@@ -452,6 +548,8 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
     wagon) and 99–105 (Alabama and the fire).</li>
     <li>The site’s <a href="/_states/kentucky/smithcabin.htm">Horse Hollow Cabin</a> page and its twenty photographs (May 2011).</li>
     <li>Two photographs of the cabin and its marker by Adam Daniels, 2026.</li>
+    <li>Commonwealth of Kentucky, KyFromAbove aerial photography (3-inch, Phase 3), for the cabin’s place across the street;
+    the First Christian Church’s photograph of it there, October 2017.</li>
     <li>John S. Williams, “Our Cabin; or, Life in the Woods,” <cite>The American Pioneer</cite> (October 1843): the parts of a
     cabin’s clapboard roof (eave-bearers, butting poles, ribs, weight poles and knees), for the 1806 roof.</li>
     <li>Kentucky Historical Society, Kentucky Historical Marker No. 1477, “Horse Hollow Cabin,” Michigan Avenue, Monticello.</li>
@@ -470,7 +568,7 @@ and in the autumn of 1814, when he sold the farm and loaded the wagon for Alabam
 
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 2360 · December 31, 2026 · a314cf9b" aria-label="Build 2360 · December 31, 2026 · a314cf9b" tabindex="0"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></p></div>
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 2382 · December 31, 2026 · 8338c7c3" aria-label="Build 2382 · December 31, 2026 · 8338c7c3" tabindex="0"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></p></div>
 </footer>
 </body>
 </html>

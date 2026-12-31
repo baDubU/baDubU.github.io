@@ -594,7 +594,7 @@ function logPiece(g, p0, p1, r0, r1, key = 'barkTree', sides = 10) {
   }
 }
 // girdled: the ring of bark cut away that winter; dead: a girdled tree years later (grey, no fine twigs)
-function bareTree(g, x, y, z, h, rand, { girdled = false, dead = false } = {}) {
+export function bareTree(g, x, y, z, h, rand, { girdled = false, dead = false } = {}) {
   const bark = dead ? 'snag' : 'barkTree';
   // the trunk in three lengths, each bent a little; open-grown and young trees fork lower than old forest trees
   const R = 0.22 + h * 0.011, fork = 0.26 + rand() * 0.26;
@@ -703,13 +703,14 @@ const stump = (g, x, y, z, rand0, snow, fresh = false) => {
 };
 
 // ------------------------------------------------------------------ the setting
-export function buildSetting(M, T, { D, root }) {
+export function buildSetting(M, T, { D, root, lots }) {                 // lots: Monticello in 2011 and 2026, { group, ground }
   const group = new THREE.Group();
   group.name = 'setting (scenery)';
   root.add(group);
   const hollow = new THREE.Group(), farm = new THREE.Group();
   hollow.name = 'Horse Hollow'; farm.name = 'the farm (1814)';
-  group.add(hollow, farm);
+  group.add(hollow, farm, ...Object.values(lots).map((l) => l.group));
+  let here = null;                                                            // the lot shown, or null in the hollow
   const add = (grp, geo, name) => { if (geo.empty) return null; const m = geo.mesh(M, name); m.castShadow = true; m.receiveShadow = true; grp.add(m); return m; };
 
   // ================= the hollow
@@ -1082,8 +1083,15 @@ export function buildSetting(M, T, { D, root }) {
   const show = (m, on) => { if (m) m.visible = on; };
   return {
     group,
-    groundAt: (x, z) => hollowY(x, z),
+    groundAt: (x, z) => (here ? here.ground(x, z) : hollowY(x, z)),
     apply(period) {
+      here = lots[period] || null;
+      for (const l of Object.values(lots)) l.group.visible = l === here;
+      hollow.visible = !here;
+      if (here) {
+        farm.visible = false;
+        return;
+      }
       const winter = period === 'winter', yr1814 = period === 'farm', dec = !winter && !yr1814;
       show(H.ring, dec); show(H.saplings, dec);
       show(H.girdled, !yr1814); show(H.piles, winter); show(H.stumps, winter || yr1814);

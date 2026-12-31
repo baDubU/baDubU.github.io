@@ -9,7 +9,7 @@
 // (p63 ...) are renumbered by each build, so a biography links by its own address instead. With &role=by only what the
 // person wrote, with &role=about only what others wrote about the person, recordings left out (the Writings and Books
 // About of a biography's "On This Site", tools/bio_icons.py, 2026-12-22).
-// Journals (2026-12-12): one row per journal, which opens to its issues by year; under the Journals button the five are
+// Journals (2026-12-12): one row per journal, which opens to its issues by year; under the Journals button they are
 // one plain list, so the Show by buttons are hidden there. In the other lists a journal stands with its editors.
 (function () {
   var list = document.getElementById('lb-list');
@@ -85,7 +85,7 @@
   // Word and Work) are written into the page only when it is first opened (the 'toggle' listener below)
   function scans(r) { return r.nj.toLocaleString('en-US') + ' ' + (r.nj === 1 ? r.un.replace(/s$/, '') : r.un); }
   function journalRow(r, opts) {
-    var who = P[r.ps], bits = [esc(r.yr), esc(scans(r))], by = opts.card ? byLine(r, opts.card) : byText(r);
+    var who = P[r.ps], bits = [esc(r.yr), esc(scans(r)), r.tx ? 'Text' : ''], by = opts.card ? byLine(r, opts.card) : byText(r);
     if (!opts.card && !opts.journals && kind === 'all') bits.push('<span class="lb-tag">Journal</span>');
     var lead = opts.card ? '' : (opts.journals ? '' : '<span class="au-when">' + esc(when(r) || '—') + '</span>') + faces(who, 'small');
     var head = opts.card ? '<span class="au-sumline"><span class="au-t">' + esc(r.t) + '</span>' + side(bits) + '</span>' +
@@ -101,7 +101,7 @@
       var d = decade(g[0]), first = d && !seen[d];
       if (first) { seen[d] = 1; jumps.push('<button type="button" data-decade="' + d + '">' + d + '</button>'); }
       return '<li' + (first ? ' data-d="' + d + '"' : '') + '>' + (g[0] ? '<strong class="lb-year">' + esc(g[0]) + '</strong>' : '') + '<span class="lb-yearfiles">' +
-        g[1].map(function (f) { return '<a class="ls-fmt" href="' + esc(f[1]) + '"' + (g[0] ? ' aria-label="' + esc(f[0] + ', ' + g[0]) + '"' : '') + '>' + esc(f[0]) + '</a>'; }).join('') + '</span></li>';
+        g[1].map(function (f) { return '<a class="ls-fmt" href="' + esc(f[1]) + '"' + (r.tx ? ' target="_blank" rel="noopener"' : '') + (g[0] ? ' aria-label="' + esc(f[0] + ', ' + g[0]) + '"' : '') + '>' + esc(f[0]) + '</a>'; }).join('') + '</span></li>';
     }).join('');
     return '<p class="lb-jpage"><a href="' + esc(r.f[0].u) + '">' + esc(r.t) + ': the journal’s page</a></p>' +
       (jumps.length > 3 ? '<p class="lb-decades"><span class="lb-label">Jump to</span> ' + jumps.join(' ') + '</p>' : '') +
@@ -246,7 +246,7 @@
     return { html: html.join(''), groups: groups };
   }
 
-  // Journals: the five as Scott Harp lists them, each once
+  // Journals: as the Journals page lists them, each once (Scott Harp's five, then the old papers in plain text, T-58)
   function renderJournals(items) {
     return { html: '<ul class="au-recs lb-journals">' + items.slice().sort(function (a, b) { return a.o - b.o; })
       .map(function (r) { return journalRow(r, { journals: true }); }).join('') + '</ul>', groups: [] };

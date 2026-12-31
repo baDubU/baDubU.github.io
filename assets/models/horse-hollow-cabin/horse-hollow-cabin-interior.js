@@ -10,11 +10,14 @@
 //            where his four children were stowed for the journey" to Alabama (p. 99). WILLIAMS; the wagon's form and
 //            its load (bedding, a chest, a barrel, pots, sacks, and the dinner-table of p. 88 turned over on top) are
 //            GUESS.
+//   2011     what the photographs show (furnish2011, horse-hollow-cabin-2011.js).
 // Only what the sources name is put in; where each piece stands in 1806 is GUESS (the bed's corner, the north-west, away
 // from the door and the fire). The pieces are generic shapes (../furniture.js), not copies.
 import * as THREE from 'three';
 import { V, Geo, std, seeded, flameCards, flameMaterial } from '../kit.js';
 import { addFurnitureTextures, furnitureMaterials, place, misc } from '../furniture.js';
+import { furnish2011 } from './horse-hollow-cabin-2011.js';
+import { furnish2026 } from './horse-hollow-cabin-2026.js';
 
 export function addRoomTextures(T) {
   addFurnitureTextures(T);
@@ -226,6 +229,9 @@ export function furnish(M, { D, root }) {
     g.addBuffer('sack', new THREE.SphereGeometry(0.55, 12, 9).scale(1, 0.75, 0.85), new THREE.Matrix4().makeTranslation(XI1 - 2.4, fy + 0.4, ZI0 + 0.8));
   }
 
+  furnish2011(geo, D);
+  furnish2026(geo);
+
   const meshesOf = {};
   for (const [k, g] of Object.entries(sets)) {
     if (g.empty) continue;
@@ -236,8 +242,8 @@ export function furnish(M, { D, root }) {
   }
   return {
     group,
-    apply(period, on) {
-      for (const [k, m] of Object.entries(meshesOf)) m.visible = on && k === period;
+    apply(period, on, loftShown) {
+      for (const [k, m] of Object.entries(meshesOf)) m.visible = on && (k === period || (k === '2011' && period === '2026') || (k === '2011 loft' && loftShown));   // 2026: the room as in 2011, and the porch seat
     },
   };
 }

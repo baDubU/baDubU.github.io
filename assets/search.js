@@ -2,14 +2,14 @@
 // tools/build_search.py into /pagefind/ and /pagefind-pdf/). No server: the browser downloads only the small index
 // pieces a search needs. Buttons in the People page's style choose what to show: All (web pages and PDFs in one list),
 // Web Pages, Documents (PDF, Word and PowerPoint files; its address is still ?show=pdf), or one section (People, Graves, Journals, Books & Lessons, Articles: the "Section" filter, in both
-// indexes). Filters with counts, Order (best match, oldest or newest first), "Did you mean" from the site's own words
+// indexes). Old Papers: the plain texts of the old papers (T-58), an index of their own. Filters with counts, Order (best match, oldest or newest first), "Did you mean" from the site's own words
 // (/data/search-words.json); the address keeps the search so it can be shared.
 // ?noworker=1 runs Pagefind on the main thread (headless tests: their virtual clock stalls Web Workers).
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
   var form = $('search-form'), qEl = $('q'), stEl = $('state'), orderEl = $('sx-order'), out = $('results');
-  var status = $('search-status'), total = $('sx-total'), more = $('sx-more'), obitsEl = $('sx-obits'), sugg = $('sx-suggest'), other = $('sx-other');
+  var status = $('search-status'), total = $('sx-total'), more = $('sx-more'), obitsEl = $('sx-obits'), papersEl = $('sx-papers'), sugg = $('sx-suggest'), other = $('sx-other');
   var filt = $('sx-filters'), dyn = $('sx-dyn'), stateLab = $('sx-state');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.pp-chips [data-show]'));
   var params = new URLSearchParams(location.search);
@@ -25,6 +25,8 @@
     graves: { eng: ['pages'], sec: 'Graves', filters: ['State', 'Born'] },
     // the Gospel Advocate obituaries (B-134) have an index of their own; All and People only say how many match (obitLine)
     obits: { eng: ['obits'], filters: ['Decade'] },
+    // the old papers in plain text (T-58), an index of their own, loaded only when asked for (papersLine)
+    papers: { eng: ['papers'], filters: ['Collection', 'Decade'] },
     journals: { eng: ['pdf'], sec: 'Journals', filters: ['Collection', 'Decade'] },
     books: { eng: ['pages'], sec: 'Books & Lessons', filters: ['Collection', 'Decade'] },
     articles: { eng: ['pages'], sec: 'Articles', filters: ['Decade'] },
@@ -32,12 +34,13 @@
   };
   var MEDIA = 'Audio & Video';
   // the filters each index has (a filter the other index lacks leaves that index out: PDFs have no state)
-  var HAS = { pages: ['State', 'Born', 'Section'], pdf: ['Collection', 'Decade', 'Section'], obits: ['Decade'] };
+  var HAS = { pages: ['State', 'Born', 'Section'], pdf: ['Collection', 'Decade', 'Section'], obits: ['Decade'], papers: ['Collection', 'Decade'] };
   // words for the count beside the buttons: [one, many]
   var UNIT = {
     pages: { all: ['web page', 'web pages'], people: ['person', 'people'], graves: ['grave', 'graves'],
       books: ['web page', 'web pages'], articles: ['web page', 'web pages'], media: ['recording', 'recordings'] },
     obits: { obits: ['obituary', 'obituaries'] },
+    papers: { papers: ['issue or volume', 'issues and volumes'] },
     pdf: { journals: ['journal issue', 'journal issues'], books: ['book or lesson file', 'book and lesson files'] }
   };
   var URLKEY = { Born: 'born', Collection: 'coll', Decade: 'decade' };
@@ -62,16 +65,24 @@
   function plural(c, w) { return n(c) + ' ' + w[c === 1 ? 0 : 1]; }
   function stateName() { return stEl.value ? stEl.options[stEl.selectedIndex].text.replace(/\s*\(\d[\d,]*\)$/, '') : ''; }
 
+  // the two indexes whose records are parts of a longer document, a sub-result for each page
+  function isDocs(e) { return e === 'pdf' || e === 'papers'; }
   function engine(name) {
     if (!engines[name]) {
-      var base = { pdf: '/pagefind-pdf/', obits: '/pagefind-obits/' }[name] || '/pagefind/';
-      engines[name] = import(base + 'pagefind.js').then(function (pf) {
-        var o = { excerptLength: name === 'pdf' ? 34 : 28 };
+      var base = { pdf: '/pagefind-pdf/', obits: '/pagefind-obits/', papers: '/pagefind-papers/' }[name] || '/pagefind/';
+      // the old papers' parts are folders named by their contents: shards.json lists them all, the first one included
+      var parts = name !== 'papers' ? Promise.resolve([]) : fetch(base + 'shards.json').then(function (r) {
+        if (!r.ok) throw new Error('no index of the old papers');
+        return r.json();
+      });
+      engines[name] = parts.then(function (list) { return import(base + (list[0] || '') + 'pagefind.js').then(function (pf) {
+        var o = { excerptLength: isDocs(name) ? 34 : 28 };
         if (name === 'pages') o.highlightParam = 'highlight';   // the opened page marks the words (site.js); a PDF can't
         if (params.get('noworker')) o.noWorker = true;
         // the PDF index is built in parts (too big for one Pagefind run, tools/build_search.py); shards.json lists the
         // others, and mergeIndex joins them to the first, so one search covers every PDF
         function joinParts() {
+          if (name === 'papers') return Promise.all(list.slice(1).map(function (s) { return pf.mergeIndex(base + s); }));
           if (name !== 'pdf') return null;
           return fetch(base + 'shards.json').then(function (r) { return r.ok ? r.json() : []; }, function () { return []; })
             .then(function (list) {
@@ -80,7 +91,7 @@
         }
         // filters() loads the filter lists; without it a search returns no counts for the drop-downs
         return pf.options(o).then(joinParts).then(function () { return pf.filters(); }).then(function () { return pf; });
-      });
+      }); });
     }
     return engines[name];
   }
@@ -131,7 +142,7 @@
     if (st.q !== qEl.value.trim()) st.showPartial = false;
     st.q = qEl.value.trim(); st.state = stEl.value; st.order = orderEl.value;
     saveUrl();
-    out.innerHTML = ''; more.hidden = true; sugg.innerHTML = ''; obitsEl.innerHTML = ''; other.innerHTML = ''; total.textContent = '';
+    out.innerHTML = ''; more.hidden = true; sugg.innerHTML = ''; obitsEl.innerHTML = ''; papersEl.innerHTML = ''; other.innerHTML = ''; total.textContent = '';
     chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.dataset.show === st.show)); });
     document.title = (st.q ? st.q + ' · ' : '') + 'Search · RM History';
     var term = st.q || null, p = plan(), sec = SHOW[st.show].sec, not = SHOW[st.show].not;
@@ -158,7 +169,7 @@
       }).then(function (r) {
         r.top = r.results.length ? r.results[0].score || 1 : 1;   // the best score before nearFirst marks any down
         return (st.order ? Promise.resolve() : nearFirst(term, r).then(function () {
-          return e === 'pdf' ? null : promoteTitle(term, r).then(function () { return e === 'pages' ? promoteName(term, r) : null; });
+          return isDocs(e) ? null : promoteTitle(term, r).then(function () { return e === 'pages' ? promoteName(term, r) : null; });
         })).then(function () {
           return partial(term, r);
         }).then(function (x) { r.partial = x; res[e] = r; });
@@ -174,7 +185,7 @@
         retryWithout(term, id);
         return;
       }
-      if (false) obitLine(retried ? retried.from : term, id);
+      if (false) { obitLine(retried ? retried.from : term, id); papersLine(retried ? retried.from : term); }
       if (use.every(function (e) { return res[e].partial; }) && !st.showPartial && use.some(function (e) { return res[e].results.length; })) {
         var c = use.reduce(function (s, e) { return s + res[e].results.length; }, 0);
         status.innerHTML = esc('No exact matches for “' + st.q + '”' + where() + '.') +
@@ -188,7 +199,8 @@
       if (p.left.length && term) notes.push(leftOut(p.left));
       if (!found) notes.push(noneMessage(p.f));
       else if (use.every(function (e) { return res[e].partial; })) notes.push('Partial matches only.');
-      if (found && st.order) notes.push('Only results with a year are listed (people by birth, documents and obituaries by date of issue, recordings by year).');
+      if (found && st.order && shown[0] !== 'papers') notes.push('Only results with a year are listed (people by birth, documents and obituaries by date of issue, recordings by year).');
+      if (found && shown[0] === 'papers') notes.push('These are plain-text copies read by computer and not corrected, so expect misspellings. A page number opens the text at that page.');
       if (found && shown.length === 1 && shown[0] === 'pdf') notes.push('The text of scanned pages was read by computer, so expect misspellings; the page links open the scan itself.');
       status.textContent = notes.join(' ');
       seeAll(found);
@@ -205,13 +217,13 @@
   function count(e) {
     var r = res[e];
     if (!r) return 0;
-    if (e !== 'pdf') return r.results.length;
+    if (!isDocs(e)) return r.results.length;
     var d = (r.filters && r.filters.Doc) || {};
     var c = Object.keys(d).filter(function (k) { return d[k] > 0; }).length;
     return c || (r.results.length ? 1 : 0);
   }
   function live(e) { return res[e] && !res[e].partial ? count(e) : 0; }
-  function liveAll() { return live('pages') + live('pdf') + live('obits'); }
+  function liveAll() { return live('pages') + live('pdf') + live('obits') + live('papers'); }
 
   // recordings found in the web-page index (counted apart from the web pages under All)
   function recordings() {
@@ -231,7 +243,7 @@
     return plural(sum, ['result', 'results']) + ' · ' + parts.join(' · ');
   }
   function where() {
-    return { pdf: ' in the documents', journals: ' in the journals', people: ' among the people', graves: ' among the graves', obits: ' in the Gospel Advocate obituaries',
+    return { pdf: ' in the documents', papers: ' in the old papers', journals: ' in the journals', people: ' among the people', graves: ' among the graves', obits: ' in the Gospel Advocate obituaries',
       books: ' in the books and lessons', articles: ' in the articles', pages: ' in the web pages',
       media: ' in the audio and video recordings' }[st.show] || '';
   }
@@ -261,6 +273,13 @@
           plural(c, ['obituary', 'obituaries']) + '</a> in the <em>Gospel Advocate</em>, 1855–2006, also match' + (c === 1 ? 'es' : '') + '.';
       });
     }).catch(function (e) { if (window.console) console.error(e); });   // the other results stand without it
+  }
+  // Under All, Journals and Documents: a way to the old papers in plain text (T-58). They are never mixed in (they hold more words
+  // than the rest of the site), and nothing of theirs is loaded until they are asked for, so no count is given.
+  function papersLine(term) {
+    if (['all', 'journals', 'pdf'].indexOf(st.show) < 0 || Object.keys(chosen()).length) return;
+    papersEl.innerHTML = 'The old papers (<em>Millennial Harbinger</em>, <em>Gospel Advocate</em> and others) are searched by themselves: <a href="' +
+      esc(linkFor({ show: 'papers', q: term })) + '" data-show="papers" data-q="' + esc(term) + '">look for “' + esc(term) + '” there</a>.';
   }
   // a way out of a narrow button when it finds little
   function seeAll(found) {
@@ -437,7 +456,7 @@
     dyn.innerHTML = '';
     offer.forEach(function (k) {
       if (k === 'State') return;
-      var r = res[k === 'Born' ? 'pages' : st.show === 'obits' ? 'obits' : 'pdf'];
+      var r = res[k === 'Born' ? 'pages' : st.show === 'obits' || st.show === 'papers' ? st.show : 'pdf'];
       // counts for this search; the list of values from the counts without filters, so a chosen value can be changed
       var counts = (r && r.filters && r.filters[k]) || {}, all = (r && r.totalFilters && r.totalFilters[k]) || counts;
       var keys = Object.keys(all).filter(function (v) { return all[v] > 0 || counts[v] > 0 || v === st.f[k]; });
@@ -474,11 +493,12 @@
   function showMore() {
     var f = feed, id = f.id;
     f.list = f.eng.indexOf('obits') >= 0 ? 'obits' : 'pages';   // obituaries are listed as the web pages are, never beside them
-    var usePages = f.eng.indexOf(f.list) >= 0, usePdf = f.eng.indexOf('pdf') >= 0;
+    f.docs = f.eng.indexOf('papers') >= 0 ? 'papers' : 'pdf';   // the old papers are listed as the PDFs are, never beside them
+    var usePages = f.eng.indexOf(f.list) >= 0, usePdf = f.eng.indexOf(f.docs) >= 0;
     return Promise.all([usePages ? loadPages(f, f.pi + PAGE) : null, usePdf ? loadPdf(f, f.gi + PAGE) : null]).then(function () {
       if (id !== runId) return;
       var topP = usePages ? best(res[f.list]) : 1;
-      var topX = usePdf ? best(res.pdf) : 1;
+      var topX = usePdf ? best(res[f.docs]) : 1;
       var mixed = usePages && usePdf;
       for (var k = 0; k < PAGE; k++) {
         var a = f.pages[f.pi], g = f.groups[f.gi];
@@ -488,7 +508,7 @@
           : a.score / topP >= PDF_WEIGHT * g.score / topX));
         if (takePage) { out.appendChild(pageItem(a.d, mixed)); f.pi++; } else { out.appendChild(pdfItem(g, mixed)); f.gi++; }
       }
-      more.hidden = !((usePages && (f.pi < f.pages.length || f.pLoaded < res[f.list].results.length)) || f.gi < f.groups.length || (usePdf && f.pdfNext < res.pdf.results.length));
+      more.hidden = !((usePages && (f.pi < f.pages.length || f.pLoaded < res[f.list].results.length)) || f.gi < f.groups.length || (usePdf && f.pdfNext < res[f.docs].results.length));
     });
   }
   function year(m) { return +((m && m.year) || 0); }
@@ -513,7 +533,7 @@
 
   // Each PDF is indexed in parts of 12 pages; the parts of one PDF are gathered under one result, in rank order.
   function loadPdf(f, want) {
-    var all = res.pdf.results;
+    var all = res[f.docs].results;
     function step() {
       if (f.groups.length >= want + 1 || f.pdfNext >= all.length) return Promise.resolve();
       var batch = all.slice(f.pdfNext, f.pdfNext + 24);
@@ -628,20 +648,22 @@
     // Word and PowerPoint files (T-20) come in the same index: slides or parts instead of pages, and their links
     // open the file itself (a #page= address means nothing to them)
     var kind = m.filekind || 'PDF', unit = m.unit || 'Page', units = unit === 'Slide' ? 'slides' : unit === 'Part' ? 'parts' : 'pages';
-    var at = function (n) { return m.unit ? esc(g.key) : esc(g.key) + '#page=' + n; };
+    // an old paper's text opens at the page's marker, in the browsers that can (the others open it at the top)
+    var text = m.filekind === 'Text', tab = text ? ' target="_blank" rel="noopener"' : '';
+    var at = function (n) { return text ? esc(g.key) + '#:~:text=PDF%20page%20' + n : m.unit ? esc(g.key) : esc(g.key) + '#page=' + n; };
     var tag = tagged ? (m.filekind ? m.filekind : sec === 'Journals' ? 'PDF · Journal' : PDF_TAG[coll] || 'PDF') : '';
     // a scan whose words were read by OCR (tools/ocr_scans.py): the excerpts may have misread letters
     var pdfMeta = [m.context, m.pages ? m.pages + ' ' + units : '', tagged ? '' : kind,
                    m.ocr ? 'scanned pages, words read by computer' : ''].filter(Boolean).join(' · ');
     li.className = 'sx-hit sx-pdf';
     li.innerHTML = '<div class="sx-body">' + (tag ? '<span class="sx-tag">' + esc(tag) + '</span>' : '') +
-      '<a class="sx-title" href="' + at(first) + '">' + esc(m.title || g.key) + '</a>' +
+      '<a class="sx-title" href="' + at(first) + '"' + tab + '>' + esc(m.title || g.key) + '</a>' +
       '<div class="meta">' + esc(pdfMeta) + (m.from ? ' · <a href="' + esc(m.from) + '">where it’s listed</a>' : '') + '</div>' +
       (st.q ? '<ul class="sx-pages">' + pages.slice(0, 4).map(function (p) {
-        return '<li><a href="' + at(p.n) + '">' + unit + ' ' + p.n + '</a>: <span class="sx-ex">' + p.ex + '</span></li>';
+        return '<li><a href="' + at(p.n) + '"' + tab + '>' + unit + ' ' + p.n + '</a>: <span class="sx-ex">' + p.ex + '</span></li>';
       }).join('') + '</ul>' +
       (pages.length > 4 ? '<p class="meta">Also on ' + unit.toLowerCase() + (pages.length > 5 ? 's ' : ' ') + pages.slice(4, 16).map(function (p) {
-        return '<a href="' + at(p.n) + '">' + p.n + '</a>';
+        return '<a href="' + at(p.n) + '"' + tab + '>' + p.n + '</a>';
       }).join(', ') + (pages.length > 16 ? ' and ' + (pages.length - 16) + ' more' : '') + '.</p>' : '') : '') + '</div>';
     return li;
   }

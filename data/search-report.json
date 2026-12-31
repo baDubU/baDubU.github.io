@@ -1,5 +1,5 @@
 {
- "pdfs": 1659,
+ "pdfs": 1672,
  "missing": [],
  "no_text": [],
  "ocr": [
@@ -10,6 +10,7 @@
   "/books/david-purviance-biography-1848.pdf",
   "/books/essay-on-negro-slavery-okelly-1789.pdf",
   "/books/fifty-years-among-the-baptists-benedict-1860.pdf",
+  "/books/first-principles-errett-1868.pdf",
   "/books/history-of-hood-county-ewell-1895.pdf",
   "/books/history-of-kentucky-allen-1872.pdf",
   "/books/history-of-the-church-in-kentucky-bishop-1824.pdf",
@@ -147,7 +148,7 @@
   "https://www.therestorationmovement.com/books/MatthewsPapers.pdf"
  ],
  "title_from_file_name": [],
- "pdf_words": 65647238,
+ "pdf_words": 67188971,
  "recordings": 322,
  "list_pages": [
   "/graves.htm",
@@ -155,11 +156,14 @@
   "/masterindex.htm",
   "/recent.htm"
  ],
- "pages_indexed": 2611,
+ "pages_indexed": 2622,
  "obituaries": 11673,
- "pdf_parts_indexed": 12515,
- "pages": 2611,
- "pdf_parts": 12515,
- "words": 24313,
- "seconds": 58
+ "pdf_parts_indexed": 12885,
+ "pdf_index_parts": 5,
+ "papers_words": 111693504,
+ "papers_index_parts": 17,
+ "pages": 2622,
+ "pdf_parts": 12885,
+ "words": 24426,
+ "seconds": 517
 }

@@ -69,6 +69,7 @@
     <button type="button" data-show="graves" aria-pressed="false">Graves</button>
     <button type="button" data-show="obits" hidden aria-pressed="false">Obituaries</button>
     <button type="button" data-show="journals" hidden aria-pressed="false">Journals</button>
+    <button type="button" data-show="papers" hidden aria-pressed="false">Old Papers</button>
     <button type="button" data-show="books" aria-pressed="false">Books &amp; Lessons</button>
     <button type="button" data-show="articles" aria-pressed="false">Articles</button>
     <button type="button" data-show="media" aria-pressed="false">Audio &amp; Video</button>
@@ -84,6 +85,7 @@
 <p id="search-status" class="muted" aria-live="polite"></p>
 <p id="sx-suggest" class="sx-suggest" aria-live="polite"></p>
 <p id="sx-obits" class="sx-suggest" aria-live="polite"></p>
+<p id="sx-papers" class="sx-suggest"></p>
 <ol id="results" class="results sx-results"></ol>
 <p><button type="button" id="sx-more" class="btn" hidden>More results</button></p>
 <p id="sx-other" class="sx-other"></p>
@@ -107,6 +109,9 @@
     books and lessons, articles, audio and video recordings). Their counts are for the words you typed.</li>
   <li>Obituaries searches the thousands printed in the <em>Gospel Advocate</em>, 1855–2006, each one by itself. They
     aren't mixed into the other results; a line above the results says when some match.</li>
+  <li>Old Papers searches plain-text copies of the <em>Millennial Harbinger</em>, <em>Christian Messenger</em>, <em>Gospel
+    Advocate</em> and other early papers. They were read by a computer and not corrected, so try another spelling when a name
+    isn't found. They aren't mixed into the other results.</li>
   <li>Recordings are found by their titles, speakers and descriptions, and most of them by the words spoken in them.</li>
   <li>Oldest first and Newest first list only results with a year: people by birth, documents by date of issue.</li>
   <li>The address of the results page can be copied and shared: it keeps the words and filters.</li>
@@ -115,7 +120,7 @@
 
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 2360 · December 31, 2026 · a314cf9b" aria-label="Build 2360 · December 31, 2026 · a314cf9b" tabindex="0"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></p></div>
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <span class="build-mark" data-tip="Build 2382 · December 31, 2026 · 8338c7c3" aria-label="Build 2382 · December 31, 2026 · 8338c7c3" tabindex="0"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span></p></div>
 </footer>
 </body>
 </html>

@@ -1,11 +1,12 @@
 // The Horse Hollow cabin of "Raccoon" John and Anna Smith in Horse Hollow, Wayne County, Kentucky, where it stood
-// until the early 1970s (it now stands beside the First Christian Church in Monticello): the 3D model, built in code.
+// until the early 1970s, and beside the First Christian Church in Monticello, where it was moved: the 3D model, built in
+// code.
 //
 // Units are FEET. Axes: x = east, y = up, z = south. The origin is the middle of the log pen, at the level of the
 // standing cabin's board floor. The pen's long walls face south (the front, with the door and window) and north; the
 // chimney stands outside the east gable.
 //
-// Four moments, switched with the Period buttons (st.period):
+// Six moments, switched with the Period buttons (st.period):
 //   arrive   December 10, 1806, as Anna first saw it: "an undaubed pen of logs", snow drifted onto "the earthy floor",
 //            "the little square window ... unshuttered and unglazed", "a stoneless hearth heaped with sooty snow"
 //            (John Augustus Williams, Life of Elder John Smith, 1870, pp. 74-75). WILLIAMS.
@@ -17,35 +18,47 @@
 //            had converted much of the forest into arable; he had built a hewed log-house for his family, put up a good
 //            barn" (p. 98); the household goods "thrown into his farm wagon" for Alabama (p. 99). WILLIAMS; the fields,
 //            the barn's form and the load are GUESS (horse-hollow-cabin-setting.js, -interior.js).
-// All four are reconstructions on the standing cabin's pen (the site's 20 photographs of May 2011). The owner's decision
+//   2011     May 2011, beside the church in Monticello, as the site's twenty photographs show it (PHOTO): the porch, the
+//            shingle roof, the loft, the furnishings and the lot are in horse-hollow-cabin-2011.js.
+//   2026     in the field across the street, where it was moved by 2017 (Adam Daniels's photographs of 2026, the state's aerial
+//            photograph): its new porch, chimney and ramp, and the field, are in horse-hollow-cabin-2026.js.
+// The first four are reconstructions on the standing cabin's pen (the site's 20 photographs of May 2011). The owner's decision
 // (2026-11-21) takes that pen to be the one Williams describes in 1806, with the later parts (porch, shingles, framed
 // gables, back door and window, loft, board floor) taken off; the 1814 view takes it to be Smith's "hewed log-house"
-// (its logs are hewn, and the marker says Smith built it), the other way of reading the sources. The cabin as it
-// stands in Monticello today is not modelled (owner, 2026-11-23). What the sources do not give is GUESS (the roof of
-// riven boards under weight poles, the chimney of sticks and clay, which Williams describes for Smith's mother's
+// (its logs are hewn, and the marker says Smith built it), the other way of reading the sources.
+// What the sources do not give is GUESS (the roof of riven boards under weight poles, the chimney of sticks and clay, which Williams describes for Smith's mother's
 // cabin, p. 20). No drawing or measurement exists: sizes are read from the photographs by counting log courses
 // (about 10 in.) and doors (MEASURED, within about a foot).
 // See planning/3d-models/horse-hollow-cabin/MODEL-SPEC.md.
 import * as THREE from 'three';
 import { V, Y, Geo, logWall, makeCourses, snapToCourses, slab, rect, frameP, PLAN, std, meshes, printOnly, seeded, smokePlume, smokeMaterial } from '../kit.js';
-import { addSettingTextures, settingMaterials, buildSetting } from './horse-hollow-cabin-setting.js';
+import { addSettingTextures, settingMaterials, buildSetting, bareTree } from './horse-hollow-cabin-setting.js';
 import { addRoomTextures, roomMaterials, furnish, buildFire } from './horse-hollow-cabin-interior.js';
+import { addTextures2011, materials2011, buildCabin2011, buildLot, lotY, churchMesh } from './horse-hollow-cabin-2011.js';
+import { addTextures2026, materials2026, buildCabin2026, buildField, porch2026 } from './horse-hollow-cabin-2026.js';
 
 export const D = {
   L: 20.5, W: 16.5, t: 0.55,                   // the pen, outside the logs (MEASURED: 25 courses along the front)
   base: -0.75, plate: 10.0, gableTop: 9.58,     // 13 courses of about 10 in. to the plate (MEASURED: photos 08, 09)
-  ridge: 16.2, pitch: 0.75,                     // the rafters' line; about 37 degrees (MEASURED: photos 01, 09)
+  ridge: 16.2, pitch: 0.75, porchPitch: 0.5,                     // the rafters' line; about 37 degrees (MEASURED: photos 01, 09)
   grade: -0.9,
-  floor: { arrive: -0.7, evening: -0.7, winter: -0.15, farm: -0.15 },
+  floor: { arrive: -0.7, evening: -0.7, winter: -0.15, farm: -0.15, 2011: 0, 2026: 0 },
   joist: { bottom: 6.5, top: 7.05, w: 0.42, xs: [-8.7, -6.2, -3.7, -1.2, 1.3, 3.8, 6.3, 8.8] },
-  fdoor: { x: -1.45, half: 1.35, top: 5.9 },    // the door (PHOTO 05, 13); the standing cabin's back door is left out
+  loft: 7.13,                                    // the loft's floor, the back door and window, the loft window, porch and stair: 2011 only
+  fdoor: { x: -1.45, half: 1.35, top: 5.9 },    // the door (PHOTO 05, 13)
+  bdoor: { x: 0.65, half: 1.25, top: 5.7 },       // (PHOTO 08, 09)
   fwin: { x: 5.75, half: 1.3, v0: 2.8, v1: 5.4 },   // "the little square window" (WILLIAMS; PHOTO 05, 12)
+  bwin: { x: -5.75, half: 0.9, v0: 3.3, v1: 5.6 },  // (PHOTO 08, 09)
+  lwin: { half: 0.95, v0: 11.2, v1: 13.0 },         // in the west gable (PHOTO 06, 09, 16)
   fire: { half: 1.8, top: 3.1, back: 12.3, hole: 2.7, holeTop: 4.4, face: 4.2, mantel: 5.2 },   // the face about 8 ft 5 in. wide (PHOTO 12)
   chim: { x1: 13.4, half: 3.4, shoulder: 9.0, sx0: 10.6, sx1: 12.9, shalf: 1.55, top: 19.6 },
+  porch: { z1: 14.6, x0: -10.75, x1: 10.4, floor: -0.2, beamTop: 6.9, posts: [-10.55, -3.7, 2.35, 10.2] },   // (PHOTO 03-07, 19)
+  stair: { x0: 2.3, x1: 9.0, z0: -7.7, z1: -5.2, n: 11 },                                                     // (PHOTO 12, 14, 15)
 };
 const X0 = -D.L / 2, X1 = D.L / 2, Z0 = -D.W / 2, Z1 = D.W / 2, t = D.t;
 const XI0 = X0 + t, XI1 = X1 - t, ZI0 = Z0 + t, ZI1 = Z1 - t;
-export const PERIODS = ['arrive', 'evening', 'winter', 'farm'];
+export const PERIODS = ['arrive', 'evening', 'winter', 'farm', '2011', '2026'];
+let MODERN = false;                              // set by apply(): 2011 or 2026, when the porch, the loft and the street are there
 // the roof's top surface (rafters and riven boards)
 const topOld = (z) => D.ridge + 0.55 - Math.abs(z) * D.pitch;
 
@@ -76,6 +89,9 @@ export const CONFIG = {
     chimney: { mode: 'out', pos: [40, 9, 12], target: [11, 8, 0] },
     setting: { mode: 'out', pos: [-80, 100, 135], target: [0, 6, 0] },
     farm: { mode: 'out', pos: [-105, 88, 152], target: [28, 2, -4], preset: 'farm' },
+    loft: { mode: 'in', pos: [1.5, D.loft, 1.2], yaw: 84, pitch: -14, preset: '2011' },
+    steps: { mode: 'out', pos: [-0.8, 11, 42], target: [-0.8, 1.6, 15], preset: '2011' },
+    church: { mode: 'out', pos: [-46, 26, 96], target: [27, 7, 0], preset: '2011' },
     plan: { mode: 'out', pos: [0, 62, 0.5], target: [0, 0, 0], cut: true },
   },
   reveal: { chimney: 'out', fire: 'hearth' },
@@ -85,6 +101,8 @@ export const CONFIG = {
 function makeMaterials(T) {
   addSettingTextures(T);
   addRoomTextures(T);
+  addTextures2011(T);
+  addTextures2026(T);
   const logs = [0xf4e6d2, 0xe6d2b8, 0xd8c2a4].map((c) => std({ map: T.logFace, color: c, roughness: 0.93 }));
   return {
     log1: logs[0], log2: logs[1], log3: logs[2],
@@ -112,6 +130,8 @@ function makeMaterials(T) {
     smoke: smokeMaterial(T),
     ...roomMaterials(T),
     ...settingMaterials(T),
+    ...materials2011(T),
+    ...materials2026(T),
   };
 }
 
@@ -126,14 +146,15 @@ export function build(T) {
   const geos = {};
   const G = (name) => geos[name] || (geos[name] = new Geo());
   const rand = seeded(1806);
-  const st = { period: 'arrive', fire: 'out', chimney: 'sticks', furniture: 'on' };
+  const st = { period: 'arrive', fire: 'out', chimney: 'sticks', furniture: 'on', cutaway: 'loft' };
 
   // ---------------- the log pen: the long walls (front, back) and the gables interleave, half a course apart
   const A = makeCourses(D.base, D.plate, 13, { seed: 3, gapFrac: 0.2, jitter: 0.05 });
   const B = [[D.base, -0.42], ...makeCourses(-0.34, D.gableTop, 12, { seed: 5, gapFrac: 0.2, jitter: 0.05 })];
   // the windows are cut between log courses (sill on a log, head under one), or the logs they touch leave slots by the
   // frames and shutters (until 2026-11-25): snapped to the long walls' courses (the same every build)
-  { const w = D.fwin; [w.v0, w.v1] = snapToCourses(A, w.v0, w.v1); }   // the one window (the back one went with Today)
+  { const w = D.fwin; [w.v0, w.v1] = snapToCourses(A, w.v0, w.v1); }
+  { const w = D.bwin; [w.v0, w.v1] = snapToCourses(A, w.v0, w.v1); }
   const keys = { log: ['log1', 'log2', 'log3'], end: 'end', chink: 'chink' };
   const o = 0.28;                                            // the log ends stand past the corners (PHOTO 06, 09)
   const walls = {};
@@ -156,11 +177,15 @@ export function build(T) {
   addWall(G('logs'), 'east', V(X1, 0, Z1), V(0, 0, -1), V(1, 0, 0), D.W, B,
     [[Z1 - D.fire.hole, Z1 + D.fire.hole, -0.5, D.fire.holeTop]], 23);
   addWall(G('logs'), 'west', V(X0, 0, Z0), V(0, 0, 1), V(-1, 0, 0), D.W, B, [], 37);
-  // back (north): whole. Williams names one entrance and one window, so the standing cabin's back door and back
-  // window are left out
-  addWall(G('logs'), 'back', V(X1, 0, Z0), V(-1, 0, 0), V(0, 0, -1), D.L, A, [], 51);
+  // back (north): whole in the hollow (Williams names one entrance and one window); in 2011 with its door and window
+  const bd = D.bdoor, bw = D.bwin;
+  addWall(G('logsBackNew'), 'back', V(X1, 0, Z0), V(-1, 0, 0), V(0, 0, -1), D.L, A,
+    [[X1 - bd.x - bd.half, X1 - bd.x + bd.half, -0.08, bd.top], [X1 - bw.x - bw.half, X1 - bw.x + bw.half, bw.v0, bw.v1]], 51);
+  addWall(G('logsBack'), 'back', V(X1, 0, Z0), V(-1, 0, 0), V(0, 0, -1), D.L, A, [], 51);
   // the chinking is the 'chink' key of the walls' geometry: split it out so it can be hidden ("undaubed")
   splitKey(geos, 'logs', 'chink', 'chinkMain');
+  splitKey(geos, 'logsBack', 'chink', 'chinkBack');
+  splitKey(geos, 'logsBackNew', 'chink', 'chinkBackNew');
 
   // the gables carried up in logs, each course shorter, with ribs (purlins) on their ends to carry the roof boards: the
   // usual way to roof a pen without nails (GUESS)
@@ -249,12 +274,12 @@ export function build(T) {
     g.box(key, [W - 0.6, H * 0.5, c0], [W - 0.12, H * 0.5 + 0.14, c1]);                  // wooden latch
     return g;
   };
-  // the front door, hung on the jamb at the west side of the opening
-  const addDoor = (id, group, { x, half, top, sill, rough, key, outY, inY }) => {
-    const w = walls.front, u0 = x - half - X0;
+  // a door: the front one hung on the jamb at the west side of the opening; back: the back one (2011), on the west too
+  const addDoor = (id, group, { x, half, top, sill, rough, key, outY, inY, back = false }) => {
+    const w = back ? walls.back : walls.front, u0 = back ? X1 - x - half : x - half - X0, u1 = u0 + 2 * half;
     const W = 2 * half - 0.3, H = top - sill - 0.12;
-    const Dh = w.T.clone();
-    const hinge = w.P(u0 + 0.15, sill + 0.02, t - 0.02);
+    const Dh = back ? w.T.clone().negate() : w.T.clone();
+    const hinge = w.P(back ? u1 - 0.15 : u0 + 0.15, sill + 0.02, t - 0.02);
     const s = Dh.clone().cross(Y).dot(w.N) > 0 ? 1 : -1;
     const lg = leaf(id, hinge, Dh);
     const m = boardLeaf(W, H, s, { key, rough }).mesh(M, id);
@@ -262,18 +287,20 @@ export function build(T) {
     lg.pivot.add(m);
     group.add(lg.wrap);
     const post = new Geo();                          // print only: what the leaf hangs on (on the page a gap shows there)
-    slab(post, { front: key }, w.P, rect(u0 - 0.1, u0 + 0.4, sill - 0.1, top + 0.1), { w0: t - 0.2, w1: t + 0.02 });
+    slab(post, { front: key }, w.P, rect(back ? u1 - 0.4 : u0 - 0.1, back ? u1 + 0.1 : u0 + 0.4, sill - 0.1, top + 0.1), { w0: t - 0.2, w1: t + 0.02 });
     printOnly(post, M, root, `${id} (print)`, m);
     doors.push({ id, pivot: lg.pivot, sign: s, open: rough ? 1.25 : 1.6,
-      route: { out: [x, outY, Z1 + 6.5], mid: [x, sill, Z1 - t / 2], in: [x, inY, Z1 - 4.5] },
-      hit: (p) => Math.abs(p.x - x) < half && p.y > sill - 0.3 && p.y < top && p.z > Z1 - t - 0.3 && p.z < Z1 + 0.4,
+      route: back ? { out: [x, outY, Z0 - 3.4], mid: [x, sill, Z0 + t / 2], in: [x, inY, Z0 + 4.5] } : { out: [x, outY, Z1 + 6.5], mid: [x, sill, Z1 - t / 2], in: [x, inY, Z1 - 4.5] },
+      hit: (p) => Math.abs(p.x - x) < half && p.y > sill - 0.3 && p.y < top && (back ? p.z < Z0 + t + 0.3 && p.z > Z0 - 0.4 : p.z > Z1 - t - 0.3 && p.z < Z1 + 0.4),
       enabled: () => group.visible });
     return lg;
   };
-  const doorGroups = { arrive: new THREE.Group(), fitted: new THREE.Group() };
+  const doorGroups = { arrive: new THREE.Group(), fitted: new THREE.Group(), 2011: new THREE.Group() };
   for (const [k, gr] of Object.entries(doorGroups)) { gr.name = `door ${k}`; root.add(gr); }
   addDoor('front door 1806 (the awkward door)', doorGroups.arrive, { ...fd, top: dTop, sill: -0.08, rough: true, key: 'doorOld', outY: D.grade, inY: D.floor.arrive });
   addDoor('front door (fitted that winter)', doorGroups.fitted, { ...fd, top: dTop, sill: -0.08, key: 'doorOld', outY: D.grade, inY: D.floor.winter });
+  addDoor('front door (2011)', doorGroups[2011], { ...fd, sill: 0, key: 'door', outY: D.porch.floor, inY: 0 });
+  addDoor('back door (2011)', doorGroups[2011], { ...bd, sill: 0, key: 'door', outY: D.grade, inY: 0, back: true });
   // that winter: a board shutter made for the window, shut against the storms (WILLIAMS); December: the bare opening
   {
     const g = G('shutterOld'), u0 = fw.x - fw.half - X0;
@@ -283,6 +310,9 @@ export function build(T) {
 
   // ---------------- the roof of riven boards under weight poles (GUESS)
   buildRoofOld(G, rand);
+  // ---------------- what the cabin had in 2011: porch, shingle roof, framed gables, frames, loft, stair, board floor
+  buildCabin2011(G, { D, walls });
+  buildCabin2026(G, D);                       // and in 2026: the porch, roof, chimney, foundation and ramp that differ
 
   // ---------------- snow drifted in through the crevices onto the earthy floor, and in the hearth (arrive)
   {
@@ -305,12 +335,14 @@ export function build(T) {
   for (const k of ['snowInside', 'smokeStick', 'smokeStone']) if (parts[k]) parts[k].userData.noPrint = true;
   // the print always has the chinking, shown or not: without it the logs would be loose sticks
   parts.chinkMain.userData.printWith = parts.logs;
+  parts.chinkBack.userData.printWith = parts.logsBack;
+  parts.chinkBackNew.userData.printWith = parts.logsBackNew;
   parts.chinkGable.userData.printWith = parts.gableLogs;
   for (const k of ['smokeStick', 'smokeStone']) if (parts[k]) { parts[k].castShadow = parts[k].receiveShadow = false; parts[k].renderOrder = 4; }
   if (parts.snowInside) parts.snowInside.castShadow = false;
   const rooms = furnish(M, { D, root, rand });
   const fire = buildFire(M, { D, root });
-  const setting = buildSetting(M, T, { D, root });
+  const setting = buildSetting(M, T, { D, root, lots: { 2011: { group: buildLot(M, { D }), ground: lotY }, 2026: buildField(M, T, { church: churchMesh(M), bareTree }) } });
   for (const g of [rooms.group, setting.group]) g.traverse((m) => { if (m.isMesh) m.userData.noPrint = true; });
   fire.group.traverse((m) => { if (m.isMesh) m.userData.noPrint = true; });
 
@@ -318,25 +350,32 @@ export function build(T) {
   let cutOn = false;
   const show = (name, on) => { if (parts[name]) parts[name].visible = on; };
   // the logs fresh in 1806, weathered greyer by 1814
-  const LOG_TINT = { fresh: [0xf4e6d2, 0xe6d2b8, 0xd8c2a4], weathered: [0xddd3c4, 0xcfc3b0, 0xc0b29c] };
+  const LOG_TINT = { fresh: [0xf4e6d2, 0xe6d2b8, 0xd8c2a4], weathered: [0xddd3c4, 0xcfc3b0, 0xc0b29c], 2011: [0xb8a288, 0xa28c72, 0x8a755e], 2026: [0xb09a72, 0x96805c, 0x7c6a4c] };   // 2011: dark brown (PHOTO 06, 08, 09); 2026: a yellower brown (DANIELS)
   const apply = () => {
-    const p = st.period, dec = p === 'arrive' || p === 'evening', done = !dec;   // done: daubed, floored, shuttered
-    const upper = !cutOn, stone = st.chimney === 'stone';
+    const p = st.period, dec = p === 'arrive' || p === 'evening', n26 = p === '2026', now = p === '2011' || n26, done = !dec;
+    MODERN = now;   // done: daubed, floored, shuttered
+    const upper = !cutOn, stone = now || st.chimney === 'stone', loftShown = now && !(cutOn && st.cutaway === 'ground');
     const vis = {
-      logs: true, found: true, joists: true, floorEarth: true,
-      chinkMain: done, gableLogs: upper, chinkGable: upper && done, ribs: upper,
-      floorPuncheon: done, shutterOld: done,
-      chimneyStone: stone, fireplaceStone: stone, chimneyStick: !stone, fireplaceClay: !stone,
-      roofOld: upper, snowRoof: p === 'arrive' && upper,
+      logs: true, logsBack: !now, logsBackNew: now, found: !n26, base26: n26, joists: !now, joistsNew: now, floorEarth: !now,
+      chinkMain: done, chinkBack: done && !now, chinkBackNew: now, gableLogs: upper && !now, chinkGable: upper && done && !now, ribs: upper && !now,
+      floorPuncheon: done && !now, shutterOld: done && !now, floorNew: now, framesNew: now, loftFloor: loftShown, stair: now, hearthStone: now,
+      roofNew: now && !n26 && upper, raftersNew: now && !n26 && upper, gablesNew: now && !n26 && upper, ridgeNew: now && !n26 && upper, porch: now && !n26, porchRoof: now && !n26 && upper,
+      roof26: n26 && upper, rafters26: n26 && upper, gables26: n26 && upper, ridge26: n26 && upper, porch26: n26, porchRoof26: n26 && upper, ramp26: n26, chimney26: n26,
+      chimneyStone: stone && !n26, fireplaceStone: stone, chimneyStick: !stone, fireplaceClay: !stone,
+      roofOld: upper && !now, snowRoof: p === 'arrive' && upper,
       smokeStick: !stone && st.fire === 'lit', smokeStone: stone && st.fire === 'lit',
       snowInside: p === 'arrive',
     };
     for (const [k, v] of Object.entries(vis)) show(k, v);
     doorGroups.arrive.visible = dec;
-    doorGroups.fitted.visible = done;
-    LOG_TINT[p === 'farm' ? 'weathered' : 'fresh'].forEach((c, i) => M['log' + (i + 1)].color.setHex(c));
-    M.end.color.setHex(p === 'farm' ? 0xc8b8a0 : 0xd8c4a4);
-    rooms.apply(p, st.furniture === 'on');
+    doorGroups.fitted.visible = done && !now;
+    doorGroups[2011].visible = now;
+    M.chink.map = now ? T.chinkCement : T.chinkMud;                                     // mortar, tan (PHOTO 06, 08, 09); clay before
+    M.chink.color.setHex(n26 ? 0xdcb478 : now ? 0xd8c4a0 : 0xc8a47e);
+    M.shingle.color.setHex(n26 ? 0x8a8580 : 0xecd9bf); M.shake.color.setHex(n26 ? 0x74706a : 0xa8967e);   // the roof and gables weathered nearly black by 2026 (DANIELS)
+    LOG_TINT[n26 ? 2026 : now ? 2011 : p === 'farm' ? 'weathered' : 'fresh'].forEach((c, i) => M['log' + (i + 1)].color.setHex(c));
+    M.end.color.setHex(now ? 0x8a765e : p === 'farm' ? 0xc8b8a0 : 0xd8c4a4);
+    rooms.apply(p, st.furniture === 'on', loftShown);
     fire.apply(st.fire === 'lit', !stone);
     setting.apply(p);
     // ?debug=1&hide=name,name: hide parts by name (meshes and groups), to find a stray shape
@@ -346,7 +385,7 @@ export function build(T) {
       root.traverse((o) => { if (names.some((n) => o.name && o.name.startsWith(n))) o.visible = false; });
     }
   };
-  const FIRE = { arrive: 'out', evening: 'lit', winter: 'lit', farm: 'out' };
+  const FIRE = { arrive: 'out', evening: 'lit', winter: 'lit', farm: 'out', 2011: 'out', 2026: 'out' };
   const setFinish = (name, value) => {
     st[name] = value;
     let extra;
@@ -356,31 +395,92 @@ export function build(T) {
   };
   const onCut = (on) => { cutOn = on; apply(); };
 
-  // ---------------- where a visitor may stand: the one room, and through the door when it is open
+  // ---------------- where a visitor may stand: the one room, and through the door when it is open; in 2011 also the
+  // porch, the stair and the loft
+  const S = D.stair, rise = D.loft / S.n, run = (S.x1 - S.x0) / (S.n - 1);
+  const stairAt = (x, z) => {                      // the tread under (x, z), or null; the top treads are under the roof
+    if (!MODERN || z < S.z0 + 0.1 || z > S.z1 - 0.1 || x < S.x0 - 0.6 || x > S.x0 + 8 * run) return null;
+    return x < S.x0 ? 0 : Math.min(8, Math.floor((x - S.x0) / run) + 1) * rise;
+  };
   const inPen = (x, z, m = 0.45) => x > XI0 + m && x < XI1 - m && z > ZI0 + m && z < ZI1 - m;
   const blocked = (x, z) => {
     const p = st.period;
     if (x > XI1 - 0.9 && Math.abs(z) < 2.6) return true;                                  // the hearth
     if ((p === 'evening' || p === 'winter') && st.furniture === 'on' && x < -3.2 && z < -2.9) return true;   // the bed
+    if (MODERN && z < S.z1 + 0.5 && x > S.x0 - 0.6) return true;                      // the stair (see stairAt) and its closet
     return false;
   };
+  const P26 = porch2026(D).porch, porchNow = () => (st.period === '2026' ? P26 : D.porch);
   const canStand = (x, z, y, doorOpen) => {
-    const fl = D.floor[st.period];
+    const now = MODERN, fl = D.floor[st.period];
+    if (now && y > 4.2) {                                                                  // the loft
+      if (y > D.loft + 3) return null;
+      if (x > XI0 + 0.4 && x < XI1 - 0.4 && Math.abs(z) < 4.3 && !(x < -3.0 && Math.abs(z) < 2.6)) return D.loft;
+      if (x > 6.2 && x < XI1 - 0.4 && z > S.z1 + 0.2 && z <= -4.2) return D.loft;
+      const s = stairAt(x, z);
+      return s !== null && s > 3 ? s : null;
+    }
+    const s = stairAt(x, z);
+    if (s !== null && Math.abs(s - y) < 2.2) return s;
     if (inPen(x, z) && !blocked(x, z)) return fl;
     if (doorOpen && Math.abs(x - fd.x) < fd.half - 0.35 && z > ZI1 - 0.6 && z < Z1 + 0.6) return fl;
+    if (now && doorOpen && Math.abs(x - bd.x) < bd.half - 0.35 && z < ZI0 + 0.6 && z > Z0 - 0.6) return 0;
+    if (now && x > D.porch.x0 + 0.4 && x < D.porch.x1 - 0.4 && z > Z1 + 0.15 && z < porchNow().z1 - 0.3) return porchNow().floor;
     return null;
   };
+  // the way between the porch, the room and the loft (2011): by the door and up the stair
+  const eye = (x, fy, z) => new THREE.Vector3(x, fy + CONFIG.eye, z);
+  const stairPath = [[2.0, 0, -6.3], [4.2, 1.3, -6.4], [6.3, 3.6, -6.3], [7.6, 5.6, -5.9], [8.1, 6.6, -5.0], [7.4, D.loft, -3.4]];
+  const roomOf = (v) => {
+    if (v.y - CONFIG.eye > 4.2) return 'loft';
+    if (inPen(v.x, v.z, -0.3)) return 'ground';
+    return v.z > Z1 && v.z < porchNow().z1 + 0.5 && Math.abs(v.x) < 11 ? 'porch' : null;
+  };
+  const via = (a, b) => {
+    if (!MODERN) return [];
+    const ra = roomOf(a), rb = roomOf(b);
+    if (!ra || !rb || ra === rb) return [];
+    const door = [eye(fd.x, 0, ZI1 - 1.2), eye(fd.x, D.porch.floor, Z1 + 1.2)], up = stairPath.map((p) => eye(...p));
+    const path = { 'ground>loft': up, 'loft>ground': [...up].reverse(), 'ground>porch': door, 'porch>ground': [...door].reverse(),
+      'porch>loft': [...[...door].reverse(), ...up], 'loft>porch': [...[...up].reverse(), ...door] };
+    return path[`${ra}>${rb}`] || [];
+  };
+  // the views that need another place in the churchyard (the great shrubs, the street)
+  const VIEWS_2011 = {
+    outside: { mode: 'out', pos: [-8, 10, 48], target: [-0.5, 5, 4] },
+    front: { mode: 'out', pos: [-0.8, 5.6, 28.5], target: [-0.8, 4.6, 8] },
+    back: { mode: 'out', pos: [-24, 9, -29], target: [1, 5, -2] },
+    chimney: { mode: 'out', pos: [34, 11, 15], target: [10, 7.5, 0] },
+    setting: { mode: 'out', pos: [-68, 62, 106], target: [20, 4, -2] },
+    bed: { mode: 'in', pos: [3.4, 0, 2.6], yaw: 82, pitch: -6 },
+    inside: { mode: 'in', pos: [-3.4, 0, 3.4], yaw: -68, pitch: -5 },
+  };
+  const LOFT = { mode: 'in', pos: [1.5, D.loft, 1.2], yaw: 84, pitch: -14 };           // the views only Monticello has: at its own dates no preset, so 2026 stays 2026
+  Object.assign(VIEWS_2011, { loft: LOFT, steps: { ...CONFIG.views.steps, preset: undefined }, church: { ...CONFIG.views.church, preset: undefined } });
+  const VIEWS_2026 = {
+    loft: LOFT,
+    outside: { mode: 'out', pos: [44, 5.6, 33], target: [3.5, 6.2, 2.5] },                    // about where Adam Daniels stood
+    front: { mode: 'out', pos: [0, 6, 40], target: [0, 5.2, 8] },
+    back: { mode: 'out', pos: [27, 10, -35], target: [2, 5, -4] },
+    chimney: { mode: 'out', pos: [44, 8, -6], target: [11, 8, 0] },
+    setting: { mode: 'out', pos: [96, 88, 128], target: [-16, 0, -8] },
+    steps: { mode: 'out', pos: [-10, 12, 170], target: [0, 5, 10] },
+    church: { mode: 'out', pos: [44, 34, -112], target: [6, 4, 36] },
+    bed: VIEWS_2011.bed, inside: VIEWS_2011.inside,
+  };
+  const viewFor = (name) => (st.period === '2011' ? VIEWS_2011 : st.period === '2026' ? VIEWS_2026 : {})[name] || null;
 
   // ---------------- the light: "When the evening came on, the fire was replenished" (WILLIAMS p. 75): the evening is
   // dusk outside, a low sun in the south-west, the sky deepening, the room lit by its fire (the viewer's atmosphere hook)
   const DUSK = { top: 0x1f2c46, horizon: 0xb4876e, fog: 0x6e6a70, cloudLight: 0.42, sun: [-150, 14, 70], sunColor: 0xff9256,
     sunIntensity: 0.75, hemi: 0.3, env: 0.32, exposure: 1.3, envIn: 0.18, exposureIn: 1.3 };
   const HAZE = { fog: 0xb3bec6 };                        // October: the far hills fade into the sky behind them, not to white like snow
-  const atmosphere = () => (st.period === 'evening' ? DUSK : st.period === 'farm' ? HAZE : null);
+  const GREY = { top: 0xd2d6d9, horizon: 0xf0f0ee, fog: 0xd4d7d8, sunIntensity: 1.7, hemi: 1.35 };                       // an overcast day (DANIELS)
+  const atmosphere = () => (st.period === 'evening' ? DUSK : st.period === '2026' ? GREY : st.period === 'farm' || st.period === '2011' ? HAZE : null);
 
   apply();
-  const floors = [parts.floorPuncheon, parts.floorEarth, parts.snowInside].filter(Boolean);
-  return { root, parts, materials: M, setFinish, onCut, doors, canStand, floors, state: st, atmosphere,
+  const floors = [parts.floorNew, parts.loftFloor, parts.stair, parts.porch, parts.porch26, parts.floorPuncheon, parts.floorEarth, parts.snowInside].filter(Boolean);
+  return { root, parts, materials: M, setFinish, onCut, doors, canStand, via, viewFor, floors, state: st, atmosphere,
     noGroundPlane: true, groundAt: setting.groundAt };
 }
 

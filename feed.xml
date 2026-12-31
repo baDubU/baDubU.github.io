@@ -5,8 +5,22 @@
 <link rel="self" type="application/atom+xml" href="https://www.therestorationmovement.com/feed.xml"/>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/"/>
 <id>https://www.therestorationmovement.com/feed.xml</id>
-<updated>2026-12-30T00:00:00Z</updated>
+<updated>2026-12-31T00:00:00Z</updated>
 <author><name>History of the Restoration Movement</name><uri>https://www.therestorationmovement.com/</uri></author>
+<entry>
+<title>Thomas Withers Caskey (1816–1896)</title>
+<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/mississippi/caskey.htm"/>
+<id>tag:www.therestorationmovement.com,2026-12-31:/_states/mississippi/caskey.htm</id>
+<updated>2026-12-31T00:00:00Z</updated>
+<summary>updated (remodel): his life in his own book (1884) and in the newspapers, 1844-1891, added after Scott Harp's sketch; the book itself, and his letters, An Old Preacher's Experience, now on the site</summary>
+</entry>
+<entry>
+<title>An Old Preacher's Experience</title>
+<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/mississippi/caskeyexp.htm"/>
+<id>tag:www.therestorationmovement.com,2026-12-31:/_states/mississippi/caskeyexp.htm</id>
+<updated>2026-12-31T00:00:00Z</updated>
+<summary>An Old Preacher's Experience, by T. W. Caskey: his letters on early preaching in Mississippi and Alabama, from Caskey's Book (1884)</summary>
+</entry>
 <entry>
 <title>Leroy Brownlow (1914–2002)</title>
 <link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/texas/brownlow.htm"/>
@@ -342,19 +356,5 @@
 <id>tag:www.therestorationmovement.com,2026-12-16:/_states/ohio/robison,jp.htm</id>
 <updated>2026-12-16T00:00:00Z</updated>
 <summary>updated (remodel): his signed portrait from Cleveland, Past and Present (1869); earlier (11/22/2026): Dr. John Peter Robison, physician, preacher and businessman of Bedford, Ohio: from M.C. Tiers, The Christian Portrait Gallery; John T. Brown, ed., Churches of Christ; The Alabama Restoration Journal, 2008; B.J. Humble, The Influence of the Civil War; the Ohio graves list</summary>
-</entry>
-<entry>
-<title>Francis Hartgrove Davis (1821–1890)</title>
-<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/tennessee/davis,fh.htm"/>
-<id>tag:www.therestorationmovement.com,2026-12-16:/_states/tennessee/davis,fh.htm</id>
-<updated>2026-12-16T00:00:00Z</updated>
-<summary>updated (remodel): his photograph from Boles (1932); earlier (11/22/2026): Francis Hartgrove Davis, farmer and preacher in Middle Tennessee: from H. Leo Boles, Biographical Sketches of Gospel Preachers; the Tennessee graves list</summary>
-</entry>
-<entry>
-<title>James P. Litton (1845–1906)</title>
-<link rel="alternate" type="text/html" href="https://www.therestorationmovement.com/_states/tennessee/litton,jp.htm"/>
-<id>tag:www.therestorationmovement.com,2026-12-16:/_states/tennessee/litton,jp.htm</id>
-<updated>2026-12-16T00:00:00Z</updated>
-<summary>updated (remodel): his photograph from Boles (1932); earlier (11/22/2026): James P. Litton, farmer and preacher of Hickman County, Tennessee: from H. Leo Boles, Biographical Sketches of Gospel Preachers; the Tennessee graves list</summary>
 </entry>
 </feed>

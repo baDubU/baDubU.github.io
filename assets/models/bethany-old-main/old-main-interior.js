@@ -31,8 +31,8 @@ const LX0 = -64.4, LX1 = -44.9;                            // the two rooms behi
 // Commencement Hall, inner faces (the outside model: 109'-8" over all, 43'-2 3/4" wide)
 const CH = { x0: -104.3, x1: 3.3, z0: 152.31, z1: 192.34, zc: 172.33 };
 const PRO = -90.0;                                         // the proscenium wall's front face (sheet 5: the line across at the stage stairs)
-const STAGE = HF + 3.1;                                    // the stage (GUESS: five risers on the plan's side stairs)
-const PART = -8.8;                                         // the stud partition between the hall and the stairhall under the balcony (sheet 12)
+const STAGE = HF + 4.1;                                    // the stage: six risers on the plan's side stairs; 4.1 to 4.2 ft in PHOTO 22
+const PART = -7.5;                                         // the stud partition between the hall and the stairhall under the balcony (sheet 12)
 
 // ------------------------------------------------------------------ materials
 export function interiorMaterials(M, T) {
@@ -119,6 +119,22 @@ export function interiorMaterials(M, T) {
     g.fillStyle = '#5a4a34'; g.textAlign = 'center'; g.font = 'bold 22px serif';
     ['THIS BUILDING', 'WAS BEGUN 1858', 'FINISHED 1871', 'JOHN TAYLOR', 'SUPT.'].forEach((s, i) => g.fillText(s, w / 2, 40 + i * 30));
   }, 256, 200, [1, 1]);
+  // the pierced grilles beside the stage (PHOTO 22: rows of four-lobed openings), and the college's seal on the curtain: its two
+  // legends as they read in the photograph; the figures between them are not drawn
+  const grille = tex((g, w, h) => {
+    g.fillStyle = '#efeae0'; g.fillRect(0, 0, w, h); g.fillStyle = '#2b2825';
+    const s = w / 4;
+    for (let j = 0; j < 10; j++) for (let i = 0; i < 4; i++) for (const [a, b] of [[0, -1], [1, 0], [0, 1], [-1, 0], [0, 0]]) { g.beginPath(); g.arc((i + 0.5) * s + a * s * 0.17, (j + 0.5) * s + b * s * 0.17, s * 0.15, 0, 7); g.fill(); }
+  }, 128, 320, [1, 1]);
+  const seal = tex((g, w) => {
+    const c = w / 2;
+    g.fillStyle = '#ece6d6'; g.fillRect(0, 0, w, w); g.strokeStyle = g.fillStyle = '#3a342c';
+    for (const [r, l] of [[0.485, 5], [0.36, 3], [0.25, 2]]) { g.lineWidth = l; g.beginPath(); g.arc(c, c, w * r, 0, 7); g.stroke(); }
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const round = (t, r, px, from, to) => { g.font = `bold ${px}px serif`; [...t].forEach((ch, i) => { const a = from + (to - from) * i / (t.length - 1); g.save(); g.translate(c + Math.sin(a) * r, c - Math.cos(a) * r); g.rotate(a); g.fillText(ch, 0, 0); g.restore(); }); };
+    round('COLLEGII BETHANIENSIS SIGILLUM', w * 0.425, w * 0.07, -2.6, 2.6);
+    round('VERITATI ARCUM SCIENTIA DONAT', w * 0.305, w * 0.045, -2.1, 2.1);
+  }, 512, 512, [1, 1]);
   const once = (t) => { t.repeat.set(1, 1); return t; };
   Object.assign(M, {
     plaster: std({ map: T.plaster, color: 0xf3eee4, roughness: 0.95 }),
@@ -138,6 +154,12 @@ export function interiorMaterials(M, T) {
     beam204: std({ map: T.timberDark, color: 0x5d4330, roughness: 0.55 }),
     doorIn: std({ map: T.boards, color: 0x6e4d34, roughness: 0.6 }),
     seat: std({ color: 0x5e3a33, roughness: 0.85 }),
+    curtainGrey: std({ color: 0x8b8a86, roughness: 1 }),
+    chair: std({ map: T.timber, color: 0xc9a877, roughness: 0.6 }),
+    lead: std({ color: 0x3a3c3e, roughness: 0.6 }),
+    grille: std({ map: once(grille), roughness: 0.9 }),
+    sealFace: std({ map: once(seal), roughness: 0.7 }),
+    sealRim: std({ color: 0xd9d2c0, roughness: 0.7 }),
     seatFrame: std({ color: 0x3b3936, roughness: 0.5, metalness: 0.4 }),
     curtain: std({ color: 0x6b3434, roughness: 1 }),
     curtainDark: std({ color: 0x3a2b2f, roughness: 1 }),
@@ -383,7 +405,8 @@ export function buildInterior(K) {
     flight(g, 'woodMid', land, 0, 1, 0, 2 * mid, 6, r, t, yS, { solid: false });
     for (const s of [1, -1]) balustrade(g, V(land - 0.1, yS, s * mid), V(land + 4 * t + 0.2, F2, s * mid), 2.8);
     // the rear wall's wainscot under the landing, and the floor's front wainscot
-    w.quad('woodDark', [V(rear + 0.05, F1, -TW.z), V(rear + 0.05, F1, TW.z), V(rear + 0.05, 4, TW.z), V(rear + 0.05, 4, -TW.z)], [[0, 0], [18, 0], [18, 4], [0, 4]], V(1, 0, 0));
+    // (either side of the rear door: until 2026-12-31 it ran across the doorway)
+    for (const [za, zb] of [[-TW.z, -4.1], [4.1, TW.z]]) w.quad('woodDark', [V(rear + 0.05, F1, za), V(rear + 0.05, F1, zb), V(rear + 0.05, 4, zb), V(rear + 0.05, 4, za)], [[za, 0], [zb, 0], [zb, 4], [za, 4]], V(1, 0, 0));
     // the second-floor hall over the front of the stairhall, its floor and the plaster under it; the balustrade round the
     // well (sheet 7: posts and balusters along its edge, open where the middle flight arrives)
     const xe = land + 4 * t + 0.1;
@@ -513,197 +536,293 @@ export function buildInterior(K) {
     for (const z of [-120, -60, 60, 120]) lampAt(g, -35.5, 14.9, z, 1.5);
   }
 
-  // ======================================================== Commencement Hall (sheets 5, 7, 12, 14, 22; DATA; PHOTO 21, 22)
-  // "COMMENCEMENT HALL, concrete floor, plaster walls, wood ceiling with arched trusses, 82'-7" x 39'-2""; "STAGE, wood
-  // floor, plaster walls and ceiling, 20'-2 1/2" x 39'-1 1/4""; the stairhall across the front, and over it the balcony
-  // "39'-2" x 29'-4"" of wood seating steps (sheets 12, 14). "The open trussed roof of Commencement Hall, reconstructed in
-  // 1924, consists of eight wooden trusses, laminated and bolted together" (DATA).
+  // ======================================================== Commencement Hall (sheets 5, 7, 12, 14, 21, 22; DATA; PHOTO 22)
+  // Redrawn 2026-12-31 (the audit). "COMMENCEMENT HALL, concrete floor, plaster walls, wood ceiling with arched trusses,
+  // 82'-7" x 39'-2""; "STAGE, wood floor, plaster walls and ceiling, 20'-2 1/2" x 39'-1 1/4"" (sheet 12). Plans read at 50 px
+  // to the foot: `o` below is the distance north of the hall's axis. PHOTO 22 (August 1979, looking west) was measured from its
+  // trusses' corbels, 14 1/2 ft apart: the camera 9.4 ft north of the axis, just before the balcony, about 8.3 ft over the floor.
   const { x0: CX0, x1: CX1, z0: CZ0, z1: CZ1, zc: CZC } = CH;
+  const nz = (o) => CZC - o;                                                  // o ft north of the axis, as z
   const roofIn = (z) => 18.4 + 1.0926 * (21.6 - Math.abs(z - CZC)) - 1.2;     // the boards under the roof (its slope from the outside model)
-  const stageEdge = (z) => { const d = Math.abs(z - CZC); return d < 12 ? -83.5 - 2.5 * (d / 12) * (d / 12) : -86.0; };
-  // the balcony (GUESS in its heights: no section through it was drawn): a lobby along the front wall at 10 ft over the
-  // hall floor, reached by the stair in the north-east corner; steps up from it in the middle to the top tier; five tiers
-  // of seats stepping down to the rail (sheet 14's lines), the front at 29 ft 4 in. from the wall
-  const BAL = { lob: HF + 10, top: HF + 13.6, front: -27.3, back: -14.9, tiers: 5 };
-  BAL.tierY = (i) => BAL.top - (i + 1) * 0.8;                          // tier i = 0..4 from the back
-  BAL.tierX = (i) => [BAL.back - (i + 1) * (BAL.back - BAL.front) / BAL.tiers, BAL.back - i * (BAL.back - BAL.front) / BAL.tiers];
+  // the stage's front (sheet 5): a bow 22.4 ft wide, 6.7 ft before the proscenium in the middle, 3.1 at its ends, then
+  // straight to the side stairs 12.8 ft from the axis
+  const stageEdge = (z) => { const d = Math.abs(z - CZC); return d < 11.2 ? -83.3 - 3.6 * (d / 11.2) ** 2 : -86.9; };
+  // the balcony (its heights GUESS: no section through it was drawn): a lobby along the front wall 10 ft over the hall's
+  // floor, three risers up to the back tier, nine tiers of 2 1/2 ft down to the rail (the lines of sheets 7 and 14)
+  const BAL = { lob: HF + 10, n: 9, front: -27.3, back: -4.6, drop: 0.45 };
+  BAL.top = BAL.lob + 1.9;
+  BAL.w = (BAL.back - BAL.front) / BAL.n;
+  BAL.tierY = (i) => BAL.top - i * BAL.drop;                                  // tier i = 0..8 from the back
+  BAL.tierX = (i) => [BAL.back - (i + 1) * BAL.w, BAL.back - i * BAL.w];
+  const SCREEN = -10.5, HALFDOOR = 8.5;                                       // the middle of the partition stands forward (sheet 5)
+  const box2 = (g, key, xa, xb, y0, y1, za, zb) => g.box(key, [Math.min(xa, xb), y0, Math.min(za, zb)], [Math.max(xa, xb), y1, Math.max(za, zb)]);
+  const seatAt = (g, x, y, z) => {                                            // PHOTO 22: upholstered, round-shouldered backs, on standards
+    box2(g, 'seat', x - 0.1, x + 1.3, y + 1.3, y + 1.6, z - 0.8, z + 0.8);
+    const back = [[-0.8, 1.55], [0.8, 1.55], [0.84, 2.45], [0.7, 2.75], [0.42, 2.88], [-0.42, 2.88], [-0.7, 2.75], [-0.84, 2.45]];
+    slab(g, { front: 'seat' }, (u, v, w) => V(x + 1.22 + (v - 1.55) * 0.24 + w, y + v, z + u), back, { w0: 0, w1: 0.2 });
+    box2(g, 'seatFrame', x, x + 1.35, y, y + 2.1, z + 0.86, z + 0.94);
+  };
   {
-    const g = IN('chall'), fl = IN('floors'), tr = IN('trusses'), se = IN('seats');
-    up(fl, 'concrete', PRO, CX1, CZ0, CZ1, HF);
-    // the stage and its curved front; the low step before it (GUESS: the plan's second curve)
-    {
-      const pts = [];
-      for (let i = 0; i <= 24; i++) { const z = CZ0 + (CZ1 - CZ0) * i / 24; pts.push([stageEdge(z), z]); }
-      const poly = [[CX0, CZ0], ...pts.map(([x, z]) => [x, z]).slice().reverse().reverse(), [CX0, CZ1]];
-      slab(fl, { front: 'floorStage', side: 'woodDark' }, PLAN, [[CX0, CZ1], [CX0, CZ0], ...pts], { w0: HF, w1: STAGE, back: false });
-      void poly;
-      const ap = [];
-      for (let i = 0; i <= 16; i++) { const z = 162.4 + (181.8 - 162.4) * i / 16; ap.push([stageEdge(z), z]); }
-      const front = ap.slice().reverse().map(([, z]) => { const d = (z - CZC) / 9.7; return [-76.5 - 1.6 * d * d, z]; });
-      slab(fl, { front: 'floorStage', side: 'woodDark' }, PLAN, [...ap, ...front], { w0: HF, w1: HF + 1.4, back: false });
+    const g = IN('chall'), fl = IN('floors'), tr = IN('trusses'), se = IN('seats'), cu = IN('curtains');
+    up(fl, 'concrete', PRO, SCREEN, CZ0, CZ1, HF); up(fl, 'concrete', SCREEN, PART, CZ0, nz(HALFDOOR), HF); up(fl, 'concrete', SCREEN, PART, nz(-HALFDOOR), CZ1, HF);
+    // ---- the stage: 4.1 ft over the hall's floor (six risers on the plan's side stairs; PHOTO 22 gives 4.1 to 4.2). A slab's
+    // `front` is its lower face here and `back` the upper: until 2026-12-31 the upper one was left out, and there was no stage
+    const edge = [];
+    for (let i = 0; i <= 24; i++) { const z = nz(11.2) + 22.4 * i / 24; edge.push([stageEdge(z), z]); }
+    const wellS = [[CX0 + 0.01, nz(13)], [CX0 + 0.01, CZ0 + 0.01], [-98.6, CZ0 + 0.01], [-98.6, CZ0 + 2.8], [-100.5, CZ0 + 2.8], [-100.5, nz(13)]];   // the stair down behind the curtain (sheet 5)
+    slab(fl, { front: 'floorStage', back: 'floorStage', side: 'plaster', hole: 'plaster' }, PLAN,
+      [[CX0, CZ1], [CX0, CZ0], [PRO - 0.3, CZ0], [PRO - 0.3, nz(12.8)], [-86.9, nz(12.8)], ...edge, [-86.9, nz(-12.8)], [PRO - 0.3, nz(-12.8)], [PRO - 0.3, CZ1]],
+      { w0: HF, w1: STAGE, front: false, holes: [wellS] });
+    // its edge: a narrow board over the white front
+    for (let i = 0; i < edge.length - 1; i++) fl.beam('floorStage', V(edge[i][0], STAGE - 0.08, edge[i][1]), V(edge[i + 1][0], STAGE - 0.08, edge[i + 1][1]), 0.16, 0.16);
+    // the side stairs along the proscenium wall, up toward the middle, each behind a cheek wall as high as the stage
+    for (const s of [1, -1]) {
+      flight(fl, 'floorStage', PRO + 1.6, nz(s * 16.9), 0, s, 2.8, 6, (STAGE - HF) / 6, 0.82, HF);
+      box2(g, 'plaster', -87.05, -86.75, HF, STAGE, nz(s * 11.2), nz(s * 16.7));
+      box2(fl, 'floorStage', PRO, -87.0, STAGE - 0.1, STAGE, nz(s * 11.2), nz(s * 12.8));
     }
-    // the stage's side stairs (sheet 5: "UP" each side; SIMPLIFIED: drawn straight up to the stage's front, five risers)
-    for (const s of [1, -1]) flight(fl, 'floorStage', -81.6, CZC + s * 15, -1, 0, 3.0, 6, (STAGE - HF) / 5, 0.9, HF);
-    ramps.push({ flat: true, r: [-83.5, -77.2, 163.6, 181.0], y0: HF + 1.4 });         // the low step before the stage
-    // the proscenium wall: up to the roof, a pointed opening (PHOTO 22; its size GUESS from the photograph), two grilles
+    // the stair down to the basement in the north-west corner: five treads north along the rear wall, a corner, three east
+    for (let k = 0; k < 5; k++) box2(g, 'woodMid', CX0, -100.5, STAGE - (k + 1) * 0.7 - 0.12, STAGE - (k + 1) * 0.7, nz(13 + k * 0.85), nz(13 + (k + 1) * 0.85));
+    box2(g, 'woodMid', CX0, -100.5, STAGE - 4.4, STAGE - 4.2, nz(17.2), CZ0);
+    up(g, 'woodDark', CX0, -98.6, CZ0, nz(13), HF + 0.02);
+    balustrade(g, V(-100.4, STAGE, nz(11.9)), V(-100.4, STAGE, CZ0 + 2.8), 2.8); balustrade(g, V(-98.6, STAGE, CZ0 + 2.8), V(-98.6, STAGE, CZ0 + 0.4), 2.8);
+    // the low platform before the stage, 17 1/2 ft wide, to a second curve (sheet 5; its height GUESS: one step)
+    {
+      const ap = [], front = [];
+      for (let i = 0; i <= 16; i++) { const z = nz(8.75) + 17.5 * i / 16; ap.push([stageEdge(z) + 0.02, z]); front.push([-74.7 - 1.7 * ((z - CZC) / 8.75) ** 2, z]); }
+      slab(fl, { front: 'floorStage', back: 'floorStage', side: 'woodDark' }, PLAN, [...ap.slice().reverse(), ...front], { w0: HF, w1: HF + 0.7, front: false });
+      ramps.push({ flat: true, r: [-83.2, -76.4, nz(8.75), nz(-8.75)], y0: HF + 0.7 });
+    }
+    // ---- the proscenium wall: an opening 23.8 ft wide (sheet 5), springing 17.4 ft up and pointed at 26.9 (PHOTO 22),
+    // a moulded plaster band round it that stops on small corbels, a pierced grille each side
+    const AH = 11.9, AS = 17.4, AT = 26.9;
+    // (flatter than two circles from the springing allow: each side a curve, upright at its foot, nearly straight to the point)
+    const pArc = (h, top, n = 12) => { const R = Array.from({ length: n + 1 }, (_, i) => { const t = i / n; return [h * ((1 - t) ** 2 + 2 * t * (1 - t) * 0.97), AS + (top - AS) * (2 * t * (1 - t) * 0.56 + t * t)]; }); return R.concat(R.slice(0, -1).reverse().map(([u, v]) => [-u, v])); };
+    const prosc = (d, base, top = AT) => [[-AH - d, base], [AH + d, base], ...pArc(AH + d, top + d * 1.5)];
     {
       const contour = [[0, HF], [CZ1 - CZ0, HF], [CZ1 - CZ0, roofIn(CZ1)], [CZC - CZ0, roofIn(CZC)], [0, roofIn(CZ0)]];
-      wallX(g, PL, PRO - 0.4, CZ0, CZ1, 0, 0, [hole(CZC - 12 - CZ0, CZC + 12 - CZ0, STAGE, HF + 28, 'pointed')], 0.8, contour);
-      for (const s of [1, -1]) g.box('woodDark', [PRO + 0.0, HF + 19, CZC + s * 15 - 1.3], [PRO + 0.08, HF + 23, CZC + s * 15 + 1.3]);
-      // the stage curtain under the arch, a swagged valance, and the back curtain
-      const P = frameP(V(PRO - 1.0, 0, CZC - 12), V(0, 0, 1), Y, V(-1, 0, 0));
-      const arch = hole(0, 24, STAGE, HF + 28, 'pointed');
-      g.face('curtainDark', arch.filter((p) => p[1] >= HF + 21 - 1e-6).concat([[24, HF + 21], [0, HF + 21]]).filter((p, i, a) => a.findIndex((q) => Math.abs(q[0] - p[0]) < 1e-6 && Math.abs(q[1] - p[1]) < 1e-6) === i), [], (q) => P(q[0], q[1], 0), V(1, 0, 0));
-      g.box('curtainDark', [CX0 + 0.3, STAGE, CZC - 16], [CX0 + 0.6, STAGE + 17, CZC + 16]);
-      for (const s of [1, -1]) g.box('curtainDark', [PRO - 1.6, STAGE, CZC + s * 10.3 - 1.2], [PRO - 1.2, HF + 21, CZC + s * 10.3 + 1.2]);
-      // a lectern and a table on the stage (PHOTO 22: set for a ceremony)
-      g.box('woodDark', [-93.5, STAGE, CZC - 0.9], [-92.2, STAGE + 3.8, CZC + 0.9]);
-      g.box('woodDark', [-99, STAGE + 2.4, CZC - 6], [-96.5, STAGE + 2.6, CZC + 6]);
-      for (const z of [CZC - 5.6, CZC + 5.6]) g.box('woodDark', [-98.8, STAGE, z - 0.15], [-96.7, STAGE + 2.4, z + 0.15]);
-    }
-    // the stage's own walls and ceiling (plaster: sheet 12)
-    down(g, 'ceil', CX0, PRO - 0.8, CZ0, CZ1, HF + 24);
-    // the steps down into the hall from the arcade's door in the north wall (sheet 5: "DN"; four risers, GUESS)
-    fl.box('concrete', [-39.7, HF, CZ0], [-34.9, F1, CZ0 + 2.5]);
-    ramps.push({ flat: true, r: [-39.7, -34.9, CZ0, CZ0 + 2.5], y0: F1 });
-    flight(fl, 'concrete', -37.3, CZ0 + 5.5, 0, -1, 4.8, 5, (F1 - HF) / 4, 1.0, HF);
-    for (const x of [-39.75, -34.85]) g.box('seatFrame', [x - 0.05, F1, CZ0 + 0.2], [x + 0.05, F1 + 3, CZ0 + 2.5]);
-    // the trusses (PHOTO 22): principal rafters under the boards, a collar, a king post with two struts, and the laminated
-    // arched braces springing from wall posts on corbels about 11 ft up (GUESS: read off the photograph) and meeting under
-    // the collar; purlins between; eight in all (DATA), over the piers between the windows (sheet 22)
-    const TX = [-98.5, -89.2 + 0.9, -74.4, -60.0, -44.7, -29.5, -14.5, -1.0];
-    for (const x of TX) {
-      const hw = (CZ1 - CZ0) / 2, plate = roofIn(CZ0 + 0.01), col = 31.0, ridge = roofIn(CZC), kTop = ridge - 0.5;
+      wallX(g, PL, PRO - 0.4, CZ0, CZ1, 0, 0, [prosc(0, STAGE).map(([u, v]) => [u + CZC - CZ0, v])], 0.8, contour);
+      const P = frameP(V(PRO, 0, CZC), V(0, 0, -1), Y, V(-1, 0, 0));
+      for (const [d0, d1, w] of [[0, 1.0, 0.16], [1.0, 1.35, 0.32]]) {
+        const inn = pArc(AH + d0, AT + d0 * 1.5), out = pArc(AH + d1, AT + d1 * 1.5);
+        slab(g, { front: 'plaster' }, P, [[AH + d0, AS - 0.9], [AH + d1, AS - 0.9], ...out, [-AH - d1, AS - 0.9], [-AH - d0, AS - 0.9], ...inn.slice().reverse()], { w0: -w, w1: 0 });
+      }
       for (const s of [1, -1]) {
-        const zw = CZC + s * hw;
-        tr.beam('truss', V(x, plate, zw), V(x, ridge - 0.3, CZC), 0.75, 1.1, { up: Y });
-        tr.box('truss', [x - 0.4, HF + 11.2, Math.min(zw, zw - s * 0.7)], [x + 0.4, plate, Math.max(zw, zw - s * 0.7)]);   // the wall post
-        tr.box('stone', [x - 0.55, HF + 10.6, Math.min(zw, zw - s * 0.95)], [x + 0.55, HF + 11.2, Math.max(zw, zw - s * 0.95)]);   // its corbel
-        // the arched brace: an arc rising from the post's foot, upright at the wall, to the middle under the collar
-        const y0 = HF + 11.2, H = col - 0.6 - y0, R = (hw * hw + H * H) / (2 * hw);
+        box2(g, 'plaster', PRO, PRO + 0.42, AS - 1.4, AS - 0.9, nz(s * (AH - 0.05)), nz(s * (AH + 1.9)));
+        const gr = [[-0.95, 11.1], [0.95, 11.1], ...pointedArc(0.95, 15.0, 15.9, 6)];
+        g.face('grille', gr, [], (q) => P(q[0] + s * 15.35, q[1], -0.03), V(1, 0, 0), ([u, v]) => [(u + 0.95) / 1.9, (v - 11.1) / 4.8]);
+      }
+    }
+    // ---- the curtains (PHOTO 22): a black velvet valance in seven swags filling the arch down to 14.5 ft, black legs, and a grey
+    // curtain across the stage behind, with the college's seal hung on it (its figures left out)
+    {
+      const P = frameP(V(PRO - 1.2, 0, CZC), V(0, 0, -1), Y, V(-1, 0, 0)), n = 7, W = 2 * AH / n, low = [];
+      for (let k = 0; k < n; k++) for (let i = k ? 1 : 0; i <= 8; i++) low.push([-AH + (k + i / 8) * W, 15.3 - 0.8 * Math.sin(Math.PI * i / 8)]);
+      slab(cu, { front: 'curtainDark' }, P, [...low, ...pArc(AH + 0.3, AT + 0.4)], { w0: 0, w1: 0.1 });
+      for (let k = 0; k < n; k++) for (let r = 0; r < 9; r++) {                 // the gathered folds, one over another
+        const ya = 15.2 + r * 1.15, u0 = -AH + k * W;
         let prev = null;
-        for (let i = 0; i <= 12; i++) {
-          const a = Math.asin(Math.min(1, H / R)) * i / 12, z = zw - s * (R - R * Math.cos(a)), y = y0 + R * Math.sin(a);
-          const p = V(x, y, z);
-          if (prev) tr.beam('truss', prev, p, 0.6, 0.95, { up: V(0, 0, 1) });
+        for (let i = 0; i <= 6; i++) {
+          const u = u0 + W * i / 6, v = ya - 0.75 * Math.sin(Math.PI * i / 6), q = P(u, v, -0.1);
+          if (prev && v < AS + (AT - AS) * (1 - Math.abs(u) / AH) - 0.4) cu.beam('curtainDark', prev, q, 0.3, 0.42, { up: Y });
+          prev = q;
+        }
+      }
+      const drape = (key, x, za, zb, y0, y1, fold = 0.55, d = 0.28) => {         // a hanging cloth in folds, seen from both sides
+        const m = Math.max(2, Math.round(Math.abs(zb - za) / fold)), at = (i) => V(x + (i % 2 ? d : 0), 0, za + (zb - za) * i / m);
+        for (let i = 0; i < m; i++) for (const s of [1, -1]) {
+          const a = at(i), b = at(i + 1), nn = V(b.z - a.z, 0, a.x - b.x).normalize().multiplyScalar(s * Math.sign(zb - za));
+          cu.quad(key, [a.clone().setY(y0), b.clone().setY(y0), b.clone().setY(y1), a.clone().setY(y1)], [[0, 0], [1, 0], [1, 1], [0, 1]], nn);
+        }
+      };
+      K.drape = drape;
+      for (const s of [1, -1]) drape('curtainDark', PRO - 2.2, nz(s * 10.5), nz(s * 14), STAGE, 17.5);
+      drape('curtainGrey', -98.0, nz(11.6), nz(-14.5), STAGE + 0.05, 14.3, 0.6, 0.3);
+      cu.beam('seatFrame', V(-97.9, 14.35, nz(12)), V(-97.9, 14.35, nz(-15)), 0.12, 0.12);
+      cu.addBuffer('sealFace', new THREE.CircleGeometry(2.6, 40), new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(-97.3, 9.9, nz(0.4)));
+      cu.addBuffer('sealRim', new THREE.CylinderGeometry(2.62, 2.62, 0.12, 40, 1), new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(-97.52, 9.9, nz(0.4)));
+    }
+    // ---- set for a ceremony (PHOTO 22): a lectern on a low riser at the front, ten folding chairs before the curtain
+    box2(fl, 'floorStage', -87.4, -84.4, STAGE, STAGE + 0.35, nz(-5.6), nz(2.9));
+    {
+      const zl = nz(-1.1), y = STAGE + 0.35;
+      box2(g, 'woodMid', -86.3, -85.0, y, y + 0.25, zl - 0.95, zl + 0.95);
+      box2(g, 'woodMid', -86.1, -85.2, y + 0.25, y + 3.4, zl - 0.75, zl + 0.75);
+      for (const s of [1, -1]) slab(g, { front: 'woodDark' }, frameP(V(-85.2, y, zl), V(0, 0, -1), Y, V(-1, 0, 0)), [[s * 0.35 - 0.24, 0.6], [s * 0.35 + 0.24, 0.6], ...pointedArc(0.24, 2.6, 3.0, 5).map(([u, v]) => [u + s * 0.35, v])], { w0: -0.05, w1: 0 });
+      g.obox('woodMid', V(-85.7, y + 3.6, zl), V(0.94, 0.34, 0).normalize(), V(-0.34, 0.94, 0).normalize(), V(0, 0, 1), [0.75, 0.08, 1.0]);
+      for (let i = 0; i < 10; i++) {
+        const z = nz(9 - i * 2), x = -94.2;
+        g.obox('chair', V(x + 0.7, STAGE + 1.45, z), V(1, 0, 0), Y, V(0, 0, 1), [0.65, 0.05, 0.66]);
+        for (const s of [1, -1]) { g.beam('chair', V(x - 0.25, STAGE + 2.75, z + s * 0.7), V(x + 1.35, STAGE, z + s * 0.7), 0.1, 0.13); g.beam('chair', V(x + 1.3, STAGE + 1.45, z + s * 0.62), V(x - 0.1, STAGE, z + s * 0.62), 0.1, 0.13); }
+        for (const h of [2.2, 2.6]) g.beam('chair', V(x - 0.2 + (2.75 - h) * 0.58, STAGE + h, z - 0.7), V(x - 0.2 + (2.75 - h) * 0.58, STAGE + h, z + 0.7), 0.07, 0.25);
+      }
+    }
+    // the stage's ceiling (plaster: sheet 12), at the eaves (GUESS)
+    down(g, 'ceil', CX0, PRO - 1.4, CZ0, CZ1, 18.3);
+    // ---- the closed windows, filled flush inside: "The three-part Decorated Gothic rear window ... has been bricked up above
+    // the first-floor level" (DATA); the outer lights of the stage's side windows and the south window under the balcony (sheets 5, 14)
+    box2(g, 'plaster', CX0 - 0.1, CX0 + 0.03, HF, 21.5, 161.4, 183.2);
+    for (const [zw, s] of [[CZ0, 1], [CZ1, -1]]) for (const u of [-1, 1]) box2(g, 'plaster', -97.5 + u * 1.55, -97.5 + u * 4.6, HF, 14.9, zw - s * 0.1, zw + s * 0.03);
+    box2(g, 'plaster', -26.6, -17.4, HF, 14.9, CZ1 - 0.03, CZ1 + 0.1);
+    // ---- the open windows (sheet 27 J; PHOTO 22): the wall comes up to a sill 4.3 ft over the floor, leaded lights above;
+    // curtains drawn back each side. North: three (the arcade and the wing join the rest of that wall)
+    for (const [zw, s, xs] of [[CZ0, 1, [-81.8, -67.2, -52.4]], [CZ1, -1, [-81.8, -67.2, -52.4, -37.1]]]) {
+      const zg = zw - s * 0.76;                                                // just inside the glass
+      for (const x of xs) {
+        box2(g, 'plaster', x - 4.45, x + 4.45, HF, 1.9, zw - s * 0.3, zw + s * 0.03);
+        box2(g, 'plaster', x - 4.7, x + 4.7, 1.75, 1.95, zw - s * 0.8, zw + s * 0.2);
+        for (let i = 0; i < 3; i++) for (const k of [1, 2]) { const u = x - 4.4 + 8.8 * i / 3 + 0.18 + k * 0.86; g.box('lead', [u - 0.025, 1.9, zg - 0.02], [u + 0.025, 13.9, zg + 0.02]); }
+        for (let v = 3.0; v < 13.6; v += 1.15) g.box('lead', [x - 4.4, v - 0.025, zg - 0.02], [x + 4.4, v + 0.025, zg + 0.02]);
+        for (const d of [-1, 1]) for (let k = 0; k < 6; k++) {                    // each curtain in six folds
+          const xa = x + d * (3.5 + k * 0.36);
+          cu.addBuffer('curtain', new THREE.CylinderGeometry(0.2, 0.25, 15.1, 6, 1), new THREE.Matrix4().makeTranslation(xa, 8.75, zw + s * (k % 2 ? 0.42 : 0.24)));
+        }
+        cu.beam('seatFrame', V(x - 5.7, 16.35, zw + s * 0.3), V(x + 5.7, 16.35, zw + s * 0.3), 0.1, 0.1);
+      }
+    }
+    for (const x of [-81.8, -67.2]) for (let k = 0; k < 9; k++) box2(g, 'plaster', x - 1.8 + k * 0.4, x - 1.5 + k * 0.4, HF + 0.3, HF + 2.6, CZ0 + 0.15, CZ0 + 0.7);   // the radiators under the north windows
+    // ---- the ramp down from the arcade's double door (sheet 5: "DN", 8 ft long, 4.9 wide, no risers drawn)
+    {
+      const xa = -39.8, xb = -34.9, zb = CZ0 + 8.1;
+      slab(fl, { front: 'concrete' }, frameP(V(xa, 0, CZ0), V(0, 0, 1), Y, V(1, 0, 0)), [[0, HF], [8.1, HF], [0, F1]], { w0: 0, w1: xb - xa });
+      ramps.push({ slope: true, r: [xa, xb, CZ0 - 0.4, zb], ya: F1, yb: HF, za: CZ0 });
+      // the pair of doors, standing open into the arcade (sheet 5)
+      const ar = AR('arcade');
+      for (const [x, sg] of [[-39.7, 1], [-34.9, -1]]) leaf(ar, frameP(V(x, F1, 150.65), V(0, 0, -1), Y, V(sg, 0, 0)), 2.35, 7.4, { cols: 1, rows: 3 });
+    }
+    // ---- the trusses (PHOTO 22; DATA: "eight wooden trusses, laminated and bolted together"), over the piers between the
+    // windows (sheets 7, 14): principal rafters, a short collar with a king post through it to a carved drop, and a laminated
+    // arch from corbels about 11 ft up, tied to the wall by a stub at the plate
+    const TX = [-98.5, -88.3, -74.4, -60.0, -44.7, -29.5, -14.5, -1.0];
+    for (const x of TX) {
+      const hw = (CZ1 - CZ0) / 2, plate = roofIn(CZ0 + 0.01), col = 33.0, ridge = roofIn(CZC);
+      for (const s of [1, -1]) {
+        const zw = CZC + s * hw, y0 = HF + 11.2, H = col - 0.8 - y0, R = (hw * hw + H * H) / (2 * hw), amax = Math.asin(Math.min(1, H / R));
+        tr.beam('truss', V(x, plate - 0.55, zw), V(x, ridge - 0.65, CZC), 0.75, 1.0, { up: Y });
+        for (const [dy, r1, r0] of [[0, 0.46, 0.4], [-0.5, 0.36, 0.28], [-1.0, 0.24, 0.12]]) tr.addBuffer('truss', new THREE.CylinderGeometry(r1, r0, 0.5, 8, 1), new THREE.Matrix4().makeTranslation(x, y0 - 0.25 + dy, zw - s * 0.45));   // the corbel
+        let prev = null;
+        for (let i = 0; i <= 14; i++) {                                         // the arch, with a moulding under it
+          const a = amax * i / 14, p = V(x, y0 + R * Math.sin(a), zw - s * (0.45 + (R - R * Math.cos(a)) * (hw - 0.45) / hw));
+          if (prev) { tr.beam('truss', prev, p, 0.62, 0.95, { up: V(0, 0, 1) }); tr.beam('truss', prev, p, 0.3, 1.2, { up: V(0, 0, 1) }); }
           prev = p;
         }
-        tr.beam('truss', V(x, col, CZC), V(x, (col + kTop) / 2 + 1.5, CZC + s * hw * 0.42), 0.5, 0.6, { up: Y });   // a strut
+        box2(tr, 'truss', x - 0.35, x + 0.35, plate - 1.7, plate - 0.9, zw, zw - s * 2.6);       // the stub at the plate
       }
-      tr.box('truss', [x - 0.4, col - 0.5, CZC - hw * 0.62], [x + 0.4, col + 0.5, CZC + hw * 0.62]);   // the collar
-      tr.box('truss', [x - 0.4, col - 0.5, CZC - 0.35], [x + 0.4, kTop, CZC + 0.35]);                // the king post
+      tr.box('truss', [x - 0.38, col - 0.45, CZC - 6.4], [x + 0.38, col + 0.45, CZC + 6.4]);
+      tr.box('truss', [x - 0.4, col - 1.9, CZC - 0.4], [x + 0.4, ridge - 0.5, CZC + 0.4]);
+      tr.box('truss', [x - 0.6, col - 2.2, CZC - 0.6], [x + 0.6, col - 1.9, CZC + 0.6]);
+      tr.addBuffer('truss', new THREE.CylinderGeometry(0.42, 0.1, 1.1, 8, 1), new THREE.Matrix4().makeTranslation(x, col - 2.75, CZC));
     }
-    for (const s of [1, -1]) for (const f of [0.28, 0.55, 0.8]) {                                 // purlins
-      const z = CZC + s * (CZ1 - CZ0) / 2 * (1 - f);
-      tr.box('truss', [CX0, roofIn(z) - 0.75, z - 0.3], [CX1, roofIn(z), z + 0.3]);
+    for (const s of [1, -1]) for (let k = 1; k <= 8; k++) {                                     // the purlins, eight a side (PHOTO 22)
+      const z = CZC + s * (CZ1 - CZ0) / 2 * (1 - k / 9);
+      tr.box('truss', [CX0, roofIn(z) - 0.7, z - 0.17], [CX1, roofIn(z) + 0.15, z + 0.17]);
     }
-    tr.box('truss', [CX0, roofIn(CZC) - 0.8, CZC - 0.35], [CX1, roofIn(CZC), CZC + 0.35]);       // the ridge piece
-    // the boards under the roof, the wall plates
-    for (const s of [1, -1]) {
+    tr.box('truss', [CX0, roofIn(CZC) - 0.8, CZC - 0.3], [CX1, roofIn(CZC), CZC + 0.3]);
+    for (const s of [1, -1]) {                                                                 // the boards, the wall plates
       const za = CZC + s * (CZ1 - CZ0) / 2, A = V(CX0, roofIn(za), za), B = V(CX1, roofIn(za), za), C = V(CX1, roofIn(CZC), CZC), Dd = V(CX0, roofIn(CZC), CZC);
       tr.quad('roofBoards', [A, B, C, Dd], [[CX0, 0], [CX1, 0], [CX1, 24], [CX0, 24]], V(0, -1, -s * 1.09).normalize());
-      tr.box('truss', [CX0, roofIn(za) - 0.8, Math.min(za, za - s * 0.9)], [CX1, roofIn(za), Math.max(za, za - s * 0.9)]);
+      box2(tr, 'truss', CX0, CX1, roofIn(za) - 0.6, roofIn(za), za, za - s * 0.5);
     }
-    // the gable walls under the roof's slope above the stage and the front (plaster)
-    for (const xg of [CX0 + 0.05, CX1 - 0.05]) {
-      const contour = [[0, 17.0], [CZ1 - CZ0, 17.0], [CZ1 - CZ0, roofIn(CZ1)], [CZC - CZ0, roofIn(CZC)], [0, roofIn(CZ0)]];
-      void contour; void xg;
-    }
-    // the seats: two blocks with an aisle in the middle and aisles along the walls (PHOTO 22; DATA: "equipped with
-    // auditorium seating"), rows 2 ft 9 in. apart from before the stage to the partition, 20 in. seats
-    const seat = (x, z) => {
-      se.box('seat', [x - 0.15, HF + 1.35, z - 0.78], [x + 1.35, HF + 1.6, z + 0.78]);          // the seat
-      se.obox('seat', V(x - 0.1, HF + 2.6, z), V(0.97, 0.24, 0).normalize(), V(-0.24, 0.97, 0).normalize(), V(0, 0, 1), [0.1, 1.05, 0.78]);   // its back
-      se.box('seatFrame', [x - 0.25, HF, z + 0.78], [x + 1.25, HF + 2.3, z + 0.86]);             // the standard
-    };
-    for (let x = -79.5; x < PART - 2.2; x += 2.75) {
-      for (const [za, zb] of [[CZ0 + 3.4, CZC - 2.6], [CZC + 2.6, CZ1 - 3.4]]) {
-        const n = Math.floor((zb - za) / 1.75);
-        for (let i = 0; i < n; i++) {
-          const z = za + (i + 0.5) * (zb - za) / n;
-          if (z < CZ0 + 6.2 && x > -41.5 && x < -33) continue;                              // the steps from the arcade
-          seat(x, z);
-        }
+    // pairs of candle brackets under the corbels, a loudspeaker on the third truss each side (PHOTO 22)
+    for (const x of [-74.4, -60.0, -44.7]) for (const [zw, s] of [[CZ0, 1], [CZ1, -1]]) {
+      box2(g, 'seatFrame', x - 0.12, x + 0.12, HF + 6.4, HF + 7.4, zw, zw + s * 0.12);
+      for (const d of [-0.35, 0.35]) {
+        g.beam('seatFrame', V(x, HF + 6.8, zw + s * 0.1), V(x + d, HF + 6.9, zw + s * 0.5), 0.07, 0.07);
+        g.addBuffer('plaster', new THREE.CylinderGeometry(0.08, 0.08, 0.6, 6, 1), new THREE.Matrix4().makeTranslation(x + d, HF + 7.25, zw + s * 0.5));
+        g.addBuffer('lamp', new THREE.SphereGeometry(0.1, 6, 5).scale(1, 1.7, 1), new THREE.Matrix4().makeTranslation(x + d, HF + 7.7, zw + s * 0.5));
       }
+      if (x === -74.4) box2(g, 'plaster', x + 0.5, x + 1.2, 9.2, 13.4, zw + s * 0.5, zw + s * 1.3);
     }
-    // curtains each side of the windows (PHOTO 22: long, drawn back)
-    const WX = [-81.8, -67.2, -52.4, -37.1, -22.0];
-    for (const x of WX) for (const [zw, s] of [[CZ0 + 0.05, 1], [CZ1 - 0.05, -1]]) for (const d of [-4.9, 4.9]) {
-      if (s > 0 && (x === -81.8)) continue;
-      g.box('curtain', [x + d - 0.8, HF + 3.2, Math.min(zw, zw + s * 0.25)], [x + d + 0.8, 16.0, Math.max(zw, zw + s * 0.25)]);
+    // ---- the seats (PHOTO 22; DATA: "auditorium seating"): a wide middle block of ten, not centred, an aisle each side, four by the
+    // north wall and three by the south; rows 2 ft 9 in. apart, from the low platform to the partition
+    for (let x = -73.6; x < SCREEN - 3; x += 2.75) for (const [o0, n, w] of [[-10.4, 10, 1.85], [12.5, 4, 1.8], [-19.3, 3, 1.85]]) for (let i = 0; i < n; i++) {
+      if (o0 === 12.5 && x > -42.5 && x < -33.5) continue;                      // the ramp from the arcade
+      seatAt(se, x, HF, nz(o0 + (i + 0.5) * w));
     }
-    // pendant lamps (PHOTO 22: white glass globes on long rods)
-    for (const x of [-67.2, -44.7, -22.0]) for (const z of [CZC - 9, CZC + 9]) lampAt(g, x, roofIn(z) - 0.5, z, roofIn(z) - 0.5 - 17);
-    // skirting
+    // the lamps (PHOTO 22: pairs hung from the trusses on chains, 9 ft from the axis, a bowl under a broad rim, 17.3 ft up)
+    for (const x of [-74.4, -60.0, -44.7, -29.5]) for (const z of [nz(9.1), nz(-9.1)]) {
+      const y = 17.3;
+      g.beam('seatFrame', V(x, y + 2.6, z), V(x, roofIn(z) - 1.4, z), 0.07, 0.07);
+      g.addBuffer('seatFrame', new THREE.CylinderGeometry(0.12, 0.34, 1.0, 10, 1), new THREE.Matrix4().makeTranslation(x, y + 2.1, z));
+      g.addBuffer('seatFrame', new THREE.CylinderGeometry(0.35, 1.05, 0.35, 16, 1), new THREE.Matrix4().makeTranslation(x, y + 1.5, z));
+      g.addBuffer('lamp', new THREE.SphereGeometry(0.55, 14, 10).scale(1, 1.4, 1), new THREE.Matrix4().makeTranslation(x, y + 0.75, z));
+    }
     skirt(g, PRO, CZ0, PART, CZ0, HF, 0, 1); skirt(g, PRO, CZ1 - 0.06, PART, CZ1 - 0.06, HF, 0, -1);
   }
-  // the stairhall under the balcony (sheet 12: "STAIRHALL, plaster walls and ceiling, vinyl tile floor"; "2x4 studwall
-  // w/ plywood paneling" with doors into the hall), the stair well down to the entrance below (SIMPLIFIED: the flights
-  // in the basement are not drawn), the stair in the north-east corner up to the balcony's lobby (GUESS in its run)
+  // ---- the stairhall under the balcony (sheet 12: "STAIRHALL, plaster walls and ceiling, vinyl tile floor"; "2x4 studwall w/
+  // plywood paneling"). The middle of the partition stands 3 ft forward as a screen, and one comes in round its ends by a door
+  // on each side. A floor 9 ft wide runs to the great window between two flights down to the entrance; a stair up to the
+  // balcony on the north round the corner, another in the turret on the south (sheets 5, 7)
+  const NR = (BAL.lob - HF) / 19, TR = (BAL.lob - HF) / 20;                      // their risers (the counts read from the plans)
+  const WX0 = -2.5, FX0 = CX1 - 4.7;                                            // the wells' inner edge; the flights down
+  const TUR = { x0: -6.9, x1: -0.9, z1: 200.6, mid: -3.9 };                      // the turret's stair, inside
   {
-    const g = IN('cfront'), fl = IN('floors');
-    const well = [-0.5, CX1, CZC - 8, CZC + 8];
-    up(fl, 'vinyl', PART + 0.3, CX1, CZ0, CZC - 8, HF); up(fl, 'vinyl', PART + 0.3, CX1, CZC + 8, CZ1, HF);
-    up(fl, 'vinyl', PART + 0.3, well[0], CZC - 8, CZC + 8, HF);
-    for (const [a, b] of [[well[2], well[3]]]) for (const zz of [a, b]) g.box('woodDark', [well[0], HF, zz - 0.08], [CX1, HF + 0.3, zz + 0.08]);
-    balustrade(g, V(well[0], HF, well[2]), V(well[0], HF, well[3]), 2.8, { newel: true });
-    // the well: its walls going down, and a flight down each side (dark below)
-    for (const zz of [well[2], well[3]]) wallZ(g, PL, zz, well[0], CX1, -14, HF, [], 0.2);
-    wallX(g, PL, well[0], well[2], well[3], -14, HF, [], 0.2);
-    for (const s of [1, -1]) flight(g, 'woodDark', CX1 - 1.3, CZC + s * 0.2, 0, s, 2.4, 9, -0.75, 0.95, HF, { solid: false });
-    up(g, 'vinyl', well[0], CX1, well[2], well[3], -14);
-    // the entrance lobby at the foot (the vestibule's inner doorway: PHOTO 21, glazed doors under a pointed transom)
-    down(g, 'ceil', PART + 0.3, CX1, CZ0, CZ1, BAL.lob - 1.0);
-    // the partition, with two doorways into the hall (sheet 12: its doors), and its plywood paneling
-    const ph = [hole(163.4 - CZ0, 168.8 - CZ0, HF, HF + 7.4), hole(175.8 - CZ0, 181.2 - CZ0, HF, HF + 7.4)];
-    wallX(g, K1('compBoard'), PART, CZ0, CZ1, HF, BAL.lob - 1.0, ph, 0.4);
-    // the stair to the balcony lobby: along the north wall up to a landing in the north-east corner, then along the front
-    // wall (DATA: "a quarter-landing stair to the right (north) of the entrance"; its run GUESS)
-    const rise = (BAL.lob - HF) / 16;
-    flight(g, 'woodDark', -7.4, CZ0 + 1.6, 1, 0, 3.2, 9, rise, 0.92, HF);
-    g.box('woodDark', [-0.2, HF, CZ0], [CX1, HF + rise * 8, CZ0 + 3.2]);
-    ramps.push({ flat: true, r: [-0.2, CX1, CZ0, CZ0 + 3.2], y0: HF + rise * 8 });
-    flight(g, 'woodDark', CX1 - 1.6, CZ0 + 3.2, 0, 1, 3.2, 9, rise, 0.92, HF + rise * 8);
-    balustrade(g, V(-7.4, HF, CZ0 + 3.2), V(-0.2, HF + rise * 8, CZ0 + 3.2), 2.8);
-    balustrade(g, V(CX1 - 3.2, HF + rise * 8, CZ0 + 3.2), V(CX1 - 3.2, BAL.lob, CZ0 + 3.2 + 8 * 0.92), 2.8);
-    skirt(g, PART + 0.3, CZ1 - 0.06, CX1, CZ1 - 0.06, HF, 0, -1);
+    const g = IN('cfront'), fl = IN('floors'), h1 = BAL.lob - 0.9;
+    up(fl, 'vinyl', PART, WX0, CZ0, CZ1, HF); up(fl, 'vinyl', SCREEN, PART, nz(HALFDOOR), nz(-HALFDOOR), HF); up(fl, 'vinyl', WX0, CX1, nz(4.55), nz(-4.55), HF);
+    const CB = K1('compBoard');
+    wallX(g, CB, SCREEN, nz(HALFDOOR + 0.2), nz(-HALFDOOR - 0.2), HF, h1, [], 0.3);
+    wallX(g, CB, PART, CZ0, nz(HALFDOOR), HF, h1, [], 0.3); wallX(g, CB, PART, nz(-HALFDOOR), CZ1, HF, h1, [], 0.3);
+    for (const s of [1, -1]) {
+      box2(g, 'compBoard', SCREEN, PART + 0.15, HF + 7.1, h1, nz(s * (HALFDOOR - 0.15)), nz(s * (HALFDOOR + 0.15)));    // over each door
+      leaf(g, frameP(V(SCREEN + 0.4, HF, nz(s * (HALFDOOR - 0.2))), V(0, 0, s), Y, V(-1, 0, 0)), 2.5, 7.0, { cols: 1, rows: 2 });      // its leaf, folded back on the screen
+      // the wells, their walls and the flights down, nine risers to a landing in the dark (the entrance below is not drawn)
+      const za = nz(s * 4.55), zb = s > 0 ? CZ0 : CZ1;
+      wallX(g, PL, WX0, Math.min(za, zb), Math.max(za, zb), -9.4, HF, [], 0.2); wallZ(g, PL, za, WX0, CX1, -9.4, HF, [], 0.2);
+      for (let k = 0; k < 9; k++) box2(g, 'woodMid', FX0, CX1, HF - (k + 1) * 0.68 - 0.6, HF - (k + 1) * 0.68, nz(s * (4.65 + k * 0.9)), nz(s * (4.65 + (k + 1) * 0.9)));
+      up(g, 'vinyl', WX0, CX1, Math.min(za, zb), Math.max(za, zb), -9.3);
+      balustrade(g, V(WX0, HF, nz(s * 4.55)), V(WX0, HF, nz(s * (s > 0 ? 15.8 : 19.5))), 2.8);
+    }
+    // the north stair: three risers north, three east round the corner, thirteen south along the front wall (19 of 6 1/4 in.)
+    const xw = (PART + -3.9) / 2, ww = -3.9 - PART;
+    flight(g, 'woodDark', xw, nz(14.3), 0, -1, ww, 3, NR, 0.9, HF);
+    box2(g, 'woodDark', PART, -3.9, HF, HF + 3 * NR, nz(16.1), CZ0);
+    ramps.push({ flat: true, r: [PART, -3.9, CZ0, nz(16.1)], y0: HF + 3 * NR });
+    flight(g, 'woodDark', -3.9, (CZ0 + nz(16.1)) / 2, 1, 0, nz(16.1) - CZ0, 3, NR, 0.9, HF + 3 * NR);
+    box2(g, 'woodDark', -2.1, CX1, HF + 6 * NR - 0.6, HF + 6 * NR, nz(16.1), CZ0);
+    ramps.push({ flat: true, r: [-2.1, CX1, CZ0, nz(16.1)], y0: HF + 6 * NR });
+    flight(g, 'woodDark', CX1 - 1.65, nz(16.1), 0, 1, 3.3, 13, NR, 0.86, HF + 6 * NR, { solid: false });
+    balustrade(g, V(CX1 - 3.3, HF + 6 * NR, nz(16.1)), V(CX1 - 3.3, BAL.lob, nz(5.8)), 2.8);
+    // the turret's stair: ten risers south, a half landing, ten back north to the lobby; lined in plaster
+    flight(g, 'woodDark', TUR.x0 + 1.4, nz(-18.3), 0, 1, 2.8, 10, TR, 0.7, HF);
+    box2(g, 'woodDark', TUR.x0, TUR.x1, HF + 10 * TR - 0.5, HF + 10 * TR, nz(-24.6), TUR.z1);
+    ramps.push({ flat: true, r: [TUR.x0, TUR.x1, nz(-24.6), TUR.z1], y0: HF + 10 * TR });
+    flight(g, 'woodDark', TUR.x1 - 1.4, nz(-24.6), 0, -1, 2.8, 10, TR, 0.7, HF + 10 * TR, { solid: false });
+    {
+      const zi = CZ1, ho = [];
+      wallZ(g, PL, TUR.z1 + 0.1, TUR.x0, TUR.x1, HF, 13.3, ho, 0.2);
+      wallX(g, PL, TUR.x0 - 0.1, zi, TUR.z1, HF, 13.3, ho, 0.2); wallX(g, PL, TUR.x1 + 0.1, zi, TUR.z1, HF, 13.3, ho, 0.2);
+      down(g, 'ceil', TUR.x0, TUR.x1, zi, TUR.z1, 13.3); up(fl, 'vinyl', TUR.x0, TUR.x1, zi, TUR.z1, HF);
+      balustrade(g, V(TUR.mid, HF + 2 * TR, nz(-19.5)), V(TUR.mid, HF + 10 * TR, nz(-24.6)), 2.6);
+    }
+    skirt(g, PART + 0.15, CZ1 - 0.06, TUR.x0, CZ1 - 0.06, HF, 0, -1);
   }
-  // the balcony
+  // ---- the balcony (sheets 7, 14): the lobby's wood floor and the two rooms beside the seating block, one floor with openings for the
+  // stairs; the block between "PANELED WOOD PARTITIONS", canted in front, with three steps up into it at two places
   {
-    const g = IN('balcony'), fl = IN('floors');
-    const zN = CZ0 + 3.2 + 8 * 0.92;                                       // the lobby begins where the stair arrives
-    fl.box('floorWood', [-4.8, BAL.lob - 1.0, CZ0], [CX1, BAL.lob, CZ1]);
-    // the middle steps up from the lobby to the top tier, between the paneled partitions (sheet 14)
-    const n = Math.round((BAL.top - BAL.lob) / 0.72), rr = (BAL.top - BAL.lob) / n;
-    flight(fl, 'floorWood', -4.8, CZC, -1, 0, 16, n + 1, rr, (BAL.back + 2.5 - -4.8) / -n, BAL.lob);
-    fl.box('floorWood', [BAL.back, BAL.top - 1.0, CZ0], [BAL.back + 2.5, BAL.top, CZ1]);
-    for (const s of [1, -1]) {                                              // the paneled partitions either side of the steps
-      const za = s > 0 ? CZC + 8 : CZ0, zb = s > 0 ? CZ1 : CZC - 8;
-      g.box('compBoard', [BAL.back + 2.5, BAL.lob, za], [-4.8, BAL.top + 3.0, zb]);
+    const g = IN('balcony'), fl = IN('floors'), xr = BAL.tierX(3)[0];               // the rooms' front partition
+    const holeN = [[CX1 - 3.3, CZ0 + 0.01], [CX1 - 0.01, CZ0 + 0.01], [CX1 - 0.01, nz(5.8)], [CX1 - 3.3, nz(5.8)]];
+    const holeN2 = [[-6.0, CZ0 + 0.01], [CX1 - 3.32, CZ0 + 0.01], [CX1 - 3.32, nz(16.1)], [-6.0, nz(16.1)]];
+    const holeS = [[TUR.x0, nz(-18.3)], [TUR.x1, nz(-18.3)], [TUR.x1, CZ1 - 0.01], [TUR.x0, CZ1 - 0.01]];
+    slab(fl, { front: 'ceil', back: 'floorWood', side: 'woodDark', hole: 'woodDark' }, PLAN, [[xr, CZ0], [CX1, CZ0], [CX1, CZ1], [xr, CZ1]], { w0: BAL.lob - 0.9, w1: BAL.lob, holes: [holeN.concat([]), holeN2, holeS] });
+    balustrade(g, V(CX1 - 3.4, BAL.lob, nz(5.8)), V(CX1 - 3.4, BAL.lob, nz(16)), 2.8); balustrade(g, V(-6.1, BAL.lob, nz(16)), V(CX1 - 3.4, BAL.lob, nz(16)), 2.8);
+    balustrade(g, V(TUR.x0, BAL.lob, nz(-18.2)), V(TUR.mid, BAL.lob, nz(-18.2)), 2.8);
+    // the tiers: four between the partitions, five the full width
+    for (let i = 0; i < BAL.n; i++) {
+      const [xa, xb] = BAL.tierX(i), y = BAL.tierY(i), za = i < 4 ? nz(8) : CZ0, zb = i < 4 ? nz(-8) : CZ1;
+      box2(fl, 'floorWood', xa, xb, i < 4 ? BAL.lob : y - 0.9, y, za, zb);
+      ramps.push({ flat: true, r: [xa - 0.4, xb + 0.4, za, zb], y0: y });
+      // seats (GUESS: the plan says only "WOOD SEATING STEPS"), an aisle in the middle and one along each wall
+      for (let k = 0; k < 9; k++) for (const s of [1, -1]) { const o = 2.2 + k * 1.75; if (o < (i < 4 ? 6.8 : 17)) seatAt(IN('seats'), xa + 0.35, y, nz(s * o)); }
     }
-    for (let i = 0; i < BAL.tiers; i++) {
-      const [xa, xb] = BAL.tierX(i), y = BAL.tierY(i);
-      fl.box('floorWood', [xa, y - 0.8, CZ0], [xb, y, CZ1]);
-      ramps.push({ flat: true, r: [xa, xb, CZ0, CZ1], y0: y });
-      for (let z = CZ0 + 2.6; z < CZ1 - 2.0; z += 1.75) {                // seats on each tier, an aisle at each wall
-        if (Math.abs(z - CZC) < 1.2) continue;
-        fl.box('seat', [xa + 0.3, y + 1.35, z - 0.78], [xa + 1.6, y + 1.6, z + 0.78]);
-        fl.box('seat', [xa + 1.4, y + 1.6, z - 0.78], [xa + 1.6, y + 3.4, z + 0.78]);
-      }
-    }
-    ramps.push({ flat: true, r: [BAL.back, BAL.back + 2.5, CZ0, CZ1], y0: BAL.top });
-    ramps.push({ flat: true, r: [-4.8, CX1, zN, CZ1], y0: BAL.lob });
-    // in 1976 the lobby under the great window was a laboratory (PHOTO 19, 20: benches along the window, instruments): a
-    // bench along the front wall and one along the partition (their places GUESS)
-    for (const [xa, xb, za, zb] of [[CX1 - 2.4, CX1, zN + 1.0, CZ1 - 1.0], [-4.6, -2.6, CZC + 8.6, CZ1 - 1.0]]) {
-      g.box('woodDark', [xa, BAL.lob + 2.8, za], [xb, BAL.lob + 3.0, zb]);
-      g.box('woodMid', [xa + 0.15, BAL.lob, za + 0.2], [xb - 0.15, BAL.lob + 2.8, zb - 0.2]);
-    }
-    for (const z of [168.5, 175.0, 181.5]) g.box('seatFrame', [CX1 - 2.0, BAL.lob + 3.0, z - 0.9], [CX1 - 0.6, BAL.lob + 4.6, z + 0.9]);
-    // the soffit under the tiers, and the paneled front (the rail)
-    const yF = BAL.tierY(BAL.tiers - 1);
-    g.quad('ceil', [V(BAL.front, yF - 0.8, CZ0), V(BAL.front, yF - 0.8, CZ1), V(PART, BAL.lob - 1.0, CZ1), V(PART, BAL.lob - 1.0, CZ0)], [[0, 0], [40, 0], [40, 18], [0, 18]], V(-0.1, -1, 0).normalize());
-    slab(g, { front: 'woodDark' }, frameP(V(BAL.front - 0.4, 0, CZ0), V(0, 0, 1), Y, V(1, 0, 0)), rect(0, CZ1 - CZ0, yF - 1.4, yF + 2.8), { w0: 0, w1: 0.4, recesses: Array.from({ length: 12 }, (_, i) => ({ poly: rect(0.6 + i * 3.32, 3.6 + i * 3.32, yF - 0.6, yF + 2.2), depth: 0.08 })) });
+    for (const [oa, ob] of [[2.5, 6.2], [-7.8, -4.2]]) flight(fl, 'floorWood', BAL.back + 1.3, nz((oa + ob) / 2), -1, 0, ob - oa, 3, 1.9 / 3, 0.62, BAL.lob);
+    const ph = BAL.top + 3.0, panel = (P, L) => slab(g, { front: 'woodMid' }, P, rect(0, L, BAL.lob, ph), { w0: -0.12, w1: 0.12, recesses: Array.from({ length: Math.max(1, Math.round(L / 2.4)) }, (_, i, a) => { const n = Math.max(1, Math.round(L / 2.4)), p = L / n; void a; return { poly: rect(i * p + 0.3, (i + 1) * p - 0.3, BAL.lob + 0.4, ph - 0.4), depth: 0.05 }; }) });
+    const run = (xa, oa, xb, ob) => { const A = V(xa, 0, nz(oa)), d = V(xb, 0, nz(ob)).sub(A), L = d.length(); d.normalize(); panel(frameP(A, d, Y, V(-d.z, 0, d.x)), L); };
+    for (const s of [1, -1]) { run(BAL.back, s * 8, -12.4, s * 8); run(-12.4, s * 8, xr, s * 10); run(xr, s * 10, xr, s * 20); }
+    run(BAL.back, 6.2, BAL.back, 8); run(BAL.back, 2.5, BAL.back, -4.2);
+    // the soffit under the five long tiers, and the paneled front (the rail)
+    const yF = BAL.tierY(BAL.n - 1);
+    g.quad('ceil', [V(BAL.front, yF - 0.95, CZ0), V(BAL.front, yF - 0.95, CZ1), V(xr, BAL.lob - 0.92, CZ1), V(xr, BAL.lob - 0.92, CZ0)], [[0, 0], [40, 0], [40, 13], [0, 13]], V(-0.1, -1, 0).normalize());
+    slab(g, { front: 'woodMid' }, frameP(V(BAL.front - 0.5, 0, CZ0), V(0, 0, 1), Y, V(1, 0, 0)), rect(0, CZ1 - CZ0, yF - 1.4, yF + 2.8), { w0: 0, w1: 0.5, recesses: Array.from({ length: 12 }, (_, i) => ({ poly: rect(0.6 + i * 3.32, 3.6 + i * 3.32, yF - 0.6, yF + 2.2), depth: 0.08 })) });
   }
 
   // ======================================================== rooms for walking (canStand) and the way between them (via)
@@ -711,9 +830,9 @@ export function buildInterior(K) {
     ['hall', XR, XF, -ZH, ZH, F1], ['corr', XA, XW, -ZE - 1.6, ZE + 1.6, F1], ['arch', XW - 0.2, XR + 0.2, -8, 8, F1],
     ['m101', XR, XF, ZH1, ZE, F1], ['m113', XR, XF, -ZE, -ZH1, F1], ['m106', LX0, LX1, 11, ZE, F1], ['m107', LX0, LX1, -ZE, -11, F1],
     ['tower', TW.x0, TW.x1 + 2.8, -TW.z + ST.w, TW.z - ST.w, F1], ['arcS', XA, XW, ZE, 150.71, F1], ['arcN', XA, XW, -150.5, -ZE, F1],
-    ['chall', stageEdge(CZC + 20), PART, CZ0, CZ1, HF], ['cfront', PART, CX1, CZ0 + 0.2, CZ1, HF],
-    ['cstage', CX0, PRO - 0.8, CZ0, CZ1, STAGE], ['cfore', PRO, -83.5, CZ0, CZ1, STAGE],
-    ['clob', -4.8, CX1, CZ0 + 3.2 + 8 * 0.92, CZ1, BAL.lob],
+    ['chall', PRO, PART, CZ0, CZ1, HF], ['cfront', SCREEN, CX1, CZ0, CZ1, HF],
+    ['cstage', CX0, PRO - 0.8, CZ0, CZ1, STAGE], ['cfore', PRO, -83.0, nz(12.8), nz(-12.8), STAGE],
+    ['clob', BAL.back, CX1, CZ0, CZ1, BAL.lob], ['clob', BAL.tierX(3)[0], CX1, CZ0, nz(8), BAL.lob], ['clob', BAL.tierX(3)[0], CX1, nz(-8), CZ1, BAL.lob],   // the lobby and the rooms beside the seats
     ['r204', XA, XF, -ZE, ZE, F2], ['plat', XF - 6.0, 3.0, -9.5, 9.5, F2 + 1.42], ['t2', ST.land + 4 * ST.t, TW.x1 + 2.8, -TW.z, TW.z, F2],
     ['tower', ST.foot - 0.1, TW.x1 + 2.8, -TW.z, TW.z, F1],                 // the floor before the flights' feet
   ];
@@ -721,8 +840,8 @@ export function buildInterior(K) {
   const doorways = [
     [XW - 1.0, XR + 1.0, -8.2, 8.2, F1], [-46.4, -42.6, -8.2, 8.2, F1], [-46.4, -42.6, 17.9, 22.9, F1], [-46.4, -42.6, -23.3, -18.3, F1],
     [-42.2, -30.3, ZE - 0.6, ZE + 2.2, F1], [-42.2, -30.3, -ZE - 2.2, -ZE + 0.6, F1], [-46.4, -42.6, -2.3, 2.3, F2],
-    [-39.4, -35.2, 150.0, 152.9, F1], [PART - 0.6, PART + 0.8, 163.6, 168.6, HF], [PART - 0.6, PART + 0.8, 176.0, 181.0, HF],
-    [-92, -89.4, CZC - 11.5, CZC + 11.5, STAGE],
+    [-39.4, -35.2, 150.0, 152.9, F1], [SCREEN + 0.5, PART - 0.3, nz(9.4), nz(7.6), HF], [SCREEN + 0.5, PART - 0.3, nz(-7.6), nz(-9.4), HF],
+    [-92, -89.4, CZC - 10.2, CZC + 10.2, STAGE],
     [XR + 8.9, XR + 13.4, ZH - 0.3, ZH1 + 0.6, F1], [XR + 8.9, XR + 13.4, -ZH1 - 0.6, -ZH + 0.3, F1],
   ];
   const inA = (a, x, z, m = 0.4) => x > a[1] + m && x < a[2] - m && z > a[3] + m && z < a[4] - m;
@@ -730,14 +849,17 @@ export function buildInterior(K) {
     let best = null;
     for (const r of ramps) {
       let sy = null;
-      if (r.flat) { if (x > r.r[0] + 0.2 && x < r.r[1] - 0.2 && z > r.r[2] + 0.2 && z < r.r[3] - 0.2) sy = r.y0; } else sy = rampY(r, x, z);
+      if (r.slope) { if (x > r.r[0] + 0.3 && x < r.r[1] - 0.3 && z > r.r[2] && z < r.r[3] + 0.3) sy = r.ya + (r.yb - r.ya) * Math.min(1, Math.max(0, (z - r.za) / (r.r[3] - r.za))); } else if (r.flat) { if (x > r.r[0] + 0.2 && x < r.r[1] - 0.2 && z > r.r[2] + 0.2 && z < r.r[3] - 0.2) sy = r.y0; } else sy = rampY(r, x, z);
       if (sy !== null && Math.abs(sy - y) < 2.2 && (best === null || Math.abs(sy - y) < Math.abs(best - y))) best = sy;
     }
     if (best !== null) return best;
     for (const a of areas) if (Math.abs(a[5] - y) < 2.4 && inA(a, x, z)) {
-      if (a[0] === 'chall' && x < stageEdge(z) + 0.3) continue;
+      const o = Math.abs(z - CZC);
+      if (a[0] === 'chall' && ((o < 17 && x < stageEdge(z) + 0.4) || (o < 9 && x > SCREEN - 0.5))) continue;
       if (a[0] === 'cfore' && x > stageEdge(z) - 0.3) continue;
-      if (a[0] === 'cfront' && x > -0.9 && Math.abs(z - CZC) < 8.4) continue;   // the stair well
+      if (a[0] === 'cstage' && x < -98.2 && z < nz(11.6)) continue;                       // the stair down behind the curtain
+      if (a[0] === 'cfront' && ((o > 4.2 && x > WX0 - 0.4) || (o > 8.1 && x < PART + 0.5))) continue;   // the wells; the hall's side of the partition
+      if (a[0] === 'clob' && ((x < -12 && o < 10.5) || (x > CX1 - 3.8 && z < nz(5.9)) || (x > -6.2 && z < nz(15.6)) || (x > TUR.x0 - 0.2 && z > nz(x > TUR.mid ? -18.4 : -17.8)))) continue;   // the stairs
       return a[5];
     }
     for (const [a, b, c, d, fy] of doorways) if (x > a && x < b && z > c && z < d && Math.abs(fy - y) < 2.4) return fy;
@@ -747,29 +869,31 @@ export function buildInterior(K) {
   const links = [
     ['hall', 'arch', XR - 0.2, 0], ['arch', 'corr', XW - 0.8, 0], ['hall', 'm101', XR + 11.2, ZH + 0.8], ['hall', 'm113', XR + 11.2, -ZH - 0.8],
     ['corr', 'm106', -44.2, 20.4], ['corr', 'm107', -44.2, -20.8], ['corr', 'tower', -44.6, 0], ['corr', 'arcS', -36.3, ZE + 0.8], ['corr', 'arcN', -36.3, -ZE - 0.8],
-    ['arcS', 'chall', -37.3, CZ0 + 1.0, 'steps'], ['chall', 'cfront', PART, 166.1], ['r204', 'plat', XF - 6.5, 0], ['t2', 'r204', -44.6, 0],
+    ['arcS', 'chall', -37.3, CZ0 + 1.0, 'steps'], ['chall', 'cfront', 0, 0, 'screen'], ['r204', 'plat', XF - 6.5, 0], ['t2', 'r204', -44.6, 0],
     ['tower', 't2', 0, 0, 'stair'], ['cfront', 'clob', 0, 0, 'cstair'], ['chall', 'cfore', 0, 0, 'stage'],
     ['cfore', 'cstage', PRO - 0.4, CZC],
   ];
   const { r: SR, t: STt } = ST;
   const paths = {
     stair: [[-46.8, F1, 7.2], [ST.land + 0.3, SR * 14, 7.2], [-62.8, SR * 14, 6.6], [-62.8, SR * 16, 2.6], [-60.6, SR * 16, 0], [ST.land + 4 * STt + 1.6, F2, 0]],
-    steps: [[-37.3, F1, CZ0 - 1.0], [-37.3, F1, CZ0 + 1.2], [-37.3, HF, CZ0 + 6.6]],
-    cstair: [[-7.0, HF, CZ0 + 1.6], [0.8, HF + (BAL.lob - HF) / 2, CZ0 + 1.6], [CX1 - 1.6, HF + (BAL.lob - HF) / 2, CZ0 + 4.2], [CX1 - 1.6, BAL.lob, zNfix()], [-2, BAL.lob, CZ0 + 13]],
-    stage: [[-80.4, HF, CZC + 15], [-86.8, STAGE, CZC + 15], [-88.2, STAGE, CZC + 10]],
+    steps: [[-37.3, F1, CZ0 - 1.0], [-37.3, F1, CZ0], [-37.3, HF, CZ0 + 8.6], [-37.3, HF, nz(10.3)]],
+    screen: [[-14, HF, nz(10.3)], [-9.0, HF, nz(10.3)], [-9.0, HF, nz(7.4)], [-6.0, HF, nz(6.0)]],
+    cstair: [[-5.6, HF, nz(13.4)], [-5.6, HF + 3 * NR, nz(17.8)], [CX1 - 1.65, HF + 6 * NR, nz(17.8)], [CX1 - 1.65, BAL.lob, nz(5.2)], [-1.6, BAL.lob, nz(3)]],
+    stage: [[-80, HF, nz(18.2)], [PRO + 1.6, HF, nz(18.2)], [PRO + 1.6, STAGE, nz(12.2)], [-88.2, STAGE, nz(7)]],
   };
-  function zNfix() { return CZ0 + 3.2 + 8 * 0.92 + 0.5; }
   const centres = {};
   for (const a of areas) centres[a[0]] = [(a[1] + a[2]) / 2, (a[3] + a[4]) / 2, a[5]];
-  centres.chall = [-50, CZC, HF];
+  centres.chall = [-50, nz(10.3), HF];                                          // the north aisle
+  centres.cfront = [-5.6, CZC, HF];
+  centres.clob = [-1.6, nz(3), BAL.lob];
   centres.tower = [-55, 0, F1];
   centres.cfore = [-88.2, CZC, STAGE];
   const roomOf = (x, z, fy) => {
     let id = null, bd = Infinity;
     for (const a of areas) if (inA(a, x, z, -0.6) && Math.abs(a[5] - fy) < 3.2) { const d = Math.abs(a[5] - fy); if (d < bd) { bd = d; id = a[0]; } }
     if (!id && x > TW.x0 - 0.5 && x < TW.x1 + 3 && Math.abs(z) < TW.z + 0.5) id = fy > 12.5 ? 't2' : 'tower';
-    if (!id && x > PART && x < CX1 + 0.5 && z > CZ0 - 0.5 && z < CZ1 + 0.5) id = fy > HF + 4 ? 'clob' : 'cfront';
-    if (!id && x > PART - 30 && x < PART && z > CZ0 && z < CZ1 && fy > HF + 6) id = 'clob';
+    if (!id && x > SCREEN && x < CX1 + 0.5 && z > CZ0 - 0.5 && z < CZ1 + 0.5) id = fy > HF + 4 ? 'clob' : 'cfront';
+    if (!id && x > PART - 30 && x < PART && z > CZ0 && z < CZ1 && fy > HF + 6) id = 'clob';                 // the seats: up from the lobby
     return id;
   };
   const via = (a, b, eye) => {
