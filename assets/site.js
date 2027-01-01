@@ -65,9 +65,9 @@
   window.addEventListener('afterprint', function () { var d = tile(); if (d) d.open = false; m.open = was; if (was && had) had.open = true; });
 })();
 
-// Curated Content row: Back/Next, loops, auto-advances every 15 s.
-// Auto-advance pauses while the pointer or keyboard focus is in the row, when the Pause button is pressed,
-// when the tab is hidden, and never starts for visitors who ask their device to reduce motion.
+// Curated Content row: Back/Next, loops, auto-advances every 22.5 s.
+// Auto-advance waits until the row is on the screen (owner, 2026-12-31), and pauses while the pointer or keyboard focus is
+// in the row, when the Pause button is pressed, when the tab is hidden, and never starts for visitors who ask their device to reduce motion.
 (function () {
   var box = document.querySelector('.curated');
   if (!box) return;
@@ -81,6 +81,7 @@
   var ICON_PLAY = '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M4 2.2v11.6c0 .6.6.9 1.1.6l9-5.8c.5-.3.5-.9 0-1.2l-9-5.8C4.6 1.3 4 1.6 4 2.2z" fill="currentColor"/></svg>';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var i = 0, timer = null, hovering = false, focused = false, paused = reduce;
+  var inView = !('IntersectionObserver' in window);
 
   function show(n) {
     i = (n + slides.length) % slides.length;
@@ -115,7 +116,7 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHead);
   function restart() {
     clearTimeout(timer);
-    if (!paused && !hovering && !focused && !document.hidden) timer = setTimeout(function () { show(i + 1); }, DELAY);
+    if (inView && !paused && !hovering && !focused && !document.hidden) timer = setTimeout(function () { show(i + 1); }, DELAY);
   }
   function setPaused(p) {
     paused = p;
@@ -125,26 +126,39 @@
     pauseBtn.title = p ? 'Play' : 'Pause';
     restart();
   }
-  box.querySelector('.curated-prev').addEventListener('click', function () { show(i - 1); });
-  box.querySelector('.curated-next').addEventListener('click', function () { show(i + 1); });
-  pauseBtn.addEventListener('click', function () { setPaused(!paused); });
+  // A visitor who picks a slide (arrows, arrow keys or a swipe) stays on it: the show pauses, and the button turns to Play
+  // (owner, 2026-12-31). Before, it stopped without saying so.
+  function pick(n) { show(n); setPaused(true); }
+  box.querySelector('.curated-prev').addEventListener('click', function () { pick(i - 1); });
+  box.querySelector('.curated-next').addEventListener('click', function () { pick(i + 1); });
+  pauseBtn.addEventListener('click', function () { if (paused) focused = false; setPaused(!paused); });
   box.addEventListener('mouseenter', function () { hovering = true; restart(); });
   box.addEventListener('mouseleave', function () { hovering = false; restart(); });
   box.addEventListener('focusin', function () { focused = true; restart(); });
   box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) { focused = false; restart(); } });
   document.addEventListener('visibilitychange', restart);
   box.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowLeft') show(i - 1);
-    if (e.key === 'ArrowRight') show(i + 1);
+    if (e.key === 'ArrowLeft') pick(i - 1);
+    if (e.key === 'ArrowRight') pick(i + 1);
   });
-  var x0 = null;
-  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  // A swipe has to go mostly sideways: a scroll up or down that drifts doesn't change the slide, nor does a two-finger zoom
+  var x0 = null, y0 = 0;
+  box.addEventListener('touchstart', function (e) {
+    x0 = e.touches.length > 1 ? null : e.touches[0].clientX; y0 = e.touches[0].clientY;
+  }, { passive: true });
+  box.addEventListener('touchcancel', function () { x0 = null; });
   box.addEventListener('touchend', function (e) {
     if (x0 === null) return;
-    var dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 50) show(dx < 0 ? i + 1 : i - 1);
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) pick(dx < 0 ? i + 1 : i - 1);
     x0 = null;
   });
+  // On the screen: half the box, or, where the box is taller than the screen, half the screen
+  if (!inView) new IntersectionObserver(function (es) {
+    var e = es[es.length - 1], screen = e.rootBounds ? e.rootBounds.height : window.innerHeight;
+    var now = e.intersectionRatio >= .5 || e.intersectionRect.height >= screen / 2;
+    if (now !== inView) { inView = now; restart(); }
+  }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] }).observe(box);
   fitHead();   // also fills in the first slide's heading and Explore link on load
   setPaused(reduce);
 })();

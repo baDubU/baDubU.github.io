@@ -387,6 +387,9 @@ const RICK = { x: 80, z: 10 };                     // the rick, in the barn lot 
 // young trees left out so the hemlock by the creek at the cornfield's east end (-146, 53) stands alone, seen from the
 // field or across it (owner, 2026-11-23)
 const LEFT_OUT = [[-134, 48], [-96, 50]];
+// that hemlock, its boughs over the stream so that it seemed to stand in the water: set back midway between the stream
+// and the field's fence, and a little smaller (2026-12-31)
+const LONE = { x: -146, z: 53, back: 4, size: 0.8 };
 // the road Smith cut to the cabin on the morning of December 10, 1806 (WILLIAMS p. 74): from the bowed shrubs before
 // the door, south-west down the open way to the creek, across it and up the far slope (its line GUESS)
 const ROAD = [[-1.6, 13.5], [-4, 24], [-12, 38], [-24, 52], [-36, 64], [-48, 78], [-62, 95], [-82, 120], [-106, 148], [-134, 178], [-162, 206]];
@@ -593,6 +596,9 @@ function logPiece(g, p0, p1, r0, r1, key = 'barkTree', sides = 10) {
     g.addBuffer(key === 'fireLog' ? 'fireLog' : 'end', new THREE.CircleGeometry(r, sides), new THREE.Matrix4().compose(p, q, new THREE.Vector3(1, 1, 1)));
   }
 }
+// How much deeper than a foot the trunks go: on the steep slopes the ground falls away by more than a foot across a big
+// trunk, so that its cut-off end could show on the downhill side (2026-12-31).
+const ROOTED = 1.6;
 // girdled: the ring of bark cut away that winter; dead: a girdled tree years later (grey, no fine twigs)
 export function bareTree(g, x, y, z, h, rand, { girdled = false, dead = false } = {}) {
   const bark = dead ? 'snag' : 'barkTree';
@@ -605,7 +611,8 @@ export function bareTree(g, x, y, z, h, rand, { girdled = false, dead = false } 
     pts.push(pts[pts.length - 1].clone().addScaledVector(dir, h * f));
   }
   const radii = [R * 1.15, R * 0.8, R * 0.5, R * 0.3];
-  for (let i = 0; i < 3; i++) segment(g, bark, pts[i], pts[i + 1], radii[i], radii[i + 1], i ? 5 : 7);
+  const foot = pts[0].clone().lerp(pts[1], -ROOTED / (h * 0.34));   // the trunk carried on down into the slope
+  for (let i = 0; i < 3; i++) segment(g, bark, i ? pts[i] : foot, pts[i + 1], radii[i], radii[i + 1], i ? 5 : 7);
   const along = (k) => {                                     // a point at height fraction k up the trunk
     const t = Math.min(0.999, Math.max(0, k / 0.8)) * 3, i = Math.floor(t);
     return pts[i].clone().lerp(pts[i + 1], t - i);
@@ -657,7 +664,7 @@ function spray(g, p, dir, size, rand) {
   void rand;
 }
 function hemlock(g, x, y, z, h, rand, snow) {
-  segment(g, 'barkTree', V(x, y - 1, z), V(x, y + h * 0.3, z), 0.5 + h * 0.008, 0.35, 6);
+  segment(g, 'barkTree', V(x, y - 1 - ROOTED, z), V(x, y + h * 0.3, z), 0.5 + h * 0.008, 0.35, 6);
   const n = 9;
   for (let k = 0; k < n; k++) {
     const yk = y + h * (0.12 + 0.82 * k / n), rk = h * 0.21 * (1 - k / (n + 1)) + 1.2, hk = h * 0.22;
@@ -742,7 +749,7 @@ export function buildSetting(M, T, { D, root, lots }) {                 // lots:
     if (rand() < 0.14) continue;                                                            // gaps
     if (r > CLEAR0 && r < 160 && rand() < 0.32 && !inWay(x + 7, z + 6)) {                  // a young tree beside it
       const xs = x + 7 + rand() * 3, zs = z + 6 + rand() * 3;
-      const alone = LEFT_OUT.some(([ax, az]) => Math.hypot(xs - ax, zs - az) < 3);   // drawn aside, so the other trees stay put
+      const alone = LEFT_OUT.some(([ax, az]) => Math.hypot(xs - ax, zs - az) < 3) || Math.abs(zzOf(xs, zs) - creekZ(xs)) < 7;   // drawn aside (none in the stream), so the other trees stay put
       const g = alone ? new Geo() : r < CLEAR1 ? ring : farmCleared(xs, zs) ? woodsF : woods;
       bareTree(g, xs, hollowY(xs, zs), zs, 14 + rand() * 14, rand);
     }
@@ -758,7 +765,8 @@ export function buildSetting(M, T, { D, root, lots }) {                 // lots:
       if (rand() < 0.6) segment(saplings, 'barkTree', V(x + 6, y - 0.5, z + 4), V(x + 6.4, y + 8 + rand() * 6, z + 4.3), 0.16, 0.04, 4);
     } else if (r < 160) {
       const g = cleared ? woodsF : woods;
-      if (isHemlock) hemlock(g, x, y, z, h * 0.85, rand, true); else bareTree(g, x, y, z, h, rand);
+      const lone = isHemlock && Math.hypot(x - LONE.x, z - LONE.z) < 3, zt = lone ? z - LONE.back : z;
+      if (isHemlock) hemlock(g, x, lone ? hollowY(x, zt) : y, zt, h * 0.85 * (lone ? LONE.size : 1), rand, true); else bareTree(g, x, y, z, h, rand);
     } else card(cleared ? cardsF : cards, x, y, z, h, isHemlock ? 3 : Math.floor(rand() * 3), rand);
   }
   // that winter's work: poles trimmed and piled for fencing, the brush heaped, a felled trunk (WILLIAMS p. 75)
@@ -792,6 +800,17 @@ export function buildSetting(M, T, { D, root, lots }) {                 // lots:
   {
     const { x, z } = CORNER, y = hollowY(x, z), cr = seeded(67);
     const { pts, radii } = bareTree(corner, x, y, z, 78, cr);
+    // its foot, flaring out into low ridges of root that follow the slope all round: without it the bare trunk, cut aslant
+    // by so steep a slope, seemed to hang above it (2026-12-31)
+    const flare = feetUV(new THREE.CylinderGeometry(1, 1, 1, 48, 10, true), Math.PI * radii[0] * 2.6, 3.2), fp = flare.attributes.position, turn = cr() * 6.28;
+    for (let i = 0; i < fp.count; i++) {
+      const t = 0.5 - fp.getY(i), a = Math.atan2(fp.getZ(i), fp.getX(i));          // t: 0 at the top, 1 under the ground
+      const ridge = 0.5 + 0.5 * Math.cos(6 * a + turn + 0.9 * Math.sin(2 * a + turn)), out = t * t * (0.45 + 1.5 * ridge * ridge * t);
+      const d = radii[0] * (0.78 + 0.2 * t) + out, X = x + Math.cos(a) * d, Z = z + Math.sin(a) * d;
+      fp.setXYZ(i, X, groundMeshY(X, Z) + 3 * (1 - t) ** 1.5 - 0.35 * t, Z);
+    }
+    flare.computeVertexNormals();
+    corner.addBuffer('barkTree', flare, new THREE.Matrix4());
     const n = V(12 - x, 0, 22 - z).normalize(), a0 = Math.atan2(n.z, n.x), seg = pts[1].clone().sub(pts[0]);
     for (const hy of [3.9, 4.6, 5.3]) {                          // each notch a band round the trunk's near side
       const f = (y + hy - pts[0].y) / seg.y, c = pts[0].clone().addScaledVector(seg, f), rr = radii[0] + (radii[1] - radii[0]) * f + 0.02;

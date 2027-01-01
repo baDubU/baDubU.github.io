@@ -85,7 +85,7 @@
   // Word and Work) are written into the page only when it is first opened (the 'toggle' listener below)
   function scans(r) { return r.nj.toLocaleString('en-US') + ' ' + (r.nj === 1 ? r.un.replace(/s$/, '') : r.un); }
   function journalRow(r, opts) {
-    var who = P[r.ps], bits = [esc(r.yr), esc(scans(r)), r.tx ? 'Text' : ''], by = opts.card ? byLine(r, opts.card) : byText(r);
+    var who = P[r.ps], bits = [esc(r.yr), esc(scans(r)), r.tx && r.un !== 'texts' ? 'Text' : ''], by = opts.card ? byLine(r, opts.card) : byText(r);
     if (!opts.card && !opts.journals && kind === 'all') bits.push('<span class="lb-tag">Journal</span>');
     var lead = opts.card ? '' : (opts.journals ? '' : '<span class="au-when">' + esc(when(r) || '—') + '</span>') + faces(who, 'small');
     var head = opts.card ? '<span class="au-sumline"><span class="au-t">' + esc(r.t) + '</span>' + side(bits) + '</span>' +

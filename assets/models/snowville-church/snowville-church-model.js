@@ -142,7 +142,7 @@ export function build(T) {
   const REAR = { u: 25.5, half: 1.6, head: 7.0 };                                                        // the way to the rear rooms: today only (NR: no door there before); its place GUESS
   const wall = (P, len, poly, holes, inner = true) => {
     slab(G('m_walls'), { front: 'siding', back: 'sheath', side: 'siding', hole: 'trim' }, P, poly, { holes, w0: 0, w1: 0.07, uv: lap });
-    slab(G('walls (print)'), { front: 'siding' }, P, poly, { holes, w0: 0.07, w1: t - 0.06 });
+    slab(G('m_walls (print)'), { front: 'siding' }, P, poly, { holes, w0: 0.07, w1: t - 0.06 });
     if (inner) slab(G('m_plaster'), { front: 'plaster', back: 'plaster', side: 'plaster' }, P, rect(t, len - t, 0, D.ceiling), { holes: holes.map((h) => rect(h[0][0], h[1][0], Math.max(0.001, h[0][1]), h[2][1])), w0: t - 0.06, w1: t, front: false });
   };
   const fh = S2.flatMap((s) => [rect(HW + s * dr.x - dr.half, HW + s * dr.x + dr.half, 0, dr.head), rect(HW + s * wn.x - wn.half, HW + s * wn.x + wn.half, wn.v0, wn.v1)]);
@@ -154,7 +154,7 @@ export function build(T) {
   {                                                                                                      // the front: pilasters, entablature, a pediment filled with flush boards (NR, FIT)
     const g = G('m_trim');
     slab(G('m_walls'), { front: 'flush', back: 'sheath', side: 'flush' }, F.P, [[0, D.soffit], [F.L, D.soffit], [F.L, under(HW)], [HW, under(0)], [0, under(HW)]], { w0: 0.02, w1: 0.1 });
-    slab(G('walls (print)'), { front: 'flush' }, F.P, [[0, D.soffit], [F.L, D.soffit], [F.L, under(HW)], [HW, under(0)], [0, under(HW)]], { w0: 0.1, w1: t - 0.06 });
+    slab(G('m_walls (print)'), { front: 'flush' }, F.P, [[0, D.soffit], [F.L, D.soffit], [F.L, under(HW)], [HW, under(0)], [0, under(HW)]], { w0: 0.1, w1: t - 0.06 });
     for (const s of S2) {
       const e = HW + s * HW, i = HW + s * (HW - D.pil);
       bar(g, F.P, i, e + s * 0.1, D.foot, D.frieze, -0.13, 0.02); bar(g, F.P, i - s * 0.08, e + s * 0.2, D.frieze - 0.42, D.frieze - 0.3, -0.2, 0.02); bar(g, F.P, i - s * 0.13, e + s * 0.26, D.frieze - 0.14, D.frieze, -0.27, 0.02);
@@ -258,7 +258,7 @@ export function build(T) {
 
   // ================ floors, ceilings, the pulpit wall
   slab(G('m_floor'), { front: 'under', back: 'floor', side: 'floor' }, PLAN, rect(-IX + 0.01, IX - 0.01, IZ + 0.01, UZ - 0.01), { w0: -0.12, w1: 0, front: false });
-  slab(G('floor (print)'), { front: 'floor' }, PLAN, rect(-IX - 0.1, IX + 0.1, IZ - 0.1, UZ + 0.1), { w0: -3.2, w1: -0.12 });
+  slab(G('m_floor (print)'), { front: 'floor' }, PLAN, rect(-IX - 0.1, IX + 0.1, IZ - 0.1, UZ + 0.1), { w0: -3.2, w1: -0.12 });
   for (const [k, m] of [['now', 'ceilNow'], ['old', 'ceilOld']]) slab(G('r_ceiling@' + k), { front: m, back: 'under' }, PLAN, rect(-IX, IX, IZ, UZ), { w0: D.ceiling, w1: D.ceiling + 0.1 });
   const W = { P: frameP(V(0, 0, HZ), V(1, 0, 0), Y, V(0, 0, -1)) }, nd = D.inner, ud = D.upper;          // w = 0 the hall's side, 0.5 the room's
   slab(G('m_plaster'), { front: 'plaster', hole: 'trim' }, W.P, rect(-IX, IX, 0, D.ceiling), { holes: S2.flatMap((s) => [rect(s * nd.x - nd.half, s * nd.x + nd.half, 0.001, nd.head), rect(s * ud.x - ud.half, s * ud.x + ud.half, ud.sill, ud.head)]), w0: 0, w1: D.pw.t });
@@ -295,7 +295,7 @@ export function build(T) {
     g.beam('trim', V(s * (x0 - 0.1), yt(x0 - 0.1) + 0.05, z), V(s * (xe + 0.05), yt(xe) + 0.05, z), 0.24, 0.12); g.beam('trim', V(s * xe, Math.max(yt(xe), y9 - 0.9) + 0.05, z), V(s * xe, n * RISE + 2.95, -zt - 0.4), 0.24, 0.12); g.beam('trim', V(s * xe, n * RISE + 2.95, -zt - 0.4), V(s * xe, n * RISE + 2.95, HZ), 0.24, 0.12);
     bx('trim', x0 - 0.28, x0 + 0.02, 0, 3.25, z - 0.15, z + 0.15);
     const cz = HZ + 2.3; for (const [a, b, c0, c1] of [[-1.3, -1.12, 0, 6.2], [1.12, 1.3, 0, 6.2], [-1.12, 1.12, 6.02, 6.2]]) box(g, 'trim', s * (xe - 0.06), s * (xe - 0.12), c0, c1, cz + a, cz + b); box(g, 'pewW', s * (xe - 0.06), s * (xe - 0.09), 0.05, 6.02, cz - 1.12, cz + 1.12);   // the closet door: GUESS
-    slab(G('stair (print)'), { front: 'boardW' }, PA, [[x0, 0], [xe, 0], [xe, 6 * RISE - 0.1], [x0, RISE - 0.1]], { w0: 0, w1: UZ - z }); slab(G('stair (print)'), { front: 'boardW' }, PC, [[-UZ, 0], [-HZ, 0], [-HZ, n * RISE - 0.1], [zt, n * RISE - 0.1], [-UZ, 6 * RISE]], { w0: 0, w1: IX - xe });
+    slab(G('m_stair (print)'), { front: 'boardW' }, PA, [[x0, 0], [xe, 0], [xe, 6 * RISE - 0.1], [x0, RISE - 0.1]], { w0: 0, w1: UZ - z }); slab(G('m_stair (print)'), { front: 'boardW' }, PC, [[-UZ, 0], [-HZ, 0], [-HZ, n * RISE - 0.1], [zt, n * RISE - 0.1], [-UZ, 6 * RISE]], { w0: 0, w1: IX - xe });
   }
 
   // ================ the gallery on three sides: its front is a cornice running right round; floors and undersides slope (NR, IN)
@@ -304,7 +304,7 @@ export function build(T) {
     const g = G('m_gallery'), a = G0.x + 0.05, z = G0.z - 0.05, dn = 0.5, UP = V(0, 1, 0), q = (k, p, off, N) => g.quad(k, p.map(([x, zz]) => V(x, galY(x, zz) + off, zz)), p, N);
     const shapes = [...S2.map((s) => [[s * a, PZ], [s * IX, PZ], [s * IX, IZ], [s * a, z]]), [[-a, z], [a, z], [IX, IZ], [-IX, IZ]]];
     for (const p of shapes) { q('galFloor', p, 0, UP); q('plaster', p, -dn, V(0, -1, 0)); }
-    const pr = G('gallery (print)'), solid = (pts) => { for (const [A, B2, C, E] of pts) pr.quad('galFloor', [A, B2, C, E], [[0, 0], [1, 0], [1, 1], [0, 1]], B2.clone().sub(A).cross(C.clone().sub(A)).normalize()); };
+    const pr = G('m_gallery (print)'), solid = (pts) => { for (const [A, B2, C, E] of pts) pr.quad('galFloor', [A, B2, C, E], [[0, 0], [1, 0], [1, 1], [0, 1]], B2.clone().sub(A).cross(C.clone().sub(A)).normalize()); };
     const top = (x, zz) => V(x, galY(x, zz) - 0.01, zz), low = (x, zz) => V(x, galY(x, zz) - dn + 0.01, zz);
     for (const p of shapes) { const A = area2(p) > 0 ? p : p.slice().reverse(), e = A.length; solid([[...A].reverse().map(([x, zz]) => top(x, zz)), A.map(([x, zz]) => low(x, zz)), ...A.map((v, i) => { const w = A[(i + 1) % e]; return [low(...w), low(...v), top(...v), top(...w)]; })]); }
     // the front, as steps of one cornice: [from y, to y, how far out toward the room, key]
