@@ -73,8 +73,8 @@
   "name": "Greek Corner Ionic",
   "left": "gold/11_Greek_Corner_Ionic_LEFT.webp",
   "right": "gold/11_Greek_Corner_Ionic_RIGHT.webp",
-  "inset": 0.059,
-  "ink": 95
+  "inset": 0.058,
+  "ink": 111
  },
  {
   "name": "Scamozzi Ionic",
@@ -143,36 +143,36 @@
   "name": "Egyptian Open Papyrus",
   "left": "gold/21_Egyptian_Open_Papyrus_LEFT.webp",
   "right": "gold/21_Egyptian_Open_Papyrus_RIGHT.webp",
-  "inset": 0.064,
-  "ink": 94
+  "inset": 0.06,
+  "ink": 101
  },
  {
   "name": "Egyptian Open Lotus",
   "left": "gold/22_Egyptian_Open_Lotus_LEFT.webp",
   "right": "gold/22_Egyptian_Open_Lotus_RIGHT.webp",
-  "inset": 0.184,
-  "ink": 99
+  "inset": 0.181,
+  "ink": 118
  },
  {
   "name": "Egyptian Palmiform",
   "left": "gold/23_egyptian_palmiform_LEFT.webp",
   "right": "gold/23_egyptian_palmiform_RIGHT.webp",
-  "inset": 0.108,
-  "ink": 98
+  "inset": 0.106,
+  "ink": 125
  },
  {
   "name": "Egyptian Tent Pole",
   "left": "gold/24_egyptian_tent_pole_LEFT.webp",
   "right": "gold/24_egyptian_tent_pole_RIGHT.webp",
-  "inset": 0.209,
-  "ink": 98
+  "inset": 0.208,
+  "ink": 121
  },
  {
   "name": "Egyptian Composite Floral",
   "left": "gold/25_egyptian_composite_floral_LEFT.webp",
   "right": "gold/25_egyptian_composite_floral_RIGHT.webp",
-  "inset": 0.069,
-  "ink": 97
+  "inset": 0.067,
+  "ink": 122
  },
  {
   "name": "Romanesque Cushion",
@@ -206,8 +206,8 @@
   "name": "Serlian Doric",
   "left": "gold/30_Serlian_Doric_LEFT.webp",
   "right": "gold/30_Serlian_Doric_RIGHT.webp",
-  "inset": 0.101,
-  "ink": 96
+  "inset": 0.098,
+  "ink": 118
  },
  {
   "name": "Baroque Solomonic",
@@ -220,8 +220,8 @@
   "name": "American Greek Revival Ionic",
   "left": "gold/32_American_Greek_Revival_Ionic_LEFT.webp",
   "right": "gold/32_American_Greek_Revival_Ionic_RIGHT.webp",
-  "inset": 0.164,
-  "ink": 91
+  "inset": 0.163,
+  "ink": 113
  },
  {
   "name": "Spiral Fluted",

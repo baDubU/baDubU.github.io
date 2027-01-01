@@ -338,6 +338,12 @@ main { padding: 24px 16px 56px; overflow-wrap: break-word; }   /* a web address 
 .pm-line { display: block; color: var(--muted); font-size: .85em; font-style: italic; line-height: 1.45; margin-top: 2px; }
 .content .pdf-mentions .pm-search { margin: 10px 0 0; text-align: left; }
 .pm-search a { display: inline-block; min-height: 24px; }
+/* "In the Old Papers" (tools/paper_mentions.py, I-224): the whole section opens from its heading, then each paper from its name */
+.paper-mentions .om-all > summary h2 { display: inline; }
+.om-paper { margin: 6px 0; }
+.om-years { list-style: none; }
+.om-years li { margin: 4px 0; }
+.om-years a { display: inline-block; min-height: 24px; }
 .dist { color: var(--muted); font-size: .85em; white-space: nowrap; }
 /* "Quotes" on a biography (tools/site_quotes.py, C-16): the bank's quotes by or about this person, after the owner's text
    and above Audio & Video and Nearby graves; each one a card like the Quotes page's */
@@ -2976,6 +2982,163 @@ div.mm-card .mm-meta a { position: relative; z-index: 1; color: inherit; text-de
   .home-cols { margin: 24px 0 0 !important; }   /* the quote's portraits stand above their panel: clear of the line over them */
   /* buttons, but not the ones that are words of a table's heading or a list */
   main .btn, main button:not(:is(th, li) > button) { display: none !important; }
+}
+
+/* ---------- feature articles (.ft): a large quotation, a timeline whose dates go to their places in the article, a
+   night panel and fold-out notes. First used by Pay-Per-Pew (_articles/pay-per-pew.htm, 2026-12-31). Colours are the
+   style's own, but for the night panel, which is dark in every style. */
+.content .ft h2 { font-size: clamp(1.4rem, 2.6vw, 1.75rem); margin: 2em 0 .6em; clear: both; }
+.content .ft h3 { font-size: 1.25rem; margin: 1.8em 0 .6em; }
+.ft [id] { scroll-margin-top: 20px; }
+@media (prefers-reduced-motion: no-preference) { html:has(.ft) { scroll-behavior: smooth; } }
+.content .ft .ft-sub { font-size: 1.15em; font-style: italic; color: var(--muted); margin-bottom: 1.4em; }
+.content .ft figure { margin: 2em 0; text-align: center; }
+.content .ft figure img { display: block; margin: 0 auto; }
+.content .ft .ft-hero { margin-top: 0; }
+.content .ft .ft-hero img { width: 100%; }
+.content .ft figcaption { font-size: 15px; line-height: 1.45; color: var(--muted); margin: 10px auto 0; max-width: 44em; }
+.content .ft .ft-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 2em 0; align-items: start; }
+.content .ft .ft-pair figure { margin: 0; }
+.content .ft .ft-pair img { width: 100%; height: 400px; object-fit: contain; }
+.content .ft .ft-first::first-letter { float: left; font-family: var(--font-head); font-size: 3.4em; line-height: .82; padding: .06em .05em 0 0; color: var(--accent); }
+/* quotations: the plain ones, and the two or three large ones */
+.content .ft .ft-q { margin: 1.4em 0 1.6em; padding: 2px 0 2px 1.3em; border-left: 3px solid var(--accent); color: var(--ink); font-size: 1em; }
+.content .ft .ft-q p { margin: 0 0 .6em; }
+.content .ft .ft-cite { font-size: 16px; line-height: 1.45; color: var(--muted); margin: 0; }
+.content .ft .ft-big { margin: 2.2em auto; padding: 1.3em 6%; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; color: var(--ink); font-size: 1em; }
+.content .ft .ft-big p:first-child { font-family: var(--font-head); font-size: clamp(1.35rem, 3vw, 1.95rem); line-height: 1.35; margin: 0 0 .55em; text-wrap: balance; }
+.content .ft .ft-end p:first-child { font-size: clamp(1.15rem, 2.1vw, 1.4rem); line-height: 1.55; text-wrap: pretty; }
+/* centred in Harbinger too, which justifies every paragraph */
+.content .ft :is(.ft-big p, .ft-verse, .ft-verse + .ft-cite, .ft-time-h) { text-align: center !important; hyphens: manual !important; }
+/* the timeline: one line in rows of five, dates on it; two to a row on a small screen */
+.ft-time { margin: 2.4em 0; }
+.content .ft .ft-time-h { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; text-align: center; margin: 0 0 1.1em; }
+.ft-time-h span { display: block; font: 400 15px/1.5 var(--font-ui); color: var(--muted); }
+.content .ft .ft-time ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 22px; }
+.content .ft .ft-time li { margin: 0; padding: 0; border-top: 2px solid var(--rule); }
+.ft-time a { display: block; position: relative; height: 100%; padding: 14px 14px 8px 0; font: 15px/1.4 var(--font-ui); color: var(--ink); text-decoration: none; }
+.ft-time a::before { content: ""; position: absolute; top: -8px; left: 0; width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; background: var(--surface); border: 3px solid var(--accent); }
+.ft-time b { display: block; font: 700 1.35rem/1.25 var(--font-head); color: var(--accent); }
+.ft-time a:is(:hover, :focus-visible) { color: var(--link-hover); text-decoration: underline; }
+.ft-time a:is(:hover, :focus-visible)::before { background: var(--accent); }
+/* the night panel */
+.ft-night { margin: 2.4em 0; padding: 26px clamp(18px, 5%, 48px) 24px; background: #171c29; color: #f1e9d8; border: 1px solid #6d5a35; border-radius: var(--radius); }
+.ft-lamps { display: block; margin: 0 auto 4px; }
+.content .ft .ft-night h3 { color: #f1e9d8; text-align: center; margin: 0 0 .5em; }
+.content .ft .ft-night .ft-verse { font-family: var(--font-head); font-size: clamp(1.35rem, 3vw, 1.9rem); line-height: 1.3; font-style: italic; text-align: center; color: #ffdf94; margin: 0 0 .2em; }
+.content .ft .ft-night .ft-cite { color: #cfc5b0; }
+.content .ft .ft-night .ft-verse + .ft-cite { text-align: center; margin-bottom: 1.4em; }
+.content .ft .ft-night .ft-q { color: #f1e9d8; border-left-color: #d9b26a; }
+.content .ft .ft-night a { color: #ffdf94; }
+.content .ft .ft-night a:hover { color: #fff; }
+.content .ft .ft-night .ft-clip { float: right; width: 236px; margin: 6px 0 14px 32px; }
+.content .ft .ft-night .ft-clip figcaption { color: #cfc5b0; }
+.ft-night::after { content: ""; display: block; clear: both; }
+.content .ft .ft-night > p:last-child { margin-bottom: 0; }
+/* fold-out notes, and a list of verses */
+.content .ft .ft-note { margin: 1.4em 0; padding: 0 18px; border: 1px solid var(--rule); border-radius: var(--radius); background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+.ft-note summary { cursor: pointer; padding: 11px 0; font-family: var(--font-head); font-weight: 700; }
+.content .ft .ft-night .ft-note { clear: both; margin: 1.4em 0 0; background: none; border-color: #6d5a35; }
+.ft-night .ft-note summary { color: #ffdf94; }
+.content .ft .ft-works p { font-size: 16px; line-height: 1.5; margin: 0 0 .6em; padding-left: 1.6em; text-indent: -1.6em; }
+.content .ft .ft-verses { display: table; width: 100%; margin: 1.6em 0; border-collapse: collapse; }
+.content .ft .ft-verses :is(th, td) { padding: 11px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; line-height: 1.5; }
+.content .ft .ft-verses th { width: 1%; padding-right: 22px; white-space: nowrap; font-family: var(--font-head); font-weight: 700; }
+/* a church's pews as a seating chart, colored by price, light to dark; its colors are its own, so it reads the same in every style */
+.content .ft .ft-plan { padding: 20px; border: 1px solid var(--rule); border-radius: 14px; background: var(--surface); }
+.content .ft .ft-plan table { display: table; width: min(100%, 500px); margin: 0 auto; border-collapse: separate; border-spacing: 4px; table-layout: fixed; }
+.content .ft .ft-plan td { height: 27px; padding: 0; border: 0; border-radius: 5px; text-align: center; vertical-align: middle; font: 600 13px/1 var(--font-ui); color: #231a10; box-shadow: inset 0 0 0 1px #8a7350, inset 0 -5px 0 rgba(60, 35, 5, .28); }
+.content .ft .ft-plan .ft-front td { height: 66px; border-radius: 5px; box-shadow: inset 0 0 0 1px #8a7350, inset 5px 0 0 rgba(60, 35, 5, .28); }
+.content .ft .ft-plan .ft-front .ft-pulpit ~ td { box-shadow: inset 0 0 0 1px #8a7350, inset -5px 0 0 rgba(60, 35, 5, .28); }
+.content .ft .ft-plan .ft-front .ft-pulpit { width: 20%; border-radius: 6px 6px 34px 34px; background: #2b2118; color: #f8edd3; box-shadow: inset 0 0 0 1px #8a7350; letter-spacing: .04em; }
+.content .ft .ft-plan .ft-rail { height: 26px; border-radius: 0; box-shadow: none; border-bottom: 2px solid var(--rule); color: var(--muted); font-weight: 400; }
+.content .ft .ft-plan .ft-aisle { height: auto; border-radius: 0; box-shadow: none; color: var(--muted); font-weight: 400; letter-spacing: .12em; }
+.ft-aisle span { writing-mode: vertical-rl; }
+.content .ft .ft-plan td.p0 { background: none; color: var(--muted); box-shadow: none; outline: 1px dashed var(--rule); outline-offset: -1px; }
+.content .ft .ft-plan .p1 { background: #f8edd3; }
+.content .ft .ft-plan .p2 { background: #ebcf95; }
+.content .ft .ft-plan .p3 { background: #d6a656; }
+.content .ft .ft-plan .p4 { background: #915a1c; color: #fff; }
+.content .ft .ft-plan .p5 { background: #552f0c; color: #fff; }
+.content .ft .ft-key { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 6px; margin: 0 0 18px; padding: 0; font: 15px/1.3 var(--font-ui); color: var(--ink); }
+.content .ft .ft-key li { margin: 0; }
+.ft-key i { display: inline-block; width: 15px; height: 15px; margin-right: 7px; border: 1px solid #8a7350; border-radius: 50%; vertical-align: -2px; }
+.content .ft .ft-key button { min-height: 44px; margin: 0; padding: 5px 14px; border: 1px solid var(--rule); border-radius: 10px; background: none; box-shadow: none; color: var(--ink); font: inherit; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.content .ft .ft-key button:is(:hover, :focus-visible) { border-color: var(--ink); }
+.content .ft .ft-key button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 700; }
+.ft-key small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); }
+.content .ft .ft-buyers { list-style: none; margin: 0 0 1em; padding: 0; columns: 3 210px; font: 15px/1.6 var(--font-ui); }
+.content .ft .ft-buyers li { margin: 0; break-inside: avoid; }
+/* places and dates: the record on the left, its years on a line at the right */
+.content .ft .ft-places { display: table; width: 100%; margin: 0 0 1em; border-collapse: collapse; }
+.content .ft .ft-places :is(th, td) { padding: 8px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; font-weight: 400; line-height: 1.4; }
+.content .ft .ft-places td { width: 330px; padding-left: 18px; }
+.content .ft .ft-places thead th { font: 15px/1.4 var(--font-ui); color: var(--muted); }
+.ft-places th a { font-weight: 700; }
+.ft-places th span { margin-left: 8px; }
+.content .ft .ft-places small { display: block; font-size: 15px; color: var(--muted); }
+.ft-places svg { display: block; max-width: 100%; height: auto; overflow: visible; fill: var(--accent); }
+.ft-places text { font: 13px var(--font-ui); fill: var(--muted); }
+.ft-places .ft-grid { fill: none; stroke: var(--rule); }
+.content .ft .ft-tall img { width: min(100%, 400px); }
+/* the chart with pew-plan.js: each pew a button, and a card beside it (on a phone, one that stays in view under it) */
+.content .ft .ft-plan-live { display: grid; grid-template-columns: minmax(0, 500px) minmax(220px, 280px); justify-content: center; gap: 28px; align-items: start; }
+.content .ft .ft-plan td button { display: block; width: 100%; height: 100%; min-height: 27px; margin: 0; padding: 0; border: 0; border-radius: inherit; background: none; box-shadow: none; color: inherit; font: inherit; letter-spacing: 0; text-transform: none; cursor: pointer; }
+.content .ft .ft-plan .ft-front td button { min-height: 66px; }
+.content .ft .ft-plan td button:is(:hover, :focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; }
+.content .ft .ft-plan td button[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 1px; }
+.content .ft .ft-plan td.ft-off { opacity: .16; }
+.content .ft .ft-pew-side { position: sticky; top: 90px; text-align: left; }
+.content .ft .ft-pew-side p { margin: 0; text-align: left; font: 16px/1.45 var(--font-ui); color: var(--ink); }
+.content .ft .ft-pew-side .ft-pew-hint { margin-bottom: 10px; font-size: 15px; color: var(--muted); }
+.content .ft .ft-pew { min-height: 190px; padding: 14px 16px 16px; border: 1px solid var(--rule); border-top: 8px solid var(--rule); border-radius: 10px; background: var(--surface); }
+.content .ft .ft-pew-p1 { border-top-color: #e3cf9f; }
+.content .ft .ft-pew-p2 { border-top-color: #ebcf95; }
+.content .ft .ft-pew-p3 { border-top-color: #d6a656; }
+.content .ft .ft-pew-p4 { border-top-color: #915a1c; }
+.content .ft .ft-pew-p5 { border-top-color: #552f0c; }
+.content .ft .ft-pew-where { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; margin: 0 0 10px; padding: 0 0 10px; border-bottom: 1px solid var(--rule); }
+.content .ft .ft-pew-where :is(dt, dd) { margin: 0; padding: 0; font: 16px/1.35 var(--font-ui); color: var(--ink); }
+.content .ft .ft-pew-where dt { font-size: 14px; color: var(--muted); }
+.content .ft .ft-pew-where dd { font-weight: 700; }
+.content .ft .ft-pew-side .ft-pew-price { font: 700 1.8rem/1.3 var(--font-head); }
+.content .ft .ft-pew-side .ft-pew-later { font-size: 15px; }
+@media (max-width: 960px) {
+  .content .ft .ft-plan { padding: 12px 6px; }
+  .content .ft .ft-plan table { border-spacing: 2px; }
+  .content .ft .ft-plan .ft-front .ft-pulpit { width: 16%; }
+  .content .ft .ft-plan .ft-front button { writing-mode: vertical-rl; }
+  .content .ft .ft-plan-live { display: block; }   /* not a grid: the card stays in view for the length of the chart */
+  .content .ft .ft-pew-side { top: auto; bottom: 0; z-index: 2; max-width: 500px; margin: 10px auto 0; background: var(--surface); }
+  .content .ft .ft-pew-side .ft-pew-hint { display: none; }
+  .content .ft .ft-pew { min-height: 168px; padding: 10px 12px; }
+  .content .ft .ft-pew-side .ft-pew-price { font-size: 1.4rem; }
+}
+.content .ft .ft-see { margin-top: 2em; font-size: 16px; }
+@media (max-width: 800px) {
+  .content .ft .ft-night .ft-clip { float: none; width: min(236px, 80%); margin: 0 auto 18px; }
+  .content .ft .ft-time ol { grid-template-columns: 1fr 1fr; }
+  .content .ft .ft-pair { grid-template-columns: 1fr; }
+  .content .ft .ft-pair img { height: auto; max-height: 460px; }
+}
+@media (max-width: 600px) {   /* the reference above its verse, so the verse has the whole width */
+  /* the timeline as one line to swipe, so the story starts sooner */
+  .content .ft .ft-time ol { display: flex; overflow-x: auto; padding: 8px 0 10px; }
+  .content .ft .ft-time li { flex: 0 0 41%; }
+  .content .ft .ft-places :is(tbody, tr, th, td) { display: block; width: auto; }
+  .content .ft .ft-places thead { display: none; }
+  .content .ft .ft-places th { padding: 10px 0 6px; border-bottom: 0; }
+  .content .ft .ft-places td { width: auto; padding: 0 0 12px; }
+  .content .ft .ft-verses :is(tbody, tr, th, td) { display: block; width: auto; }
+  .content .ft .ft-verses th { padding: 12px 0 2px; border-bottom: 0; }
+  .content .ft .ft-verses td { padding: 0 0 12px; }
+}
+@media print {
+  .ft-time { display: none; }
+  .ft-night { background: none; color: #000; border-color: #888; }
+  .content .ft .ft-night :is(h3, .ft-verse, .ft-cite, .ft-q, a, summary) { color: #000; }
+  .ft-lamps { display: none; }
+  .ft-note::details-content { content-visibility: visible; block-size: auto; }
 }
 
 /* The beta site only (tools/publish_beta.py): the BETA label left of the style menu, white with bold black letters

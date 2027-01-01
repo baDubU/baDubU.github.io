@@ -248,8 +248,12 @@
 
   // Journals: as the Journals page lists them, each once (Scott Harp's five, then the old papers in plain text, T-58)
   function renderJournals(items) {
-    return { html: '<ul class="au-recs lb-journals">' + items.slice().sort(function (a, b) { return a.o - b.o; })
-      .map(function (r) { return journalRow(r, { journals: true }); }).join('') + '</ul>', groups: [] };
+    function part(old) {
+      var mine = items.filter(function (r) { return !!r.tx === old; }).sort(function (a, b) { return a.o - b.o; });
+      return !mine.length ? '' : (old ? '<h2 class="pp-group" id="g-old-papers">Old Papers</h2><p class="au-hint">Plain-text copies, read from scans by computer. Oldest first.</p>' : '') +
+        '<ul class="au-recs lb-journals">' + mine.map(function (r) { return journalRow(r, { journals: true }); }).join('') + '</ul>';
+    }
+    return { html: part(false) + part(true), groups: [] };
   }
 
   function sortKey(r) { return P[r.ps].g ? 'zzz' + P[r.ps].k : P[r.ps].k; }

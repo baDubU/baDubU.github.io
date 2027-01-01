@@ -58,8 +58,100 @@
 .rn-list .rn-subj{margin:0}
 .rn-body{white-space:pre-wrap;overflow-wrap:anywhere;margin:.5rem 0 .25rem 1rem;padding-left:.75rem;border-left:3px solid var(--rule)}
 </style><h1>Release Notes</h1>
-<p class="rn-intro">Every change to the remodel, newest first, from the project's commit history: 2,393 commits over 44 days. Click a note to read the full commit message. Merges (where one line of work was joined to another) are marked. This page is in the preview on localhost and on the beta site; the real site will not have it.</p>
-<section class="panel rn-day" id="d2026-12-31"><h2>Thursday, December 31, 2026 <span class="rn-count">· 35 commits</span></h2><ol class="rn-list">
+<p class="rn-intro">Every change to the remodel, newest first, from the project's commit history: 2,431 commits over 44 days. Click a note to read the full commit message. Merges (where one line of work was joined to another) are marked. This page is in the preview on localhost and on the beta site; the real site will not have it.</p>
+<section class="panel rn-day" id="d2026-12-31"><h2>Thursday, December 31, 2026 <span class="rn-count">· 73 commits</span></h2><ol class="rn-list">
+<li><p class="rn-meta"><time datetime="2026-12-31T17:36:15-06:00">5:36 PM</time> · Build 2431 · <code>319e4165</code></p><p class="rn-subj"><span class="rn-area">Planning</span> Changes log for the merge of floating-weaving-trinket, piped-waddling-sunset and smooth-baking-scroll</p></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:34:09-06:00">5:34 PM</time> · Build 2430 · <code>79bf30a6</code> · <span class=rn-merge>merge</span></p><p class="rn-subj">Merge branch &#x27;worktree-piped-waddling-sunset&#x27;</p></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:34:00-06:00">5:34 PM</time> · Build 2424 · <code>5b8047af</code> · <span class=rn-merge>merge</span></p><details><summary>Merge branch &#x27;worktree-smooth-baking-scroll&#x27;</summary><div class="rn-body">Conflicts resolved, both sides kept:
+- I-221 was taken twice: main&#x27;s (Horse Hollow Cabin 3D) stays; the branch&#x27;s &quot;In the Old Papers&quot; on biographies is now I-224, in the lines the branch added
+- planning/CHANGES-FROM-ORIGINAL.md, At a glance: main&#x27;s 273 books and 92 articles, the branch&#x27;s thirteen old papers
+- planning/CHANGES-FROM-ORIGINAL.md: every entry from both sides; the old papers&#x27; entry in the branch&#x27;s newer wording, with main&#x27;s sentence on the Christian Standard</div></details></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:33:34-06:00">5:33 PM</time> · Build 2419 · <code>66d5e661</code> · <span class=rn-merge>merge</span></p><p class="rn-subj">Merge branch &#x27;main&#x27; into worktree-piped-waddling-sunset</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:32:24-06:00">5:32 PM</time> · Build 2366 · <code>c0bb23ef</code></p><p class="rn-subj"><span class="rn-area">In the Old Papers</span> A volume&#x27;s index pages are not quoted while there is a better page (I-221)</p></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:32:14-06:00">5:32 PM</time> · Build 2416 · <code>c6a4bf77</code> · <span class=rn-merge>merge</span></p><details><summary>Merge branch &#x27;worktree-floating-weaving-trinket&#x27;</summary><div class="rn-body">Conflicts resolved, both sides kept:
+- planning/CHANGES-FROM-ORIGINAL.md: Pay-Per-Pew&#x27;s entry in the branch&#x27;s newer wording, with main&#x27;s note on the later additions after it</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:30:26-06:00">5:30 PM</time> · Build 2365 · <code>b7b95d05</code></p><p class="rn-subj"><span class="rn-area">Biographies</span> &quot;In the Old Papers&quot;, a section that opens to the pages of the old papers that mention the person (I-221, owner)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:28:04-06:00">5:28 PM</time> · Build 2352 · <code>d6820656</code></p><p class="rn-subj"><span class="rn-area">Articles</span> Pay-Per-Pew gives Pendleton&#x27;s own reasoning, dates the Natchez journal to 1816 and sources the end of pew rents (C-26)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:19:03-06:00">5:19 PM</time> · Build 2414 · <code>6a8db925</code></p><p class="rn-subj"><span class="rn-area">Planning</span> Changes log for the merge of floating-weaving-trinket and reflective-hugging-cray</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:18:44-06:00">5:18 PM</time> · Build 2364 · <code>f10ffa85</code></p><p class="rn-subj"><span class="rn-area">Library</span> The Firm Foundation of 1913 and 1914 filed after all, marked rough (owner) (T-58)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:18:40-06:00">5:18 PM</time> · Build 2397 · <code>43b662a9</code></p><details><summary><span class="rn-area">Lamplight Study</span> Eight pairs of gold columns that looked like negatives are shaded properly</summary><div class="rn-body">Pairs 11, 21-25, 30 and 32 were dark-ink engravings only tinted gold, so the shadows glowed and the highlights were
+holes. make_columns.py (shade_gold) now lights them the right way round in the gold of the other pairs, clears the
+gaps between plant and shaft, and draws the undrawn half of Greek Corner Ionic&#x27;s shaft. The pictures are in
+derivatives/ (not in git): run .venv/bin/python tools/make_columns.py in the main checkout after the merge, then build.</div></details></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:18:11-06:00">5:18 PM</time> · Build 2413 · <code>7da996ec</code> · <span class=rn-merge>merge</span></p><details><summary>Merge branch &#x27;worktree-reflective-hugging-cray&#x27;</summary><div class="rn-body">Conflicts resolved, both sides kept:
+- planning/CHANGES-FROM-ORIGINAL.md: the entries and work-log lines of both sides
+- tools/publish_beta.py: the branch&#x27;s removal of, and check for, links to searches the beta site lacks (B-213); main&#x27;s Release Notes on the beta site (B-69), in place of the branch&#x27;s older code that took them off</div></details></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T17:17:22-06:00">5:17 PM</time> · Build 2406 · <code>8cf29069</code> · <span class=rn-merge>merge</span></p><details><summary>Merge branch &#x27;worktree-floating-weaving-trinket&#x27;</summary><div class="rn-body">Conflicts resolved, both sides kept:
+- content/site/_states/kentucky/smith,john.htm: both &quot;Webpage updated&quot; lines, 12.29.2026 and 12.31.2026
+- planning/BUGS-ENHANCEMENTS-IDEAS.md: T-58 kept beside the new C-45 to C-48; At a glance has main&#x27;s bug and error counts, and the backlog&#x27;s counted again from its table
+- planning/CHANGES-FROM-ORIGINAL.md: every entry and work-log line from both sides, two repeated lines once</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:17:06-06:00">5:17 PM</time> · Build 2363 · <code>84896488</code></p><p class="rn-subj"><span class="rn-area">Library</span> The filing audited against the papers&#x27; own pages; two misdated issues moved, five labels put right (T-58)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:14:15-06:00">5:14 PM</time> · Build 2351 · <code>3ca38a91</code></p><p class="rn-subj"><span class="rn-area">Articles</span> Pay-Per-Pew sets Cincinnati&#x27;s costly free-seat house against the case for selling pews (C-26)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:12:15-06:00">5:12 PM</time> · Build 2350 · <code>231477ba</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew&#x27;s timeline gains 1765, 1868, 1872 and 1943 (C-26)</summary><div class="rn-body">Pittsfield&#x27;s auction, McGarvey&#x27;s report of a New York church, the free seats at Cincinnati, and the end of the
+St. George&#x27;s pew tax; each goes to its place in the article (owner).</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:11:26-06:00">5:11 PM</time> · Build 2362 · <code>0d2dcc35</code></p><p class="rn-subj"><span class="rn-area">Library</span> All thirteen old papers filed, long volumes cut into parts, poor texts marked rough, corrections that last, one procedure (T-58)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:08:33-06:00">5:08 PM</time> · Build 2349 · <code>9018233e</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew weighs the free seats against James 2:3 (C-26)</summary><div class="rn-body">From the sixth outside review: the free-seat defense answered from James, Matthew 6 said plainly to be about giving
+to the needy, the eight pence called a tax and not a cost, and one question to the reader in the opening paragraph.
+The section on the brethren is now headed &quot;Did Churches Of Christ Rent Their Pews?&quot; (owner).</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T17:04:05-06:00">5:04 PM</time> · Build 2348 · <code>5eed7c09</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew reasons through James 2 and answers whether the brethren rented pews (C-26)</summary><div class="rn-body">From a second pass over the fifth outside review: questions on the wording of James 2, the case for selling pews put
+fairly, the two reports of 1867 and 1868 given first with their limits, and an ending that asks the reader where he
+will sit. The seating chart now says Pew 1, Pew 22 and Pew 78 (owner).</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T16:06:06-06:00">4:06 PM</time> · Build 2347 · <code>558dca1f</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew&#x27;s price map becomes a seating chart; James 2 set against the pew sale (C-26)</summary><div class="rn-body">The St. George&#x27;s plan is laid out like a modern seating chart: price buttons, pulpit and communion rail at the head,
+and a card with the pew&#x27;s place, price and buyer. Only what the 1849 plan records is shown.
+From the fifth outside review: common ground first on why pews were sold, 1 Corinthians 16 beside James 2, a shorter
+ending, &quot;Did The Brethren Rent Their Pews?&quot;, and no announcing of later sections.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T15:22:14-06:00">3:22 PM</time> · Build 2346 · <code>5b49b65e</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew&#x27;s price map moved near the top, with what the price bought (C-26)</summary><div class="rn-body">The price was paid once for ownership, with a yearly pew tax after the Civil War (St. George&#x27;s own history of its pews).
+The &quot;pews cost more, cost less&quot; line is off the map&#x27;s panel (owner).</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T15:17:30-06:00">3:17 PM</time> · Build 2345 · <code>8bb18d1c</code></p><p class="rn-subj"><span class="rn-area">Articles</span> Pay-Per-Pew&#x27;s opening paragraph reworded by the owner (C-26)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T15:14:42-06:00">3:14 PM</time> · Build 2344 · <code>4e567623</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew gets a pew-by-pew price map, new pictures and a more measured tone (C-26)</summary><div class="rn-body">- St. George&#x27;s, Fredericksburg, 1849: choose a pew to see its buyer and price, from the church&#x27;s own seating plan
+  (tools/demo_assets/pew-plan.js, added by page_shell.py only to a page that has a plan)
+- five more dates on the timeline, and a fold-out chart of sixteen places and their records
+- five public domain pictures: Walpole at the top, Alna, Newport, Richmond, and Millais&#x27;s My Second Sermon
+- new: seating before pews and the Exeter rule of 1287, Amey Jackson&#x27;s forfeited pew, the New York City church (1868),
+  and the free seats of the Central Christian Church, Cincinnati (1872)
+- the narration reworded in a measured tone; the quotations are unchanged</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T14:57:18-06:00">2:57 PM</time> · Build 2361 · <code>07604c92</code></p><p class="rn-subj"><span class="rn-area">Library filing report</span> A second look at how the old papers are filed and updated, proposed (T-58)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T14:54:50-06:00">2:54 PM</time> · Build 2360 · <code>3088b09d</code></p><p class="rn-subj"><span class="rn-area">Library run finished</span> All 1,189 files transcribed; why the Gospel Advocate&#x27;s weak years were not redone (T-58)</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T14:54:19-06:00">2:54 PM</time> · Build 2396 · <code>5736adca</code></p><p class="rn-subj"><span class="rn-area">Homepage</span> The Journals and PTP tour slides say what they open; Memoir of the Month blurbs through 2040 are whole sentences</p></li>
+<li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T14:51:14-06:00">2:51 PM</time> · Build 2395 · <code>1d116228</code> · <span class=rn-merge>merge</span></p><p class="rn-subj">Merge branch &#x27;main&#x27; into worktree-piped-waddling-sunset</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T14:35:41-06:00">2:35 PM</time> · Build 2389 · <code>44ea7b0c</code></p><details><summary><span class="rn-area">Beta site</span> No dead document-search links on the biographies (B-213)</summary><div class="rn-body">&quot;Search the journals and books for ...&quot; opened a search whose index the
+beta leaves out. The line comes off the beta&#x27;s biographies, addresses for
+searches it lacks search everything instead, and check fails on such links.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T14:30:21-06:00">2:30 PM</time> · Build 2343 · <code>47d5ff51</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew told as a story, with a timeline and new pictures (C-26)</summary><div class="rn-body">Rewritten in a plainer voice, from the owner&#x27;s notes and a reader&#x27;s review.
+It opens with the hog driver who was moved from seat to seat, sets
+James 2:1-4 near the top, and lets the quotations draw the conclusions.
+
+New: a timeline whose dates go to their places in the article; a panel on
+the Old North Church and the two lanterns of April 18, 1775; why churches
+sold pews; the pew opener and her tips, with Dickens&#x27;s Mrs. Miff; Hogarth&#x27;s
+engraving of 1747 at the top and the church from Gleason&#x27;s Pictorial, 1853.
+The layout is a set of styles (.ft) any article can use.
+
+Procedures: Scripture names its version after every reference, as in
+&quot;James 2:1 (ESV)&quot; (owner).</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:43:45-06:00">1:43 PM</time> · Build 2342 · <code>cd79221a</code></p><details><summary><span class="rn-area">Articles</span> Pay-Per-Pew, on buying and renting a seat in church (C-26)</summary><div class="rn-body">What a pew cost at the Old North Church and what &quot;LM&quot; (lawful money) meant; seating by rank; carved
+initials, pews left to heirs and the lawsuits over them, John Hancock&#x27;s among them; Campbell, Pendleton
+and Lipscomb against the custom; the verses on giving, and on giving in secret; where it lasted. Six free
+pictures. Listed on Articles, New Pages and the Library, and linked from six biographies.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:16:50-06:00">1:16 PM</time> · Build 2388 · <code>22973437</code></p><p class="rn-subj"><span class="rn-area">Journeys</span> The Hopsons&#x27; journey is now &quot;A Thousand Miles in a Carriage&quot;</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:14:28-06:00">1:14 PM</time> · Build 2387 · <code>8e90bc87</code></p><p class="rn-subj"><span class="rn-area">Journeys</span> David Crockett&#x27;s portrait on the Great Christian Wagon Train&#x27;s card</p></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:10:50-06:00">1:10 PM</time> · Build 2384 · <code>2df3538f</code></p><details><summary><span class="rn-area">Planning</span> A private library of books kept for quotes and research, not published on the site</summary><div class="rn-body">Seven to start, among them John T. Smithson III&#x27;s Tracing Our Steps (1998), kept out of The Library because it is in
+copyright. The list is planning/private-library.csv; tools/private_library.py makes a private page from it and finds words in
+the books. The site build never reads it, and the files stay out of git.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:09:54-06:00">1:09 PM</time> · Build 2386 · <code>0343f796</code></p><details><summary><span class="rn-area">Planning</span> The timeline preview starts contracted in both the Movement and Practice views (X-24)</summary><div class="rn-body">The ribbon sits at the left with everything folded; &quot;Spread the ribbon out&quot; opens the large ribbon to the right.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T13:03:12-06:00">1:03 PM</time> · Build 2385 · <code>fc70e231</code></p><details><summary><span class="rn-area">Planning</span> The timeline preview opens as a wide ribbon in the Living Oracles style, with the 1832 union told in full (X-24)</summary><div class="rn-body">- The lines start spread across the page and draw in to the left when a line, face, dot or era is chosen.
+- Buttons are Movement, Practice, + and -, in the style of the Journeys and the 3D models. Practice now folds by era.
+- The 1832 union at Lexington is the first entry at the length of a journey stop; its sources are in UNION-1832-SOURCES.md.
+- New on the list: scan the Denominations and Church History classes for timeline content (I-223).
+
+Still a private working page, not on the site.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T12:52:19-06:00">12:52 PM</time> · Build 2341 · <code>0b474ed6</code></p><details><summary><span class="rn-area">Planning</span> Four enhancements from the owner&#x27;s Church History PowerPoints (C-45 to C-48)</summary><div class="rn-body">With notes added to C-23, C-26, C-29, C-32 and C-37, and seven more slips for the correction sheet (C-43). Conclusions 1 to 3
+of C-45 are already on John Smith&#x27;s page and journey.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T12:52:12-06:00">12:52 PM</time> · Build 2340 · <code>3f75d2c0</code></p><details><summary><span class="rn-area">Biographies</span> &quot;Raccoon&quot; John Smith&#x27;s page and journey explain how he gave up Calvinism (C-45)</summary><div class="rn-body">A new section, &quot;Smith Searches The Scriptures, 1815-1822&quot; (the owner&#x27;s title): the fire, the sermon at Spencer&#x27;s Creek, and
+the word &quot;dead&quot;, in a short summary and then Williams&#x27;s own words (1870, pp. 90-147). The journey&#x27;s stop at Spencer&#x27;s Creek
+gains the same reasoning. The site has not been rebuilt since.</div></details></li>
+<li><p class="rn-meta"><time datetime="2026-12-31T12:35:13-06:00">12:35 PM</time> · Build 2384 · <code>4781299c</code></p><details><summary><span class="rn-area">Planning</span> A private working preview of the Restoration Movement timeline (X-24)</summary><div class="rn-body">One self-contained page, not on the site: the eras and lines of the owner&#x27;s plan as a ribbon of colored
+lines, a By movement / By practice switch, ready-made choices, and 57 draft entries with their sources.</div></details></li>
 <li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T12:21:29-06:00">12:21 PM</time> · Build 2393 · <code>3438bcae</code> · <span class=rn-merge>merge</span></p><details><summary>Merge branch &#x27;worktree-smooth-baking-scroll&#x27;</summary><div class="rn-body">Conflicts resolved, both sides kept:
 - planning/CHANGES-FROM-ORIGINAL.md, At a glance: main&#x27;s 273 books in The Library and the branch&#x27;s ten old papers</div></details></li>
 <li class=is-merge><p class="rn-meta"><time datetime="2026-12-31T12:20:02-06:00">12:20 PM</time> · Build 2391 · <code>c59f7c38</code> · <span class=rn-merge>merge</span></p><p class="rn-subj">Merge branch &#x27;worktree-reflective-hugging-cray&#x27;</p></li>
@@ -6023,7 +6115,7 @@ under About.</div></details></li>
 </ol></section>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <a class="build-mark" href="/release-notes.html" rel="nofollow" data-tip="Build 2393 · December 31, 2026 · 3438bcae" aria-label="Release Notes. Build 2393 · December 31, 2026 · 3438bcae"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></p></div>
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2026. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2026 Scott Harp. All rights reserved. <a class="build-mark" href="/release-notes.html" rel="nofollow" data-tip="Build 2431 · December 31, 2026 · 319e4165" aria-label="Release Notes. Build 2431 · December 31, 2026 · 319e4165"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></p></div>
 </footer>
 </body>
 </html>

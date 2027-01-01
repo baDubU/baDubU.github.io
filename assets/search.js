@@ -40,7 +40,7 @@
     pages: { all: ['web page', 'web pages'], people: ['person', 'people'], graves: ['grave', 'graves'],
       books: ['web page', 'web pages'], articles: ['web page', 'web pages'], media: ['recording', 'recordings'] },
     obits: { obits: ['obituary', 'obituaries'] },
-    papers: { papers: ['issue or volume', 'issues and volumes'] },
+    papers: { papers: ['text', 'texts'] },
     pdf: { journals: ['journal issue', 'journal issues'], books: ['book or lesson file', 'book and lesson files'] }
   };
   var URLKEY = { Born: 'born', Collection: 'coll', Decade: 'decade' };
@@ -52,7 +52,7 @@
   // older addresses: ?tab=pdf and ?kind=People
   var show = params.get('show') || (params.get('tab') === 'pdf' ? 'pdf' : params.get('kind') === 'People' ? 'people' : 'all');
   var st = {
-    q: params.get('q') || '', state: params.get('state') || '', show: SHOW[show] ? show : 'all',
+    q: params.get('q') || '', state: params.get('state') || '', show: SHOW[show] && !/^(pdf|obits|papers|journals)$/.test(show) ? show : 'all',
     order: /^(asc|desc)$/.test(params.get('sort') || '') ? params.get('sort') : '',
     f: { Born: params.get('born') || '', Collection: params.get('coll') || '', Decade: params.get('decade') || '' }
   };
