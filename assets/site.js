@@ -179,11 +179,12 @@
   function show(d) {
     var permalink = '<a href="/quotes.html#' + esc(d.i) + '" title="Open this quote on the Quotes page">Quotes</a>';
     var links = [];
-    if (d.u) links.push('<a href="' + esc(d.u) + '">Bio</a>');
+    if (d.u) links.push('<a href="' + esc(d.u) + '">' + (d.u.indexOf('/transcripts/') === 0 ? 'Transcript' : 'Bio') + '</a>');
+    if (d.l) links.push('<a href="' + esc(d.l) + '" title="The place: ' + esc(d.ln) + '">Location</a>');   // the place where the words were spoken
     if (d.w) links.push('<a href="' + esc(d.w) + '" rel="noopener">Wikipedia</a>');
     if (d.b) links.push('<a href="' + esc(d.b) + '">Book</a>');
     links.push(permalink);
-    links.push('<button type="button" class="tq-new" title="Another quote">Refresh</button>');   // Bio · Book · Quotes · Refresh
+    links.push('<button type="button" class="tq-new" title="Another quote">Refresh</button>');   // Bio · Location · Wikipedia · Book · Quotes · Refresh
     var src = d.src ? ', <cite>' + esc(d.src) + '</cite>' : '';
     body.innerHTML = '<blockquote class="tq-text"><p>' + esc(d.q) + '</p></blockquote>' +
       '<p class="tq-attrib">— ' + esc(d.s) + (d.y ? ' (' + esc(d.y) + ')' : '') +

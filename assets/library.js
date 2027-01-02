@@ -9,8 +9,8 @@
 // (p63 ...) are renumbered by each build, so a biography links by its own address instead. With &role=by only what the
 // person wrote, with &role=about only what others wrote about the person, recordings left out (the Writings and Books
 // About of a biography's "On This Site", tools/bio_icons.py, 2026-12-22).
-// Journals (2026-12-12): one row per journal, which opens to its issues by year; under the Journals button they are
-// one plain list, so the Show by buttons are hidden there. In the other lists a journal stands with its editors.
+// Journals (2026-12-12): each opens to its issues by year. Under the Journals button each has a card of the same size as the other
+// kinds' (owner, 2027-01-01; plain rows before), and the Show by buttons are hidden there. In the other lists a journal stands with its editors.
 (function () {
   var list = document.getElementById('lb-list');
   var jump = document.getElementById('lb-jump'), q = document.getElementById('lb-q'), total = document.getElementById('lb-total');
@@ -86,13 +86,22 @@
   function scans(r) { return r.nj.toLocaleString('en-US') + ' ' + (r.nj === 1 ? r.un.replace(/s$/, '') : r.un); }
   function journalRow(r, opts) {
     var who = P[r.ps], bits = [esc(r.yr), esc(scans(r)), r.tx && r.un !== 'texts' ? 'Text' : ''], by = opts.card ? byLine(r, opts.card) : byText(r);
-    if (!opts.card && !opts.journals && kind === 'all') bits.push('<span class="lb-tag">Journal</span>');
-    var lead = opts.card ? '' : (opts.journals ? '' : '<span class="au-when">' + esc(when(r) || '—') + '</span>') + faces(who, 'small');
+    if (!opts.card && kind === 'all') bits.push('<span class="lb-tag">Journal</span>');
+    var lead = opts.card ? '' : '<span class="au-when">' + esc(when(r) || '—') + '</span>' + faces(who, 'small');
     var head = opts.card ? '<span class="au-sumline"><span class="au-t">' + esc(r.t) + '</span>' + side(bits) + '</span>' +
         (by ? '<span class="au-note">' + by + '</span>' : '')
       : '<span class="au-t">' + esc(r.t) + '</span>' + sub([by].concat(bits));
     return '<li class="au-rec au-series lb-journal' + (opts.card ? ' au-line' : '') + '">' + lead +
       '<details class="au-main" data-journal="' + r.o + '"><summary>' + head + '</summary><div class="lb-issues"></div></details></li>';
+  }
+  // the Journals button: a card for each, with its editors' portraits, as a person's card has (owner, 2027-01-01)
+  function journalCard(r, n) {
+    var eds = r.s.map(function (id) { return P[id]; }).filter(function (p) { return p && !p.g; });
+    var pics = eds.length ? '<span class="au-faces">' + eds.map(function (p) { return face(p.n, p.i, p.p, 'big'); }).join('') + '</span>' : faces(P[r.ps], 'big');
+    return '<section class="au-card lb-jcard" data-n="' + n + '"><div class="au-who">' + pics + '<div><h3 class="au-name"><a href="' + esc(r.f[0].u) + '">' + esc(r.t) +
+      '</a></h3><p class="au-dates">' + [esc(r.yr), esc(scans(r)), r.tx && r.un !== 'texts' ? 'Text' : ''].filter(Boolean).join(' · ') + '</p></div></div>' +
+      '<p class="au-note lb-jby">' + byText(r) + '</p><ul class="au-recs"><li class="au-rec au-series au-line lb-journal"><details class="au-main" data-journal="' + r.o +
+      '"><summary><span class="au-t">' + (r.js.some(function (g) { return /^\d{4}$/.test(g[0]); }) ? 'Issues by year' : 'Issues') + '</span></summary><div class="lb-issues"></div></details></li></ul></section>';
   }
   function decade(g) { return /^\d{4}$/.test(g) ? g.slice(0, 3) + '0s' : ''; }
   function issuesHtml(r) {
@@ -251,7 +260,7 @@
     function part(old) {
       var mine = items.filter(function (r) { return !!r.tx === old; }).sort(function (a, b) { return a.o - b.o; });
       return !mine.length ? '' : (old ? '<h2 class="pp-group" id="g-old-papers">Old Papers</h2><p class="au-hint">Plain-text copies, read from scans by computer. Oldest first.</p>' : '') +
-        '<ul class="au-recs lb-journals">' + mine.map(function (r) { return journalRow(r, { journals: true }); }).join('') + '</ul>';
+        '<div class="au-cards">' + mine.map(journalCard).join('') + '</div>';
     }
     return { html: part(false) + part(true), groups: [] };
   }
@@ -423,7 +432,7 @@
     total.textContent = journals ? items.length + (items.length === 1 ? ' journal' : ' journals') : items.length + (items.length === 1 ? ' item' : ' items') + ' · ' + Object.keys(people).length + ' people';
     jump.innerHTML = out.groups.length > 3 ? '<strong>Jump to:</strong> ' + out.groups.map(function (g) {
       return '<a href="#' + esc(g[1]) + '">' + esc(g[0]) + '</a>'; }).join(' · ') : '';
-    if (view === 'person' && !journals) pack();
+    if (view === 'person' || journals) pack();
   }
 
   // Person view: a letter's cards go, in A–Z order, each into whichever column is shorter so far, so short cards
@@ -447,7 +456,7 @@
   }
   var lastW = window.innerWidth;
   window.addEventListener('resize', function () {
-    if (view !== 'person' || window.innerWidth === lastW) return;
+    if ((view !== 'person' && kind !== 'journal') || window.innerWidth === lastW) return;
     lastW = window.innerWidth;
     if (Math.max(1, Math.floor((list.clientWidth + 14) / (480 + 14))) !== packedCols) pack();
   });

@@ -52,7 +52,7 @@
   // older addresses: ?tab=pdf and ?kind=People
   var show = params.get('show') || (params.get('tab') === 'pdf' ? 'pdf' : params.get('kind') === 'People' ? 'people' : 'all');
   var st = {
-    q: params.get('q') || '', state: params.get('state') || '', show: SHOW[show] && !/^(pdf|obits|papers|journals)$/.test(show) ? show : 'all',
+    q: params.get('q') || '', state: params.get('state') || '', show: SHOW[show] ? show : 'all',
     order: /^(asc|desc)$/.test(params.get('sort') || '') ? params.get('sort') : '',
     f: { Born: params.get('born') || '', Collection: params.get('coll') || '', Decade: params.get('decade') || '' }
   };
@@ -137,6 +137,12 @@
 
   // ------------------------------------------------------------ run a search
   function run() {
+    if (/^(pdf|obits|papers|journals)$/.test(st.show)) {
+      var gone = st.show; st.show = run.last || 'all';
+      location[runId ? 'assign' : 'replace']('/not-on-the-beta/' + gone);
+      return;
+    }
+    run.last = st.show;
     var id = ++runId, retried = st.retried;
     st.retried = null;
     if (st.q !== qEl.value.trim()) st.showPartial = false;
@@ -185,7 +191,7 @@
         retryWithout(term, id);
         return;
       }
-      if (false) { obitLine(retried ? retried.from : term, id); papersLine(retried ? retried.from : term); }
+      if (term) { papersLine(retried ? retried.from : term); }
       if (use.every(function (e) { return res[e].partial; }) && !st.showPartial && use.some(function (e) { return res[e].results.length; })) {
         var c = use.reduce(function (s, e) { return s + res[e].results.length; }, 0);
         status.innerHTML = esc('No exact matches for “' + st.q + '”' + where() + '.') +

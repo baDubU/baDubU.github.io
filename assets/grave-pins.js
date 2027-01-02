@@ -2,7 +2,7 @@
 // (2026-11-30): the pin in the style's accent colour (with a count when several people share one spot), the cluster
 // circle, and the pop-up: portrait, name, dates, place, the person's page, Google and Apple Maps, the GPS.
 // A grave is {i?, n, d, c?, u, la, lo, t?}: i its number on a state list (for "Find in the list"), c the place, t a
-// portrait thumbnail.
+// portrait thumbnail, cg 1 when the position is the cemetery's and not the grave's (I-226).
 window.GravePins = (function () {
   function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
 
@@ -32,6 +32,7 @@ window.GravePins = (function () {
     return '<div class="sg-person">' + face + '<div><strong class="sg-name">' + name + '</strong>' +
       (p.d ? '<span class="sg-dates">' + esc(p.d) + '</span>' : '') +
       (p.c ? '<span class="sg-place">' + esc(p.c) + '</span>' : '') +
+      (p.cg ? '<span class="sg-cem">This pin marks the cemetery, not the grave.</span>' : '') +
       (links ? '<span class="sg-links">' + links + '</span>' : '') + '</div></div>';
   }
 
@@ -39,7 +40,7 @@ window.GravePins = (function () {
   function popupHtml(group, inList) {
     var g = group[0], many = group.length > 1;
     var q = g.la.toFixed(6) + ',' + g.lo.toFixed(6);
-    return '<div class="sg-pop">' + (many ? '<p class="sg-here">' + group.length + ' graves here</p>' : '') +
+    return '<div class="sg-pop">' + (many ? '<p class="sg-here">' + group.length + (group.some(function (p) { return p.cg; }) ? ' people at this pin</p>' : ' graves here</p>') : '') +
       group.map(function (p) { return personHtml(p, many, inList); }).join('') +
       '<p class="sg-dir"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + q + '">Google Maps</a> ' +
       '<a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?ll=' + q + '&amp;q=' + encodeURIComponent(many ? 'Graves' : g.n) + '">Apple Maps</a></p>' +

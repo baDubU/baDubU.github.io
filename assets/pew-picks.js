@@ -33,7 +33,9 @@
         why = 'The pew set against the ' + money(p.owns) + ' in real estate ' + (p.head ? 'the head of the household' : he) + ' owned.';
         if (years && p.means !== 'D') why += ' At ' + rate + ': ' + years + '.';
       } else if (p.means === 'L' || p.means === 'T') {
-        answer = years; why = 'At ' + rate + '.';
+        answer = years; why = 'At ' + rate + (p.young ? '. At ' + p.age + ' ' + he + ' may have earned less.' : '.');
+      } else if (p.old) {
+        answer = 'Not known'; why = 'No work and no real estate are listed for her, and at her age no wage is supposed.';
       } else if (p.means === 'D') {
         answer = years; why = "No work is listed for her. This is the time at a domestic's wage, 96 cents a week and her board.";
       } else if (p.means === 'B') {

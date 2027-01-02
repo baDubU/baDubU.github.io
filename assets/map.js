@@ -201,7 +201,7 @@
       return '<li><button type="button" class="gm-person" data-k="' + i + '">' +
         (g.t ? '<img src="' + encodeURI(g.t) + '" alt="" width="36" height="45" loading="lazy">' : '<span class="gm-noface" aria-hidden="true"></span>') +
         '<span><span class="gm-pname">' + GP.esc(g.n) + '</span>' + (g.d ? '<span class="gm-pdates">' + GP.esc(g.d) + '</span>' : '') +
-        '</span></button></li>';
+        (g.cg ? '<span class="gm-pdates">Cemetery only</span>' : '') + '</span></button></li>';
     }).join('');
   }
   map.on('moveend', listInView);

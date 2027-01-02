@@ -12,6 +12,13 @@
 <title>Restoration Movement Graves in Wisconsin · RM History</title>
 <meta name="description" content="Known grave locations of Restoration Movement preachers and church leaders in Wisconsin, linked to their pages.">
 <meta name="trm:state" content="wisconsin">
+<link rel="stylesheet" href="/assets/vendor/leaflet-1.9.4/leaflet.css">
+<link rel="stylesheet" href="/assets/vendor/leaflet.markercluster-1.5.3/MarkerCluster.css">
+<link rel="stylesheet" href="/assets/vendor/leaflet.markercluster-1.5.3/MarkerCluster.Default.css">
+<script src="/assets/vendor/leaflet-1.9.4/leaflet.js" defer></script>
+<script src="/assets/vendor/leaflet.markercluster-1.5.3/leaflet.markercluster.js" defer></script>
+<script src="/assets/grave-pins.js" defer></script>
+<script src="/assets/state-map.js" defer></script>
 <link rel="canonical" href="https://www.therestorationmovement.com/_states/wisconsin/wi.htm">
 <meta property="og:site_name" content="History of the Restoration Movement">
 <meta property="og:type" content="website">
@@ -62,12 +69,12 @@
 		<h1 class="p-pageheader center"><a name="Top"></a>Grave Locations Of Restoration Movement Leaders In Wisconsin</h1>
         <p class="state-intro">Below is an incomplete list of leaders in the Restoration Movement now deceased whose remains have been located and kept on record for future restoration study. Photos and the locations are sketchy. As further investigation comes to light, updates of photos and directions to locations will be made. Some of the names listed below represent a "wish-list" of graves I hope to visit someday. If you would care to assist in producing pages for any listed below, contact me and ask how you can help! For a complete listing of pages that have been produced see <a href="../../masterindex.htm">the Master Index</a>.</p>
         <p class="center"><img alt="" loading="lazy" src="https://www.therestorationmovement.com/Bars%20-%20Icons/bd21315_.gif" width="443" height="22"/></p>
-        <p class="sg-none" data-pagefind-ignore>No grave on this list has GPS yet, so there is no map of Wisconsin. The <a href="/map.html">Grave Map</a> shows every grave that has.</p><p class="center"> <b><u>Sorted By Name</u></b></p><p>
+        <section class="sg-map" id="state-map" data-state="wisconsin" data-pagefind-ignore aria-labelledby="sg-h"><h2 id="sg-h">Map of the graves in Wisconsin</h2><p class="sg-lede">1 of the 3 people listed below are on the map: those whose grave has GPS on their page or in the list, and 1 whose pin marks the cemetery, not the grave; the other 2 have none yet. Select a pin for the person, or the pin <span class="sg-pin-ico"><span class="sg-pin-i" aria-hidden="true"></span></span> beside a name to find it on the map.</p><div class="sg-slot"><div class="sg-frame"><div class="sg-bar"><span class="sg-title">Wisconsin</span><button type="button" class="sg-all btn">Whole state</button><button type="button" class="sg-dock btn" hidden>Put the map back</button></div><div class="sg-box" role="region" aria-label="Map of grave sites in Wisconsin"><noscript>The map needs JavaScript. Every grave is in the list below.</noscript></div></div></div></section><p class="center"> <b><u>Sorted By Name</u></b></p><p>
       Bailey, John F. (1789-1854) Watertown, Dodge County, (bio in Memoirs of Deceased Ministers, E.W. Humphreys, c.1880, p.37)</p>
       <p>
       DeGroot, August T. (01.28.1898-10.20.1982) Green Bay, Brown County, Allouez Catholic Cemetery and Chapel Mausoleum, (<a rel="noopener" href="http://www.findagrave.com/cgi-bin/fg.cgi?page=gr&GRid=86365354" target="_blank">Find-A-Grave</a>)</p>
         <p></p>
-        <p>Mallory, Wilson (7.21.1871-9.2.1929) Granton, Windfall Cemetery (GA Obit)</p>
+        <p><button type="button" class="sg-pin" id="sg-3" data-sg="3" aria-label="Show Wilson Mallory (the cemetery) on the map" title="Show the cemetery on the map"><span class="sg-pin-i" aria-hidden="true"></span></button>Mallory, Wilson (7.21.1871-9.2.1929) Granton, Windfall Cemetery (GA Obit)</p>
         <p class="center"><img alt="" loading="lazy" src="https://www.therestorationmovement.com/Bars%20-%20Icons/bd21315_.gif" width="443" height="22"/></p>
         <p class="center"> <b><u>Sorted By City</u></b></p>
       <p><strong>Granton, Clark County</strong><br>
@@ -89,7 +96,7 @@
 </article>
 </main>
 <footer class="site-footer">
-  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2027. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2027 Scott Harp. All rights reserved. <a class="build-mark" href="/release-notes.html" rel="nofollow" data-tip="Build 2462 · January 1, 2027 · 095d76e8" aria-label="Release Notes. Build 2462 · January 1, 2027 · 095d76e8"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></p></div>
+  <div class="wrap"><p class="mh-imprint">Printed and published by S. Harp and Associates. · 2027. · Publication rendered in <span data-mh-render>—</span> seconds.</p><p>Copyright © 2027 Scott Harp. All rights reserved. <a class="build-mark" href="/release-notes.html" rel="nofollow" data-tip="Build 2503 · January 2, 2027 · 79473740" aria-label="Release Notes. Build 2503 · January 2, 2027 · 79473740"><svg class="bm-book" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" focusable="false"><path d="M8 3.6C6.6 2.7 4.6 2.3 1.8 2.4v9.7c2.8-.1 4.8.3 6.2 1.2 1.4-.9 3.4-1.3 6.2-1.2V2.4C11.4 2.3 9.4 2.7 8 3.6zm0 0v9.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></a></p></div>
 </footer>
 </body>
 </html>
